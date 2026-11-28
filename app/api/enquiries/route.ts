@@ -24,7 +24,7 @@ export async function POST(request: Request) {
       destination: clean(body.destination, 180),
       package: clean(body.package, 180),
       arrival_date: clean(body.date, 30),
-      departure_date: clean(body.departure, 30),
+      departure_date: clean(body.departure, 30) || null,
       adults: clean(body.travellers, 20),
       children: clean(body.children, 20),
       budget: clean(body.budget, 80),
