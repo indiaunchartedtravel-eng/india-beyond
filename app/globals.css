@@ -8,3 +8,63 @@
 /* Expanded package detail layout — retains the existing India Beyond palette and typography */
 .package-backdrop{align-items:start;overflow-y:auto;padding:28px 16px}.package-detail-modal{width:min(1120px,100%);max-height:none;overflow:visible;border-radius:8px}.package-hero-image{height:330px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:38px 42px;position:relative}.package-hero-copy{color:#fff;max-width:720px}.package-hero-copy>span{font-size:10px;text-transform:uppercase;letter-spacing:1.8px;font-weight:700}.package-hero-copy h2{font-family:'Playfair Display',serif;font-size:42px;font-weight:500;line-height:1.12;margin:10px 0}.package-hero-copy p{font-size:12px;margin:0;color:#f3f1e9}.package-detail-body{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:34px;padding:34px 38px}.package-main-column{min-width:0}.package-intro>p{font-size:13px;line-height:1.9;color:#68766e;margin:12px 0 18px}.package-facts{display:flex;gap:18px;flex-wrap:wrap;padding:15px 0;border-top:1px solid #e8e8e1;border-bottom:1px solid #e8e8e1}.package-facts span{display:flex;align-items:center;gap:7px;color:#53645b;font-size:10px}.package-facts svg{color:#244c43}.detail-section{padding:25px 0;border-bottom:1px solid #e8e8e1}.detail-section h3{font-family:'Playfair Display',serif;font-size:23px;font-weight:500;color:#192d2b;margin:0 0 13px}.section-note{font-size:11px;line-height:1.7;color:#7a867e;margin:-5px 0 16px}.highlight-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.highlight-grid>div{display:flex;align-items:flex-start;gap:9px;padding:13px;background:#f7f5ef;border-radius:4px;color:#53645b;font-size:11px;line-height:1.65}.highlight-grid svg{flex:none;color:#315e52;margin-top:1px}.day-timeline{display:grid;gap:0}.day-row{display:grid;grid-template-columns:42px 1fr;gap:13px;padding:15px 0;border-bottom:1px solid #edf0eb}.day-row:last-child{border-bottom:0}.day-number{width:34px;height:34px;border-radius:50%;background:#e9eee8;color:#244c43;display:grid;place-items:center;font-size:10px;font-weight:700}.day-row b{font-size:12px;color:#253b33}.day-row p{font-size:11px;line-height:1.8;color:#718078;margin:6px 0 0}.detail-list{font-size:11px;line-height:2}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.info-grid>div{background:#f8f6f0;padding:14px;border-radius:4px}.info-grid b{font-size:11px;color:#244c43}.info-grid p{font-size:10px;line-height:1.75;color:#718078;margin:7px 0 0}.faq-list details{border-bottom:1px solid #e8e8e1;padding:13px 0}.faq-list summary{font-size:11px;font-weight:700;color:#31483f;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:15px}.faq-list summary:after{content:'+';font-size:16px;color:#9a7a4d}.faq-list details[open] summary:after{content:'−'}.faq-list p{font-size:11px;line-height:1.8;color:#718078;margin:9px 0 0}.seo-preview{background:#f8f6f0;padding:18px;margin-top:20px;border:0;border-radius:4px}.seo-preview h3{font-size:18px}.seo-preview p{font-size:10px;line-height:1.7;color:#718078;margin:6px 0}.package-booking-card{align-self:start;position:sticky;top:18px;border:1px solid #e5e8e1;border-radius:6px;padding:20px;background:#fff;box-shadow:0 8px 24px #172e2910}.package-booking-card>small{display:block;font-size:9px;letter-spacing:.6px;color:#78847c}.package-booking-card>strong{display:block;font-size:27px;color:#192d2b;margin:7px 0}.package-booking-card>span{display:block;font-size:10px;line-height:1.7;color:#7a867e;margin-bottom:17px}.package-booking-card .search-btn{width:100%;height:44px;display:flex;justify-content:center;align-items:center;gap:8px}.booking-assurance{display:flex;gap:8px;margin:16px 0;color:#68766e;font-size:9px;line-height:1.6}.booking-assurance svg{flex:none;color:#315e52}.booking-contact{width:100%;background:#fff;border:1px solid #b9c5bd;border-radius:4px;color:#244c43;padding:11px;font-size:10px;font-weight:700}.package-disclaimer{background:#f7f5ef;border-top:1px solid #e8e8e1;padding:14px 38px;color:#7a867e;font-size:9px;line-height:1.7}.package-detail-modal .modal-close{position:sticky;float:right;margin:12px -48px -48px 0;top:12px;right:12px}
 @media(max-width:760px){.package-backdrop{padding:0}.package-detail-modal{border-radius:0;width:100%}.package-hero-image{height:260px;padding:25px 22px}.package-hero-copy h2{font-size:32px}.package-detail-body{grid-template-columns:1fr;padding:24px 21px;gap:20px}.package-booking-card{position:static;grid-row:1}.highlight-grid,.info-grid{grid-template-columns:1fr}.package-disclaimer{padding:13px 21px}.package-detail-modal .modal-close{position:absolute;float:none;margin:0;top:12px;right:12px}}
+
+
+/* Premium marketplace refinement — preserves India Beyond colours and type */
+.hero{height:690px;background-position:center 44%}
+.hero-shade{background:linear-gradient(90deg,rgba(12,30,27,.88) 0%,rgba(12,30,27,.57) 48%,rgba(12,30,27,.12) 100%)}
+.hero-content{max-width:660px;margin-left:9%;margin-top:-78px}
+.hero h1{font-size:82px;letter-spacing:-2px}
+.hero-content>p{font-size:16px;line-height:1.9;max-width:535px}
+.search-panel{width:min(1160px,88%);padding:25px 30px;bottom:-66px;border:1px solid #eee9df;box-shadow:0 20px 60px #122d2622}
+.search-title strong{font-family:'Playfair Display',serif;font-size:20px;font-weight:500}
+.search-title small{font-size:12px}
+.search-fields{gap:15px}
+.field{height:48px;background:#fdfdfb}
+.search-btn{height:48px;padding:0 25px}
+.trust-strip{padding-top:116px;padding-bottom:48px}
+.section{padding-top:100px;padding-bottom:100px}
+.section-head h2,.why h2{font-size:47px}
+.destination-grid{grid-template-rows:250px 250px;gap:16px}
+.destination-card{border-radius:7px;padding:25px}
+.destination-card b{font-size:30px}
+.dest-large b{font-size:42px}
+.tour-grid{gap:22px}
+.tour-card{border-radius:8px;box-shadow:0 5px 20px #1b352b08}
+.tour-image{height:225px}
+.tour-info{padding:20px}
+.tour-info h3{font-size:23px;line-height:1.2;min-height:54px}
+.tour-info p{font-size:12px;line-height:1.75;min-height:62px}
+.tour-bottom strong{font-size:20px}
+.category-pills button{padding:10px 15px;font-size:11px}
+.wellness-grid>div{padding:32px;border-radius:7px;transition:transform .2s,box-shadow .2s}
+.wellness-grid>div:hover{transform:translateY(-3px);box-shadow:0 14px 30px #1b352b10}
+.private-section{min-height:570px}
+.private-copy{padding-top:95px;padding-bottom:95px}
+.private-photo{min-height:570px;background-position:center}
+.why-grid{gap:45px}
+.why-icon{width:62px;height:62px}
+.partner-cta{padding-top:65px;padding-bottom:65px}
+.enquiry-band{padding-top:78px;padding-bottom:78px}
+@media(max-width:900px){
+ .hero-content{margin-left:7%}
+ .hero h1{font-size:70px}
+ .section-head h2,.why h2{font-size:40px}
+}
+@media(max-width:650px){
+ .hero{height:720px;background-position:58% center}
+ .hero-content{margin:76px 7% 0}
+ .hero h1{font-size:59px}
+ .search-panel{bottom:-166px;padding:18px;width:92%}
+ .trust-strip{padding-top:195px}
+ .section{padding-top:66px;padding-bottom:66px}
+ .section-head h2,.why h2{font-size:35px}
+ .destination-grid{grid-template-rows:210px 160px 160px;gap:10px}
+ .destination-card{padding:13px}
+ .tour-image{height:220px}
+ .tour-info{padding:17px}
+ .tour-info h3{min-height:0}
+ .tour-info p{min-height:0}
+ .private-section{min-height:0}
+ .private-photo{min-height:300px}
+}
