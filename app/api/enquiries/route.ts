@@ -1,0 +1,97 @@
+import { NextResponse } from "next/server";
+
+type Enquiry = {
+  name?: string; email?: string; phone?: string; country?: string;
+  destination?: string; date?: string; departure?: string; travellers?: string;
+  children?: string; budget?: string; hotel?: string; interests?: string;
+  message?: string; package?: string; website?: string;
+};
+
+const clean = (value: unknown, max = 1000) =>
+  typeof value === "string" ? value.trim().slice(0, max) : "";
+
+export async function POST(request: Request) {
+  try {
+    const body = (await request.json()) as Enquiry;
+    // Honeypot field: silently accept bot submissions without processing them.
+    if (clean(body.website)) return NextResponse.json({ ok: true });
+
+    const enquiry = {
+      name: clean(body.name, 120),
+      email: clean(body.email, 180).toLowerCase(),
+      phone: clean(body.phone, 40),
+      country: clean(body.country, 100),
+      destination: clean(body.destination, 180),
+      package: clean(body.package, 180),
+      arrival_date: clean(body.date, 30),
+      departure_date: clean(body.departure, 30),
+      adults: clean(body.travellers, 20),
+      children: clean(body.children, 20),
+      budget: clean(body.budget, 80),
+      accommodation: clean(body.hotel, 80),
+      interests: clean(body.interests, 500),
+      message: clean(body.message, 3000),
+      created_at: new Date().toISOString(),
+    };
+
+    if (!enquiry.name || !enquiry.email || !enquiry.phone || !enquiry.destination || !enquiry.arrival_date) {
+      return NextResponse.json({ error: "Please complete all required fields." }, { status: 400 });
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email)) {
+      return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
+    }
+
+    const resendKey = process.env.RESEND_API_KEY;
+    const supabaseUrl = process.env.SUPABASE_URL;
+    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!resendKey && !(supabaseUrl && supabaseKey)) {
+      return NextResponse.json(
+        { error: "The enquiry service is not connected yet. Please contact hello@indiabeyond.in directly." },
+        { status: 503 }
+      );
+    }
+
+    const tasks: Promise<{ channel: string; ok: boolean }>[] = [];
+
+    if (resendKey) {
+      const lines = Object.entries(enquiry)
+        .filter(([, value]) => value)
+        .map(([key, value]) => `<tr><th align="left" style="padding:8px;border-bottom:1px solid #eee">${key.replaceAll("_", " ")}</th><td style="padding:8px;border-bottom:1px solid #eee">${String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</td></tr>`)
+        .join("");
+      tasks.push(fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: process.env.ENQUIRY_FROM_EMAIL || "India Beyond <onboarding@resend.dev>",
+          to: [process.env.ENQUIRY_TO_EMAIL || "hello@indiabeyond.in"],
+          reply_to: enquiry.email,
+          subject: `New travel enquiry: ${enquiry.destination}`,
+          html: `<h2>New India Beyond travel enquiry</h2><table style="border-collapse:collapse;width:100%">${lines}</table>`,
+        }),
+      }).then(async response => ({ channel: "email", ok: response.ok })));
+    }
+
+    if (supabaseUrl && supabaseKey) {
+      tasks.push(fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/travel_enquiries`, {
+        method: "POST",
+        headers: {
+          apikey: supabaseKey,
+          Authorization: `Bearer ${supabaseKey}`,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal",
+        },
+        body: JSON.stringify(enquiry),
+      }).then(async response => ({ channel: "database", ok: response.ok })));
+    }
+
+    const results = await Promise.allSettled(tasks);
+    const saved = results.some(result => result.status === "fulfilled" && result.value.ok);
+    if (!saved) {
+      return NextResponse.json({ error: "We could not deliver your enquiry just now. Please email hello@indiabeyond.in." }, { status: 502 });
+    }
+
+    return NextResponse.json({ ok: true });
+  } catch {
+    return NextResponse.json({ error: "Unable to process this enquiry. Please check your details and try again." }, { status: 400 });
+  }
+}
