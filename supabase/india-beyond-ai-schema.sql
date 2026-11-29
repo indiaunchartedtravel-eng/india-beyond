@@ -76,3 +76,15 @@ begin
   execute format('alter table public.%I enable row level security', t);
  end loop;
 end $$;
+
+-- Protect all business tables from public/anon access.
+-- The server-side owner API uses the service-role key, which bypasses RLS.
+-- No anon or authenticated policies are created by this initial schema.
+alter table public.ib_customers enable row level security;
+alter table public.ib_tours enable row level security;
+alter table public.ib_quotes enable row level security;
+alter table public.ib_bookings enable row level security;
+alter table public.ib_finance_entries enable row level security;
+alter table public.ib_tasks enable row level security;
+alter table public.ib_approvals enable row level security;
+alter table public.ib_activity_log enable row level security;

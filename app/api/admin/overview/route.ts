@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { ADMIN_COOKIE, verifyAdminToken } from "@/lib/admin-auth";
 
 export const runtime = "nodejs";
-const tables = ["ib_customers", "ib_tours", "ib_quotes", "ib_bookings", "ib_finance_entries", "ib_tasks", "ib_approvals"];
+const tables = ["ib_customers", "ib_tours", "ib_quotes", "ib_bookings", "ib_finance_entries", "ib_tasks", "ib_approvals", "ib_activity_log"];
 
 async function countRows(base: string, key: string, table: string) {
   const response = await fetch(`${base}/rest/v1/${table}?select=id`, {
