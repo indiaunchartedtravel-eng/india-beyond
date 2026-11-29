@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SiteHeader, SiteFooter } from "../components/site-chrome";
 import Link from "next/link";
 import { ArrowRight, Compass, Heart, MapPin, Sparkles, Users, Utensils, Footprints, Clock3 } from "lucide-react";
 
@@ -32,7 +33,9 @@ const steps = [
 
 export default function ExperiencesPage() {
   return (
-    <main className="experience-page">
+    <>
+      <SiteHeader />
+      <main className="experience-page">
       <section className="experience-hero">
         <div className="experience-hero-image" />
         <div className="experience-hero-content">
@@ -103,6 +106,8 @@ export default function ExperiencesPage() {
       </section>
 
       <p className="experience-disclaimer">Important: The experiences on this page are inspiration and enquiry categories, not confirmed tours or fixed departures. Availability, local hosts, accommodation, transport, permits, safety arrangements, inclusions and prices are confirmed individually in writing before booking.</p>
-    </main>
+      </main>
+      <SiteFooter />
+    </>
   );
 }
