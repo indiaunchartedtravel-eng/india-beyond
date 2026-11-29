@@ -27,10 +27,10 @@ The homepage form posts JSON to `/api/enquiries`. The route validates required f
 
 The API can deliver through one or both of these server-side providers:
 
-- **Resend:** `RESEND_API_KEY`, with optional `ENQUIRY_FROM_EMAIL` and `ENQUIRY_TO_EMAIL`.
+- **Resend:** `RESEND_API_KEY`, `ENQUIRY_FROM_EMAIL` and `ENQUIRY_TO_EMAIL`. Email delivery stays disabled unless all three are set; the API does not guess a sender or recipient.
 - **Supabase:** `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, with a `travel_enquiries` table matching the payload fields.
 
-At least one provider must be configured. If neither is configured, the route returns HTTP 503 and asks the traveller to contact the published email address. If all configured delivery attempts fail, it returns HTTP 502. A successful response means at least one configured provider accepted the enquiry; it is not a booking confirmation.
+At least one complete delivery channel must be configured. Resend is used only when the API key, sender and recipient are all explicitly set; Supabase is used only when both its URL and service-role key are set. If neither complete channel is configured, the route returns HTTP 503 without routing personal data to a placeholder mailbox. If all configured delivery attempts fail, it returns HTTP 502. A successful response means at least one configured provider accepted the enquiry; it is not a booking confirmation.
 
 Keep service-role keys and API tokens in server-side deployment environment variables only. Do not commit secrets. Use a dedicated test project and test mailbox before enabling live enquiry delivery. This branch does not send Telegram notifications.
 

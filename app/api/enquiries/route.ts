@@ -105,18 +105,23 @@ export async function POST(request: Request) {
     }
 
     const resendKey = process.env.RESEND_API_KEY;
-    const supabaseUrl = process.env.SUPABASE_URL;
+    const resendFrom = process.env.ENQUIRY_FROM_EMAIL?.trim();
+    const resendTo = process.env.ENQUIRY_TO_EMAIL?.trim();
+    const supabaseUrl = process.env.SUPABASE_URL?.trim();
     const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    if (!resendKey && !(supabaseUrl && supabaseKey)) {
+    const emailConfigured = Boolean(resendKey && resendFrom && resendTo);
+    const databaseConfigured = Boolean(supabaseUrl && supabaseKey);
+
+    if (!emailConfigured && !databaseConfigured) {
       return NextResponse.json(
-        { error: "The enquiry service is not connected yet. Please contact hello@indiabeyond.in directly." },
+        { error: "The enquiry service is not fully configured yet. Please try again later." },
         { status: 503 }
       );
     }
 
     const tasks: Promise<{ channel: string; ok: boolean }>[] = [];
 
-    if (resendKey) {
+    if (resendKey && resendFrom && resendTo) {
       const lines = Object.entries(enquiry)
         .filter(([, value]) => value)
         .map(([key, value]) => `<tr><th align="left" style="padding:8px;border-bottom:1px solid #eee">${key.replaceAll("_", " ")}</th><td style="padding:8px;border-bottom:1px solid #eee">${String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</td></tr>`)
@@ -125,8 +130,8 @@ export async function POST(request: Request) {
         method: "POST",
         headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          from: process.env.ENQUIRY_FROM_EMAIL || "India Beyond <onboarding@resend.dev>",
-          to: [process.env.ENQUIRY_TO_EMAIL || "hello@indiabeyond.in"],
+          from: resendFrom,
+          to: [resendTo],
           reply_to: enquiry.email,
           subject: `New travel enquiry: ${enquiry.destination}`,
           html: `<h2>New India Beyond travel enquiry</h2><table style="border-collapse:collapse;width:100%">${lines}</table>`,
