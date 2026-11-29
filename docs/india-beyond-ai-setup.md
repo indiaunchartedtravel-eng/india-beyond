@@ -8,7 +8,9 @@ This first implementation adds a private dashboard, password login, signed eight
 3. Set `ADMIN_PASSWORD` to a strong unique password.
 4. Set `ADMIN_SESSION_SECRET` to at least 32 random bytes.
 5. Set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` as server-only Vercel environment variables. Never prefix the service key with `NEXT_PUBLIC_`.
-6. Redeploy and open `/admin`. The dashboard should show live table counts.
+6. Confirm row-level security is enabled on every `ib_*` table (the supplied schema enables it and creates no public policies).
+7. Configure an edge/WAF rate-limit rule for `POST /api/admin/login` before exposing the admin route publicly (for example, a small number of attempts per IP in a 15-minute window).
+8. Redeploy and open `/admin`. The dashboard should show live table counts.
 
 ## Current limitations
 - No database credentials have been added by this implementation.
@@ -21,6 +23,7 @@ This first implementation adds a private dashboard, password login, signed eight
 ## Security
 - Keep secrets in Vercel environment variables, not source control.
 - Rotate the owner password and session secret if exposed.
-- The Supabase service-role key bypasses RLS, so it must remain server-only.
+- The Supabase service-role key bypasses RLS, so it must remain server-only. Never put it in client-side code or a `NEXT_PUBLIC_` variable.
+- The login route compares passwords in constant time and rejects short secrets, but it does not provide persistent rate limiting; apply the edge/WAF rule above.
 - Back up the database and establish retention/access policies before importing customer data.
 - Test login, logout, expiry, unauthorised API access and database connectivity before entering live information.
