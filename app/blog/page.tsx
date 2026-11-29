@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Clock3 } from 'lucide-react';
 import { blogPosts } from './blog-data';
+import { SiteHeader, SiteFooter } from '../components/site-chrome';
 
 export const metadata: Metadata = {
   title: 'India Travel Blog & Holiday Guides',
@@ -18,8 +19,9 @@ export const metadata: Metadata = {
 export default function BlogIndex() {
   const featured = blogPosts.slice(0, 3);
   return (
-    <main className="blog-page">
-      <div className="blog-topbar"><Link href="/">← India Beyond</Link><span>TRAVEL DIFFERENTLY</span></div>
+    <>
+      <SiteHeader />
+      <main className="blog-page">
       <header className="blog-hero">
         <div className="eyebrow dark">THE INDIA BEYOND JOURNAL</div>
         <h1>Ideas for your next India journey.</h1>
@@ -42,7 +44,8 @@ export default function BlogIndex() {
         </div>
       </section>
       <section className="blog-bottom-cta"><div><span className="eyebrow dark">READY TO START PLANNING?</span><h2>Turn inspiration into your India itinerary.</h2><p>Tell us where you would like to go, when you plan to travel and what you want to experience.</p></div><Link href="/#enquiry">Plan your trip <ArrowRight size={16}/></Link></section>
-      <footer className="blog-footer"><Link href="/">India Beyond</Link><span>Private tours · Local experiences · Wellness journeys</span></footer>
-    </main>
+      </main>
+      <SiteFooter />
+    </>
   );
 }
