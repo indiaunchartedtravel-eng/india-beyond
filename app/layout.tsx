@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
 export const metadata: Metadata = {
-  title: { default: 'India Beyond | India Tour Packages, Private Holidays & Wellness Retreats', template: '%s | India Beyond' },
-  description: 'Explore India tour packages, private Rajasthan and Golden Triangle tours, Goa yoga retreats, Kerala holidays and tailor-made wellness journeys with India Beyond.',
+  title: { default: 'India Beyond | India Tours 2027, Group Departures & Private Holidays', template: '%s | India Beyond' },
+  description: 'Plan India holidays for 2027 with India Beyond: Rajasthan tours, Golden Triangle journeys, Kerala holidays, Goa wellness retreats, group departures and private tailor-made trips.',
   keywords: ['India tour packages','India holiday packages','private India tours','Rajasthan tour packages','Golden Triangle tour','Goa yoga retreat','Ayurveda retreat India','Kerala holiday packages','Kashmir tours','India travel blog'],
   metadataBase: new URL('https://india-beyond.vercel.app'),
   alternates: { canonical: '/' },
