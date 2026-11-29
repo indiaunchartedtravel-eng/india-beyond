@@ -15,6 +15,36 @@ const isValidDateOnly = (value: string) => {
   const parsed = new Date(`${value}T00:00:00.000Z`);
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 };
+const MAX_ENQUIRY_BYTES = 16_384;
+
+async function readLimitedBody(request: Request): Promise<string | null> {
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  let totalBytes = 0;
+  let rawBody = "";
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      totalBytes += value.byteLength;
+      if (totalBytes > MAX_ENQUIRY_BYTES) {
+        await reader.cancel();
+        return null;
+      }
+
+      rawBody += decoder.decode(value, { stream: true });
+    }
+
+    return rawBody + decoder.decode();
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 const indiaToday = () => {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Kolkata",
@@ -29,11 +59,11 @@ const indiaToday = () => {
 export async function POST(request: Request) {
   try {
     const declaredLength = Number(request.headers.get("content-length"));
-    if (Number.isFinite(declaredLength) && declaredLength > 16_384) {
+    if (Number.isFinite(declaredLength) && declaredLength > MAX_ENQUIRY_BYTES) {
       return NextResponse.json({ error: "Your enquiry is too large. Please shorten your message and try again." }, { status: 413 });
     }
-    const rawBody = await request.text();
-    if (new TextEncoder().encode(rawBody).byteLength > 16_384) {
+    const rawBody = await readLimitedBody(request);
+    if (rawBody === null) {
       return NextResponse.json({ error: "Your enquiry is too large. Please shorten your message and try again." }, { status: 413 });
     }
     const body = JSON.parse(rawBody) as Enquiry;
