@@ -1,11 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 const CONSENT_KEY = 'india-beyond-analytics-consent';
 const SESSION_KEY = 'india-beyond-analytics-session';
 
 export default function PrivacyAnalytics() {
+  const pathname = usePathname();
   const [choice, setChoice] = useState<'unknown' | 'yes' | 'no'>('unknown');
 
   useEffect(() => {
@@ -15,7 +17,7 @@ export default function PrivacyAnalytics() {
 
   useEffect(() => {
     if (choice !== 'yes') return;
-    const path = window.location.pathname;
+    const path = pathname || '/';
     let session = window.sessionStorage.getItem(SESSION_KEY);
     if (!session) {
       session = window.crypto.randomUUID();
@@ -27,14 +29,13 @@ export default function PrivacyAnalytics() {
     } catch {
       referrer = '';
     }
-    const payload = JSON.stringify({ consent: true, path, referrer, session });
     fetch('/api/analytics', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: payload,
+      body: JSON.stringify({ consent: true, path, referrer, session }),
       keepalive: true
     }).catch(() => undefined);
-  }, [choice]);
+  }, [choice, pathname]);
 
   const saveChoice = (value: 'yes' | 'no') => {
     window.localStorage.setItem(CONSENT_KEY, value);
@@ -53,7 +54,7 @@ export default function PrivacyAnalytics() {
       <strong style={{ display: 'block', fontSize: 13, marginBottom: 6 }}>Your privacy matters</strong>
       <p style={{ fontSize: 12, lineHeight: 1.6, color: '#667571', margin: '0 0 12px' }}>
         Allow anonymous analytics to help us understand which destinations and tour pages are useful.
-        We do not collect your name, email, phone number or IP address through this feature.
+        We do not store your name, email, phone number or IP address through this feature.
       </p>
       <div style={{ display: 'flex', gap: 9, flexWrap: 'wrap' }}>
         <button onClick={() => saveChoice('yes')} style={{
