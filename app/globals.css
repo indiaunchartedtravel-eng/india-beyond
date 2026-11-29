@@ -128,3 +128,33 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .enquiry-privacy{font-size:10px;color:#828981;line-height:1.6}.enquiry-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important}
 @media(max-width:850px){.enquiry-band{grid-template-columns:1fr!important}.enquiry-band>div{position:static}.travel-enquiry-form{padding:20px}}
 @media(max-width:520px){.enquiry-form-grid{grid-template-columns:1fr}.enquiry-form-heading{align-items:flex-start;flex-direction:column}}
+
+/* Homepage deals, package SEO and travel guide sections — existing brand palette retained */
+.deals-section{background:#f8f6f0}
+.deals-view-all{display:inline-flex;align-items:center;gap:8px;color:#244c43;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}
+.deals-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px}
+.deal-card{background:#fff;border:1px solid #e8e8e1;border-radius:8px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.deal-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #1b352b12}
+.deal-card-image{height:190px;background-size:cover;background-position:center;display:flex;align-items:flex-start;padding:14px}
+.deal-card-image span{background:#244c43;color:#fff;padding:8px 10px;border-radius:3px;font-size:9px;letter-spacing:1px;font-weight:700}
+.deal-card-copy{padding:18px}
+.deal-meta{display:flex;justify-content:space-between;gap:8px;color:#8a765e;font-size:10px}
+.deal-card h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:500;line-height:1.25;color:#192d2b;margin:12px 0 8px}
+.deal-card p{font-size:11px;line-height:1.75;color:#718078;min-height:58px}
+.deal-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #e8e8e1;padding-top:13px;margin-top:14px}
+.deal-card-bottom small,.deal-card-bottom b{display:block}.deal-card-bottom small{font-size:8px;letter-spacing:.5px;color:#7a867e}.deal-card-bottom b{font-size:17px;color:#244c43;margin-top:4px}
+.deals-note{font-size:10px;color:#78847c;line-height:1.7;margin-top:20px}
+.package-seo-copy{margin-top:48px;padding:30px;background:#f8f6f0;border:1px solid #e8e8e1;border-radius:7px}
+.package-seo-copy h3{font-family:'Playfair Display',serif;font-size:27px;font-weight:500;color:#192d2b;margin:10px 0}
+.package-seo-copy p{font-size:12px;line-height:1.9;color:#68766e;max-width:1000px}
+.package-keyword-links{display:flex;gap:10px 18px;flex-wrap:wrap;margin-top:18px}.package-keyword-links a{font-size:11px;color:#315e52;text-decoration:none;border-bottom:1px solid #c9d2ca;padding-bottom:3px}
+.travel-guides{background:#fff}
+.guide-card-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.guide-card{display:flex;flex-direction:column;min-height:220px;padding:23px;background:#f8f6f0;border:1px solid #e8e8e1;border-radius:7px;text-decoration:none;transition:transform .2s,border-color .2s}
+.guide-card:hover{transform:translateY(-3px);border-color:#b99561}
+.guide-card>span{font-size:9px;letter-spacing:1.2px;color:#96734c;font-weight:700}
+.guide-card h3{font-family:'Playfair Display',serif;font-size:21px;font-weight:500;color:#192d2b;margin:18px 0 8px}
+.guide-card p{font-size:11px;line-height:1.8;color:#718078;flex:1}
+.guide-card b{display:flex;align-items:center;gap:7px;font-size:11px;color:#315e52;margin-top:12px}
+@media(max-width:900px){.deals-grid,.guide-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.deals-grid,.guide-card-grid{grid-template-columns:1fr}.deal-card-image{height:210px}.package-seo-copy{padding:21px}.deals-view-all{margin-top:12px}}
