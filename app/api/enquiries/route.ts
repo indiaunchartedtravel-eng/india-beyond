@@ -10,9 +10,23 @@ type Enquiry = {
 const clean = (value: unknown, max = 1000) =>
   typeof value === "string" ? value.trim().slice(0, max) : "";
 
+const isValidDateOnly = (value: string) => {
+  if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+};
+
 export async function POST(request: Request) {
   try {
-    const body = (await request.json()) as Enquiry;
+    const declaredLength = Number(request.headers.get("content-length"));
+    if (Number.isFinite(declaredLength) && declaredLength > 16_384) {
+      return NextResponse.json({ error: "Your enquiry is too large. Please shorten your message and try again." }, { status: 413 });
+    }
+    const rawBody = await request.text();
+    if (new TextEncoder().encode(rawBody).byteLength > 16_384) {
+      return NextResponse.json({ error: "Your enquiry is too large. Please shorten your message and try again." }, { status: 413 });
+    }
+    const body = JSON.parse(rawBody) as Enquiry;
     // Honeypot field: silently accept bot submissions without processing them.
     if (clean(body.website)) return NextResponse.json({ ok: true });
 
@@ -36,6 +50,12 @@ export async function POST(request: Request) {
 
     if (!enquiry.name || !enquiry.email || !enquiry.phone || !enquiry.destination || !enquiry.arrival_date) {
       return NextResponse.json({ error: "Please complete all required fields." }, { status: 400 });
+    }
+    if (!isValidDateOnly(enquiry.arrival_date) || (enquiry.departure_date && !isValidDateOnly(enquiry.departure_date))) {
+      return NextResponse.json({ error: "Please enter valid arrival and departure dates." }, { status: 400 });
+    }
+    if (enquiry.departure_date && enquiry.departure_date < enquiry.arrival_date) {
+      return NextResponse.json({ error: "Departure date cannot be before arrival date." }, { status: 400 });
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email)) {
       return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
