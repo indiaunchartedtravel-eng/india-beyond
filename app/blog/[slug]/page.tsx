@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Clock3 } from 'lucide-react';
 import { blogPosts, getBlogPost } from '../blog-data';
+import { SiteHeader, SiteFooter } from '../../components/site-chrome';
 
 type Props = { params: { slug: string } };
 
@@ -46,9 +47,10 @@ export default function BlogArticle({ params }: Props) {
     publisher: { '@type': 'Organization', name: 'India Beyond', url: 'https://india-beyond.vercel.app' }
   };
   return (
-    <main className="blog-article-page">
+    <>
+      <SiteHeader />
+      <main className="blog-article-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <div className="blog-topbar"><Link href="/">← India Beyond</Link><Link href="/blog">THE JOURNAL</Link></div>
       <header className="article-hero" style={{ backgroundImage: `linear-gradient(90deg,rgba(18,42,36,.82),rgba(18,42,36,.28)),url('${post.image}')` }}>
         <div className="article-hero-inner">
           <span className="blog-category">{post.category}</span>
@@ -78,7 +80,8 @@ export default function BlogArticle({ params }: Props) {
           <div className="article-related"><b>More from the journal</b>{related.map((item) => <Link key={item.slug} href={`/blog/${item.slug}`}>{item.title}<ArrowRight size={13}/></Link>)}</div>
         </aside>
       </div>
-      <footer className="blog-footer"><Link href="/">India Beyond</Link><Link href="/blog">More travel guides</Link></footer>
-    </main>
+      </main>
+      <SiteFooter />
+    </>
   );
 }
