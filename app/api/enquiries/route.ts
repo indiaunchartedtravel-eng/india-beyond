@@ -95,16 +95,21 @@ export async function POST(request: Request) {
         `Name: ${enquiry.name}`,
         `Phone: ${enquiry.phone}`,
         `Email: ${enquiry.email}`,
+        `Country: ${enquiry.country || "Not specified"}`,
         `Destination: ${enquiry.destination}`,
         `Package: ${enquiry.package || "Not specified"}`,
         `Arrival: ${enquiry.arrival_date}`,
         `Departure: ${enquiry.departure_date || "Not specified"}`,
-        `Travellers: ${enquiry.adults || "Not specified"}`,
+        `Travellers / group size: ${enquiry.adults || "Not specified"}`,
+        `Children: ${enquiry.children || "Not specified"}`,
+        `Accommodation: ${enquiry.accommodation || "Not specified"}`,
+        `Interests / retreat type: ${enquiry.interests || "Not specified"}`,
         `Budget: ${enquiry.budget || "Not specified"}`,
+        enquiry.message ? `Additional notes:\n${enquiry.message}` : "",
         "",
         "Status: New enquiry — NOT a confirmed booking.",
         `Received: ${enquiry.created_at}`,
-      ].join("\n");
+      ].filter(Boolean).join("\n").slice(0, 3900);
       tasks.push(fetch(`https://api.telegram.org/bot${telegramToken}/sendMessage`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
