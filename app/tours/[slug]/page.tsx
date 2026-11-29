@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SiteHeader, SiteFooter } from "../../components/site-chrome";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { tours } from "../../../lib/travel-data";
@@ -21,7 +22,7 @@ export default function TourPage({ params }: { params: { slug: string } }) {
   const t = tours.find((item) => item.slug === params.slug);
   if (!t) notFound();
   const jsonLd = { "@context":"https://schema.org", "@type":"TouristTrip", name:t.name, description:t.summary, touristType:t.bestFor, itinerary:t.itinerary.map(d=>({ "@type":"TouristAttraction", name:d.title, description:d.description })), url:`${site}/tours/${t.slug}` };
-  return <main className="editorial-page">
+  return <><SiteHeader /><main className="editorial-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/>
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/#packages">Tours</Link><span>/</span><span>{t.name}</span></nav>
     <header className="editorial-hero tour-editorial-hero"><div className="eyebrow">INDIA BEYOND · {t.category.toUpperCase()}</div><h1>{t.name}</h1><p>{t.summary}</p><div className="editorial-hero-meta"><span>{t.days} days / {t.days-1} nights</span><span>{t.region}</span><span>Private or small group, subject to confirmation</span></div><div className="tour-hero-price"><small>PRICE ON REQUEST</small><strong>{money(t.priceFrom)}</strong><span>Planning guide only · request a date-specific quote</span></div><a className="search-btn editorial-cta" href={`/?destination=${encodeURIComponent(t.region)}&package=${encodeURIComponent(t.name)}#enquiry`}>Request this tour <span>→</span></a></header>
@@ -33,5 +34,5 @@ export default function TourPage({ params }: { params: { slug: string } }) {
       <section><div className="eyebrow dark">IMPORTANT TRIP NOTES</div><h2>Good to know</h2><ul className="editorial-check-list">{t.notes.map(x=><li key={x}>{x}</li>)}</ul></section>
       <section className="editorial-final-cta"><h2>Make this journey your own</h2><p>Share your travel dates, number of travellers, hotel preference and any places you would like to add or skip. We’ll review the route and return with a tailored proposal.</p><a className="search-btn" href={`/?destination=${encodeURIComponent(t.region)}&package=${encodeURIComponent(t.name)}#enquiry`}>Get a personalised quote <span>→</span></a></section>
     </article><aside className="editorial-sidebar"><div><small>TRIP OVERVIEW</small><strong>{t.days} days / {t.days-1} nights</strong><p>{t.region}</p><small>PRICE ON REQUEST</small><strong>{money(t.priceFrom)}</strong><p>Per person, subject to group size, dates, accommodation and confirmed services.</p><a href={`/?destination=${encodeURIComponent(t.region)}&package=${encodeURIComponent(t.name)}#enquiry`}>Request availability →</a></div><div><small>PRICE & BOOKING CLARITY</small><p>No live inventory or instant booking is connected yet. An enquiry is not a reservation. Your trip is confirmed only after written supplier, price and payment confirmation.</p></div></aside></div>
-  </main>;
+  </main><SiteFooter /></>;
 }
