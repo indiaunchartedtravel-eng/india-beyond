@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SiteHeader, SiteFooter } from "../components/site-chrome";
 import Link from "next/link";
 import { ArrowRight, Compass, MapPin, CalendarDays, Sparkles } from "lucide-react";
 import { destinations } from "../../lib/travel-data";
@@ -24,11 +25,11 @@ const photos: Record<string,string> = {
  varanasi:"https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1100&q=85"
 };
 export default function DestinationsIndexPage(){
- return <main className="destinations-index">
+ return <><SiteHeader /><main className="destinations-index">
   <section className="destinations-index-hero"><div className="destinations-index-shade"/><div className="destinations-index-hero-copy"><span>DISCOVER INDIA · YOUR WAY</span><h1>Find the place<br/>that <em>calls you.</em></h1><p>From royal cities and desert landscapes to Himalayan valleys, tropical coastlines and quiet backwaters. Start with a destination and shape a journey around your interests.</p><Link href="/#enquiry" className="search-btn">Plan a private journey <ArrowRight size={16}/></Link></div></section>
   <section className="destinations-index-intro"><div><span className="eyebrow dark">EXPLORE OUR DESTINATIONS</span><h2>One country. Many different journeys.</h2></div><p>Browse our destination guides for highlights, suggested travel time, seasonal notes and places to explore. Every route is a starting point; exact services, availability and pricing are confirmed in your written proposal.</p></section>
   <section className="destinations-index-grid">{destinations.map((d,i)=><article className="destination-index-card" key={d.slug}><Link href={`/destinations/${d.slug}`} className="destination-index-image" style={{backgroundImage:`url('${photos[d.slug]||photos.rajasthan}')`}}><span>{String(i+1).padStart(2,"0")}</span><b>Explore guide <ArrowRight size={15}/></b></Link><div className="destination-index-copy"><span className="destination-index-region"><MapPin size={13}/>{d.region}</span><h2><Link href={`/destinations/${d.slug}`}>{d.name}</Link></h2><p>{d.intro}</p><div className="destination-index-facts"><span><CalendarDays size={14}/>{d.suggestedDays}</span><span><Sparkles size={14}/>{d.idealFor.slice(0,2).join(" · ")}</span></div><Link className="destination-index-link" href={`/destinations/${d.slug}`}>Explore {d.name} <ArrowRight size={15}/></Link></div></article>)}</section>
   <section className="destinations-index-cta"><div><span className="eyebrow">NOT SURE WHERE TO START?</span><h2>Tell us what you want from your India trip.</h2><p>Share your travel dates, interests and pace. We can help compare destinations and build a practical route.</p></div><Link href="/#enquiry" className="search-btn">Talk to our travel team <ArrowRight size={16}/></Link></section>
   <p className="destinations-index-note">Destination information is general planning guidance. Seasonal conditions, access, permits, local services and travel advisories should be checked again for your dates.</p>
- </main>;
+ </main><SiteFooter /></>;
 }
