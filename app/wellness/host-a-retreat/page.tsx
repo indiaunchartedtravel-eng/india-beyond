@@ -75,7 +75,7 @@ export default function HostARetreatPage() {
       </div>
     </section>
     <section id="retreat-enquiry" style={{ background: "#fff", padding: "64px 24px" }}>
-      <div style={{ maxWidth: 1050, margin: "0 auto", display: "grid", gridTemplateColumns: "minmax(0, .85fr) minmax(0, 1.15fr)", gap: 48, alignItems: "start" }}>
+      <div style={{ maxWidth: 1050, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: 48, alignItems: "start" }}>
         <div><div style={{ color: "#987544", letterSpacing: 2, fontWeight: 700, fontSize: 11 }}>START PLANNING</div><h2 style={{ fontFamily: "Georgia,serif", fontWeight: 500, fontSize: 40, lineHeight: 1.15 }}>Tell us about your group.</h2><p style={{ color: "#62716a", lineHeight: 1.8 }}>Send us your initial plans. Our team will review your requirements and contact you to discuss options. Submitting this form is an enquiry, not a confirmed reservation.</p><p style={{ color: "#62716a", display: "flex", gap: 9, alignItems: "center" }}><Mail size={17}/> hello@indiabeyond.in</p></div>
         <form onSubmit={submit} style={{ display: "grid", gap: 15, background: "#f8f7f2", padding: 24, borderRadius: 9, border: "1px solid #e7e7df" }}>
           <input name="website" type="text" value={form.website} onChange={e=>update("website",e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, opacity: 0 }}/>
