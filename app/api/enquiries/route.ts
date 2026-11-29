@@ -44,7 +44,11 @@ export async function POST(request: Request) {
     const resendKey = process.env.RESEND_API_KEY;
     const supabaseUrl = process.env.SUPABASE_URL;
     const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    if (!resendKey && !(supabaseUrl && supabaseKey)) {
+    const telegramToken = process.env.TELEGRAM_BOT_TOKEN;
+    const telegramChatId = process.env.TELEGRAM_CHAT_ID;
+    const telegramReady = Boolean(telegramToken && telegramChatId);
+
+    if (!resendKey && !(supabaseUrl && supabaseKey) && !telegramReady) {
       return NextResponse.json(
         { error: "The enquiry service is not connected yet. Please contact hello@indiabeyond.in directly." },
         { status: 503 }
@@ -68,7 +72,7 @@ export async function POST(request: Request) {
           subject: `New travel enquiry: ${enquiry.destination}`,
           html: `<h2>New India Beyond travel enquiry</h2><table style="border-collapse:collapse;width:100%">${lines}</table>`,
         }),
-      }).then(async response => ({ channel: "email", ok: response.ok })));
+      }).then(response => ({ channel: "email", ok: response.ok })));
     }
 
     if (supabaseUrl && supabaseKey) {
@@ -81,7 +85,36 @@ export async function POST(request: Request) {
           Prefer: "return=minimal",
         },
         body: JSON.stringify(enquiry),
-      }).then(async response => ({ channel: "database", ok: response.ok })));
+      }).then(response => ({ channel: "database", ok: response.ok })));
+    }
+
+    if (telegramReady) {
+      const telegramText = [
+        "🔔 NEW INDIA BEYOND ENQUIRY",
+        "",
+        `Name: ${enquiry.name}`,
+        `Phone: ${enquiry.phone}`,
+        `Email: ${enquiry.email}`,
+        `Country: ${enquiry.country || "Not specified"}`,
+        `Destination: ${enquiry.destination}`,
+        `Package: ${enquiry.package || "Not specified"}`,
+        `Arrival: ${enquiry.arrival_date}`,
+        `Departure: ${enquiry.departure_date || "Not specified"}`,
+        `Adults: ${enquiry.adults || "Not specified"}`,
+        `Children: ${enquiry.children || "Not specified"}`,
+        `Accommodation: ${enquiry.accommodation || "Not specified"}`,
+        `Budget: ${enquiry.budget || "Not specified"}`,
+        `Interests: ${enquiry.interests || "Not specified"}`,
+        `Message: ${enquiry.message || "Not specified"}`,
+        "",
+        "Status: New enquiry — NOT a confirmed booking.",
+        `Received: ${enquiry.created_at}`,
+      ].join("\n").slice(0, 3900);
+      tasks.push(fetch(`https://api.telegram.org/bot${telegramToken}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: telegramChatId, text: telegramText, disable_web_page_preview: true }),
+      }).then(response => ({ channel: "telegram", ok: response.ok })));
     }
 
     const results = await Promise.allSettled(tasks);
