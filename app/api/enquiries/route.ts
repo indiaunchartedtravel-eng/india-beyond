@@ -15,6 +15,16 @@ const isValidDateOnly = (value: string) => {
   const parsed = new Date(`${value}T00:00:00.000Z`);
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 };
+const indiaToday = () => {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const value = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
+  return [value("year"), value("month"), value("day")].join("-");
+};
 
 export async function POST(request: Request) {
   try {
@@ -53,6 +63,9 @@ export async function POST(request: Request) {
     }
     if (!isValidDateOnly(enquiry.arrival_date) || (enquiry.departure_date && !isValidDateOnly(enquiry.departure_date))) {
       return NextResponse.json({ error: "Please enter valid arrival and departure dates." }, { status: 400 });
+    }
+    if (enquiry.arrival_date < indiaToday()) {
+      return NextResponse.json({ error: "Arrival date cannot be in the past." }, { status: 400 });
     }
     if (enquiry.departure_date && enquiry.departure_date < enquiry.arrival_date) {
       return NextResponse.json({ error: "Departure date cannot be before arrival date." }, { status: 400 });
