@@ -61,7 +61,7 @@ export async function POST(request: Request) {
     if (!enquiry.name || !enquiry.email || !enquiry.phone || !enquiry.destination || !enquiry.arrival_date) {
       return response({ error: "Please complete all required fields." }, 400);
     }
-    if (!/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(enquiry.email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email)) {
       return response({ error: "Please enter a valid email address." }, 400);
     }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(enquiry.arrival_date) ||
