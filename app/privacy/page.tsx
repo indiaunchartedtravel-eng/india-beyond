@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SiteHeader, SiteFooter } from "../components/site-chrome";
 
 export const metadata: Metadata = {
   title: "Privacy Notice | India Beyond",
@@ -13,10 +13,9 @@ const paragraphStyle = { color: "#596b62", lineHeight: 1.85, fontSize: 15, margi
 
 export default function PrivacyPage() {
   return (
-    <main style={{ maxWidth: 900, margin: "0 auto", padding: "34px 24px 72px", color: "#1b332d" }}>
-      <nav style={{ fontSize: 13, marginBottom: 52, color: "#6b7b72" }}>
-        <Link href="/" style={{ color: "#315e52", textDecoration: "none" }}>India Beyond</Link> / Privacy notice
-      </nav>
+    <>
+      <SiteHeader />
+      <main style={{ maxWidth: 900, margin: "0 auto", padding: "34px 24px 72px", color: "#1b332d" }}>
       <header style={{ borderBottom: "1px solid #e6e9e3", paddingBottom: 28, marginBottom: 34 }}>
         <p style={{ color: "#987544", fontSize: 11, letterSpacing: 2, fontWeight: 700 }}>INFORMATION FOR TRAVELLERS</p>
         <h1 style={{ font: "500 clamp(40px, 7vw, 62px)/1.08 Georgia, serif", margin: "12px 0", color: "#1b332d" }}>Privacy notice</h1>
@@ -54,10 +53,8 @@ export default function PrivacyPage() {
           <p style={{ ...paragraphStyle, marginBottom: 0 }}>India Beyond · Delhi, India</p>
         </section>
       </article>
-      <footer style={{ display: "flex", gap: 20, flexWrap: "wrap", borderTop: "1px solid #e6e9e3", paddingTop: 22, fontSize: 13 }}>
-        <Link href="/" style={{ color: "#315e52" }}>Back to India Beyond</Link>
-        <Link href="/booking-terms" style={{ color: "#315e52" }}>Booking terms</Link>
-      </footer>
-    </main>
+      </main>
+      <SiteFooter />
+    </>
   );
 }
