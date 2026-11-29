@@ -61,11 +61,11 @@ export async function POST(request: Request) {
     if (!enquiry.name || !enquiry.email || !enquiry.phone || !enquiry.destination || !enquiry.arrival_date) {
       return response({ error: "Please complete all required fields." }, 400);
     }
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(enquiry.email)) {
+    if (!/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(enquiry.email)) {
       return response({ error: "Please enter a valid email address." }, 400);
     }
-    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(enquiry.arrival_date) ||
-        (enquiry.departure_date && !/^\\d{4}-\\d{2}-\\d{2}$/.test(enquiry.departure_date))) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(enquiry.arrival_date) ||
+        (enquiry.departure_date && !/^\d{4}-\d{2}-\d{2}$/.test(enquiry.departure_date))) {
       return response({ error: "Please enter valid travel dates." }, 400);
     }
 
@@ -95,14 +95,14 @@ export async function POST(request: Request) {
           from: process.env.ENQUIRY_FROM_EMAIL || "India Beyond <onboarding@resend.dev>",
           to: [process.env.ENQUIRY_TO_EMAIL || "hello@indiabeyond.in"],
           reply_to: enquiry.email,
-          subject: `New travel enquiry: ${enquiry.destination.replace(/[\\r\\n]/g, " ")}`,
+          subject: `New travel enquiry: ${enquiry.destination.replace(/[\r\n]/g, " ")}`,
           html: `<h2>New India Beyond travel enquiry</h2><table style="border-collapse:collapse;width:100%">${lines}</table>`,
         }),
       }).then(response => ({ ok: response.ok })));
     }
 
     if (supabaseUrl && supabaseKey) {
-      tasks.push(fetch(`${supabaseUrl.replace(/\\/$/, "")}/rest/v1/travel_enquiries`, {
+      tasks.push(fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/travel_enquiries`, {
         method: "POST",
         signal: AbortSignal.timeout(10_000),
         headers: {
