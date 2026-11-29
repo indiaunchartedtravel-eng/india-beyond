@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ...destinations.map((d) => ({ url: site + '/destinations/' + d.slug, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.8 })),
   ...tours.map((t) => ({ url: site + '/tours/' + t.slug, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.9 })),
   { url: site + '/group-departures', lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+  { url: site + '/experiences', lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
   { url: site + '/blog', lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
   ...blogPosts.map((post) => ({ url: site + '/blog/' + post.slug, lastModified: new Date(post.published), changeFrequency: 'monthly' as const, priority: 0.7 })),
  ];
