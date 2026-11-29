@@ -3,7 +3,7 @@ import { FormEvent, useState } from "react";
 import { ArrowRight } from "lucide-react";
 
 export default function WellnessEnquiryForm({ programme }: { programme: string }) {
-  const [form,setForm] = useState({name:"",email:"",phone:"",date:"",guests:"1",message:""});
+  const [form,setForm] = useState({name:"",email:"",phone:"",date:"",guests:"1",message:"",website:""});
   const [busy,setBusy] = useState(false);
   const [sent,setSent] = useState(false);
   const [error,setError] = useState("");
@@ -13,18 +13,19 @@ export default function WellnessEnquiryForm({ programme }: { programme: string }
     try{
       const response=await fetch("/api/enquiries",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
         name:form.name,email:form.email,phone:form.phone,destination:"Goa, India",date:form.date,
-        travellers:form.guests,package:programme,interests:"Wellness & Ayurveda",
+        travellers:form.guests,package:programme,interests:"Wellness & Ayurveda",website:form.website,
         message:[`Wellness programme enquiry: ${programme}`,`Number of guests: ${form.guests}`,form.message].filter(Boolean).join("\n")
       })});
       const result=await response.json();
       if(!response.ok)throw new Error(result.error||"Unable to send enquiry. Please try again.");
-      setSent(true);setForm({name:"",email:"",phone:"",date:"",guests:"1",message:""});
+      setSent(true);setForm({name:"",email:"",phone:"",date:"",guests:"1",message:"",website:""});
     }catch(err){setError(err instanceof Error?err.message:"Unable to send enquiry. Please email hello@indiabeyond.in.");}
     finally{setBusy(false);}
   }
   const input={width:"100%",padding:"11px 12px",border:"1px solid #dfe4dd",borderRadius:5,font:"13px 'DM Sans',sans-serif",background:"#fff",color:"#1b332d"} as const;
   const label={display:"grid",gap:6,fontSize:11,fontWeight:600,color:"#52635b"} as const;
   return <form onSubmit={submit} className="wellness-enquiry-form">
+    <input name="website" type="text" value={form.website} onChange={e=>change("website",e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{position:"absolute",left:"-10000px",width:1,height:1,opacity:0}}/>
     <label style={label}>Your name *<input style={input} required value={form.name} onChange={e=>change("name",e.target.value)} placeholder="Full name"/></label>
     <label style={label}>Email address *<input style={input} type="email" required value={form.email} onChange={e=>change("email",e.target.value)} placeholder="you@example.com"/></label>
     <label style={label}>WhatsApp / phone *<input style={input} type="tel" required value={form.phone} onChange={e=>change("phone",e.target.value)} placeholder="+ country code and number"/></label>
