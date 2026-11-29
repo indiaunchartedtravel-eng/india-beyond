@@ -251,3 +251,46 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .route-map-open:hover{text-decoration:underline}
 .route-map-note{font-size:13px;color:#667571}
 @media(max-width:640px){.tour-route-map{padding:16px}.route-map-stops{gap:8px}.route-map-stops li{font-size:12px}}
+
+
+/* Experience-led travel collection */
+.experience-page{color:#1d302b;background:#fbfaf6}
+.experience-hero{position:relative;min-height:510px;display:flex;align-items:center;overflow:hidden;background:#203f37}
+.experience-hero-image{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,35,30,.88),rgba(14,35,30,.58) 55%,rgba(14,35,30,.18)),url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=2000&q=90') center/cover}
+.experience-hero-content{position:relative;z-index:1;max-width:1120px;width:100%;margin:0 auto;padding:90px 30px;color:#fff}
+.experience-eyebrow,.experience-kicker{font-size:10px;letter-spacing:.18em;font-weight:700;color:#c9b48b;text-transform:uppercase}
+.experience-hero h1{font:500 clamp(42px,6vw,68px)/1.06 'Playfair Display',serif;max-width:720px;margin:20px 0}
+.experience-hero-content>p{max-width:620px;color:#e1e8e3;font-size:16px;line-height:1.8}
+.experience-hero-actions{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.experience-primary{display:inline-flex;align-items:center;gap:12px;background:#d9c29a;color:#203c34;padding:14px 20px;border-radius:5px;text-decoration:none;font-weight:700;font-size:13px}
+.experience-secondary{color:#fff;text-decoration:none;font-size:13px;border-bottom:1px solid #d9c29a;padding:8px 0}
+.experience-hero-note{display:block;margin-top:22px;color:#d4ded8;font-size:11px}
+.experience-intro{max-width:1120px;margin:0 auto;padding:76px 30px 42px;display:grid;grid-template-columns:1fr .8fr;gap:70px;align-items:end}
+.experience-intro h2,.experience-how h2,.experience-cta h2{font:500 clamp(30px,4vw,43px)/1.15 'Playfair Display',serif;margin:13px 0 0}
+.experience-intro>p,.experience-how-heading>p,.experience-cta p{font-size:14px;line-height:1.8;color:#667571;margin:0}
+.experience-collection-grid{max-width:1180px;margin:0 auto;padding:10px 30px 80px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.experience-card{background:#fff;border:1px solid #e9e8e1;border-radius:13px;overflow:hidden;display:flex;flex-direction:column}
+.experience-card-image{height:220px;background-position:center;background-size:cover;display:flex;justify-content:space-between;align-items:flex-start;padding:16px;color:#fff}
+.experience-card-image>span{font-size:11px;letter-spacing:.12em;background:rgba(23,47,40,.75);padding:7px 10px;border-radius:30px}
+.experience-card-image svg{background:rgba(23,47,40,.75);padding:8px;box-sizing:content-box;border-radius:50%}
+.experience-card-content{padding:25px 27px 27px;display:flex;flex-direction:column;flex:1}
+.experience-card-tag{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#9b8258;font-weight:700}
+.experience-card h2{font:500 27px/1.2 'Playfair Display',serif;margin:10px 0}
+.experience-card p{font-size:13px;line-height:1.75;color:#667571;margin:0 0 14px}
+.experience-card ul{padding-left:18px;margin:0 0 22px;color:#40574f;font-size:12px;line-height:1.9}
+.experience-card-link{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:15px;border-top:1px solid #ecebe5;color:#285346;text-decoration:none;font-size:12px;font-weight:700}
+.experience-card-link:hover{text-decoration:underline}
+.experience-how{background:#f0ede4;padding:68px max(30px,calc((100% - 1120px)/2));display:grid;grid-template-columns:.8fr 1fr;gap:65px}
+.experience-how-heading>p{margin-top:18px}
+.experience-step-list{display:grid;gap:22px}
+.experience-step{display:flex;gap:18px;padding-bottom:20px;border-bottom:1px solid #dcd9cf}
+.experience-step>span{font-size:12px;color:#a48b61;font-weight:700}
+.experience-step h3{font-size:15px;margin:0 0 7px}
+.experience-step p{font-size:12px;line-height:1.7;color:#667571;margin:0}
+.experience-cta{max-width:1120px;margin:65px auto;padding:38px 40px;background:#244c43;color:#fff;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.experience-cta .experience-kicker{color:#d9c29a}
+.experience-cta h2{max-width:650px}
+.experience-cta p{max-width:650px;color:#d7e0da;margin-top:12px}
+.experience-cta .experience-primary{flex-shrink:0}
+.experience-disclaimer{max-width:1120px;margin:0 auto;padding:0 30px 40px;color:#7b8580;font-size:10px;line-height:1.8}
+@media(max-width:760px){.experience-hero{min-height:480px}.experience-hero-content{padding:72px 23px}.experience-intro{grid-template-columns:1fr;gap:18px;padding:54px 23px 28px}.experience-collection-grid{grid-template-columns:1fr;padding:8px 18px 55px}.experience-how{grid-template-columns:1fr;gap:28px;padding:52px 23px}.experience-cta{margin:25px 18px 40px;padding:30px 24px;display:grid}.experience-card-image{height:190px}}
