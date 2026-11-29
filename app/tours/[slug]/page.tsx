@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { tours } from "../../../lib/travel-data";
+import TourRouteMap from "../../components/tour-route-map";
 
 const site = "https://india-beyond.vercel.app";
 const money = (n:number) => n > 0 ? "₹" + n.toLocaleString("en-IN") : "Price on request";
@@ -26,6 +27,7 @@ export default function TourPage({ params }: { params: { slug: string } }) {
     <header className="editorial-hero tour-editorial-hero"><div className="eyebrow">INDIA BEYOND · {t.category.toUpperCase()}</div><h1>{t.name}</h1><p>{t.summary}</p><div className="editorial-hero-meta"><span>{t.days} days / {t.days-1} nights</span><span>{t.region}</span><span>Private or small group, subject to confirmation</span></div><div className="tour-hero-price"><small>PRICE ON REQUEST</small><strong>{money(t.priceFrom)}</strong><span>Planning guide only · request a date-specific quote</span></div><a className="search-btn editorial-cta" href={`/?destination=${encodeURIComponent(t.region)}&package=${encodeURIComponent(t.name)}#enquiry`}>Request this tour <span>→</span></a></header>
     <div className="editorial-layout"><article className="editorial-content">
       <section><div className="eyebrow dark">AT A GLANCE</div><h2>Who this journey is for</h2><div className="editorial-chip-list">{t.bestFor.map(x=><span key={x}>{x}</span>)}</div><h2>Trip highlights</h2><ul className="editorial-check-list">{t.highlights.map(x=><li key={x}>{x}</li>)}</ul></section>
+      <section><div className="eyebrow dark">EXPLORE THE ROUTE</div><h2>Your journey on the map</h2><TourRouteMap stops={t.region.split("·").map((stop) => stop.trim()).filter(Boolean)} /><p className="route-map-note">Route overview is indicative. Final stop order, overnight stays and road connections are confirmed in your personalised itinerary.</p></section>
       <section><div className="eyebrow dark">YOUR ROUTE</div><h2>Day-by-day itinerary</h2><p>The following is a suggested programme. Sightseeing order, hotel names, timings, guides and transport are finalised in your written quotation.</p><div className="editorial-itinerary">{t.itinerary.map((d,i)=><article key={d.day}><span>{String(i+1).padStart(2,"0")}</span><div><small>{d.day}</small><h3>{d.title}</h3><p>{d.description}</p></div></article>)}</div></section>
       <section><div className="eyebrow dark">CLEAR BEFORE YOU BOOK</div><h2>What’s included</h2><ul className="editorial-check-list">{t.included.map(x=><li key={x}>{x}</li>)}</ul><h2>What’s not included</h2><ul className="editorial-minus-list">{t.excluded.map(x=><li key={x}>{x}</li>)}</ul></section>
       <section><div className="eyebrow dark">IMPORTANT TRIP NOTES</div><h2>Good to know</h2><ul className="editorial-check-list">{t.notes.map(x=><li key={x}>{x}</li>)}</ul></section>
