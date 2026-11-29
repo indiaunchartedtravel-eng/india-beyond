@@ -47,6 +47,12 @@ export async function POST(request: Request) {
     if (!enquiry.name || !enquiry.email || !enquiry.phone || !enquiry.destination || !enquiry.arrival_date) {
       return NextResponse.json({ error: "Please complete all required fields." }, { status: 400 });
     }
+    if (!isValidDateOnly(enquiry.arrival_date) || (enquiry.departure_date && !isValidDateOnly(enquiry.departure_date))) {
+      return NextResponse.json({ error: "Please enter valid arrival and departure dates." }, { status: 400 });
+    }
+    if (enquiry.departure_date && enquiry.departure_date < enquiry.arrival_date) {
+      return NextResponse.json({ error: "Departure date cannot be before arrival date." }, { status: 400 });
+    }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email)) {
       return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
     }
