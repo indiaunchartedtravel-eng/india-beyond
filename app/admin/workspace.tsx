@@ -14,7 +14,8 @@ const departments = [
   {name:"Operations",desc:"Delivery checklists, suppliers and service quality",icon:Workflow},
 ];
 const modules = [
-  {key:"enquiries",label:"Website enquiries",icon:Mail,desc:"Retreat and travel enquiries awaiting follow-up"},\n  {key:"customers",label:"Customers",icon:Users,desc:"Customer profiles and lead history"},
+  {key:"enquiries",label:"Website enquiries",icon:Mail,desc:"Retreat and travel enquiries awaiting follow-up"},
+  {key:"customers",label:"Customers",icon:Users,desc:"Customer profiles and lead history"},
   {key:"tours",label:"Tour products",icon:Package,desc:"Your own products, costs and selling prices"},
   {key:"quotes",label:"Quotations",icon:Mail,desc:"Prepare and review customer proposals"},
   {key:"bookings",label:"Bookings",icon:CalendarCheck,desc:"Enquiry, pending, confirmed and completed"},
