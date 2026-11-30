@@ -1,29 +1,42 @@
-# India Uncharted – Travel & Wellness Marketplace Starter
+# India Uncharted – Travel & Wellness Portal
 
-Next.js 14 application for India Uncharted. The homepage contains an initial catalogue of 50 sample tour, retreat and experience concepts across India, including Rajasthan, Kerala, Goa, Kashmir, the Himalayas, yoga, Ayurveda, Panchakarma, surf, wildlife and culture.
+India Uncharted is a Next.js 15.5 application for India tour discovery, private itineraries, group departures, local experiences and wellness retreats. The site includes individual destination and tour pages, a Goa wellness programme area, a retreat discovery directory across India, a retreat-hosting enquiry page, a travel journal and an owner-only CRM/CMS workspace.
 
 ## Run locally
 
-1. Install Node.js 20 or newer.
-2. In this folder run `npm install`.
-3. Run `npm run dev` and open http://localhost:3000.
-4. Run `npm run build` before deployment.
+1. Install Node.js 20.9 or newer.
+2. Run `npm install`.
+3. Copy `.env.example` to `.env.local` and add the required values.
+4. Run `npm run dev` and open http://localhost:3000.
+5. Run `npm run build` before deployment.
 
-## Deploy to Vercel
+## Environment variables
 
-Push this project to the connected GitHub repository and let Vercel deploy the `main` branch. The project root is this folder (the folder containing `package.json`).
+- `SUPABASE_URL` and `SUPABASE_ANON_KEY`: public website enquiry submissions and published CMS page reads.
+- `SUPABASE_SERVICE_ROLE_KEY`: required by the server-only owner CRM/CMS APIs. Store as a sensitive Vercel variable; never add it to client-side code or commit it.
+- `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET`: owner login and signed session cookie. Keep both as sensitive server-side variables.
+- `ENQUIRY_TO_EMAIL`: inbox for new enquiry notifications.
+- `RESEND_API_KEY` and `ENQUIRY_FROM_EMAIL`: optional Resend email delivery. The sender address must be verified with the email provider.
+- `NEXT_PUBLIC_SITE_URL`: public canonical site URL, currently `https://indiauncharted.com`.
 
-## Important before accepting real bookings
+## Current booking model
 
-- All package prices are illustrative starting-price suggestions, not supplier-confirmed quotes.
-- Package availability, accommodation, transport, meals, inclusions, permits, surf conditions, safari slots and retreat schedules must be confirmed with operating partners before publishing as bookable.
-- Ayurveda/Panchakarma content is descriptive only. A qualified practitioner and the actual retreat provider must confirm programme details, suitability, contraindications and treatment plans. Do not make medical cure claims.
-- The enquiry form currently opens the visitor's email application; it does not save enquiries to a database or send email automatically.
-- The Admin button is a front-end catalogue editor preview. Edits are held in browser memory only and are not persistent or protected by login. Export JSON to preserve edited content. A production admin panel requires a database, server-side APIs, authentication and role permissions.
-- Online payments, customer accounts, partner accounts, live availability, booking confirmations and automated email/WhatsApp notifications are not connected yet.
-- Replace the placeholder contact addresses `indiaunchartedtravel@gmail.com` and `indiaunchartedtravel@gmail.com` with verified working mailboxes before launch.
-- Review all copy, pricing, legal policies, tax treatment, supplier contracts and customer terms before taking payment.
+The site is enquiry-first. A submitted website enquiry is stored in Supabase when the public database settings are configured. The enquiry is not a confirmed reservation. The team must confirm supplier availability, dates, room category, itinerary, total price, inclusions, payment terms and cancellation terms in writing.
 
-## Included SEO foundations
+Live inventory, instant booking, online payment collection, customer accounts and supplier logins are not enabled. Retreat and centre directory entries are discovery listings, not paid endorsements or clinical certifications.
 
-Global metadata, title, description, keywords, Open Graph metadata, robots.txt and a basic sitemap are included. Package-specific SEO fields are available in the Admin preview and can be exported. For strong organic search visibility, the next production phase should create crawlable individual package and destination routes with unique server-rendered metadata, schema markup and editorial internal links.
+## Owner CRM and CMS
+
+The owner workspace is available at `/admin`. Its CRM modules cover enquiries, customers, tours, quotes, bookings, finance entries, tasks, approvals and activity history. The CMS stores page content and SEO fields; only pages marked as published are readable on the public website. The owner APIs require `SUPABASE_SERVICE_ROLE_KEY`, which must remain server-side.
+
+## SEO and legacy URLs
+
+The canonical host is `https://indiauncharted.com`. The sitemap includes destination pages, tour pages, wellness destinations, programmes, blog articles and published CMS pages. The robots file excludes the owner workspace and admin APIs. Known older package URLs are permanently redirected to their matching India Uncharted itinerary pages; keep the redirect map updated whenever a legacy URL is replaced.
+
+## Important publishing checks
+
+- Prices are planning examples or price-on-request until confirmed with suppliers for the traveller's dates and group size.
+- Hotel availability, transport, guides, permits, safaris, desert activities, yoga schedules and retreat services must be confirmed before being described as bookable.
+- Ayurveda and Panchakarma services must be assessed and provided by appropriately qualified practitioners. Do not promise cures, guaranteed detoxification or medical outcomes.
+- Verify every retreat provider's current operations, exact location, services, qualifications, price and cancellation terms before confirming a booking.
+- Review legal policies, tax treatment, supplier agreements and customer terms before accepting payments.
