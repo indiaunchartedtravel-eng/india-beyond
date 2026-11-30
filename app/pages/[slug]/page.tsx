@@ -32,8 +32,9 @@ async function getPublishedPage(slug: string): Promise<CmsPage | null> {
   return rows[0] ?? null;
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const page = await getPublishedPage(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const page = await getPublishedPage(slug);
   if (!page) return { title: "Page not found | India Uncharted" };
   return {
     title: page.seo_title || page.title,
@@ -42,8 +43,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default async function CmsPublicPage({ params }: { params: { slug: string } }) {
-  const page = await getPublishedPage(params.slug);
+export default async function CmsPublicPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const page = await getPublishedPage(slug);
   if (!page) notFound();
 
   return (
