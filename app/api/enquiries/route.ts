@@ -155,7 +155,7 @@ export async function POST(request: Request) {
     const results = await Promise.allSettled(tasks);
     const saved = results.some(result => result.status === "fulfilled" && result.value.ok);
     if (!saved) {
-      return NextResponse.json({ error: "We could not deliver your enquiry just now. Please email hello@indiabeyond.in." }, { status: 502 });
+      return NextResponse.json({ error: "We could not deliver your enquiry just now. Please try again later." }, { status: 502 });
     }
 
     return NextResponse.json({ ok: true });
