@@ -17,7 +17,8 @@ async function countRows(base: string, key: string, table: string) {
 }
 
 export async function GET() {
-  if (!verifyAdminToken(cookies().get(ADMIN_COOKIE)?.value)) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
+  const cookieStore = await cookies();
+  if (!verifyAdminToken(cookieStore.get(ADMIN_COOKIE)?.value)) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
   const url = process.env.SUPABASE_URL?.replace(/\/$/, "");
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return NextResponse.json({ connected: false, counts: {}, message: "Server-side database credentials are not configured. Add the Supabase URL and service-role key in Vercel to connect the owner workspace." });
