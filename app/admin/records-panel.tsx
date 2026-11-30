@@ -90,7 +90,7 @@ export default function RecordsPanel({ module }: { module: string }) {
     </div>
     <div style={{overflowX:"auto",background:"#fff",border:"1px solid #e2e8e4",borderRadius:12}}>
       <table style={{width:"100%",borderCollapse:"collapse",fontSize:13}}>
-        <thead><tr>{config.columns.map(c=><th key={c} style={{textAlign:"left",padding:12,borderBottom:"1px solid #e8ece9",whiteSpace:"nowrap"}}>{c.replaceAll("_"," ")}</th>)}<th style={{padding:12,borderBottom:"1px solid #e8ece9"}}>Action</th></tr></thead>
+        <thead><tr>{config.columns.map(c=><th key={c} style={{textAlign:"left",padding:12,borderBottom:"1px solid #e8ece9",whiteSpace:"nowrap"}}>{c.replace(/_/g," ")}</th>)}<th style={{padding:12,borderBottom:"1px solid #e8ece9"}}>Action</th></tr></thead>
         <tbody>{rows.map((row,i)=><tr key={String(row.id||i)}>{config.columns.map(c=><td key={c} style={{padding:12,borderBottom:"1px solid #f0f2f1",maxWidth:220,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{row[c]===null||row[c]===undefined?"—":typeof row[c]==="object"?JSON.stringify(row[c]):String(row[c])}</td>)}<td style={{padding:12,borderBottom:"1px solid #f0f2f1"}}><button onClick={()=>remove(row.id)} style={{border:0,background:"transparent",color:"#a33",cursor:"pointer"}}>Delete</button></td></tr>)}
         {!loading&&rows.length===0&&<tr><td colSpan={config.columns.length+1} style={{padding:20,textAlign:"center",color:"#718078"}}>No records yet.</td></tr>}
         {loading&&<tr><td colSpan={config.columns.length+1} style={{padding:20,textAlign:"center",color:"#718078"}}>Loading records…</td></tr>}
