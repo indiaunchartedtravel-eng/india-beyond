@@ -3,7 +3,7 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 
 type Field = { key: string; label: string; kind?: "number" | "date" | "json" | "boolean" | "customer" | "tour" | "quote" };
-const configs: Record<string, { title: string; fields: Field[]; columns: string[] }> = {
+const configs: Record<string, { title: string; fields: Field[]; columns: string[] }> = {\n  enquiries: { title: "Website enquiries", fields: [{key:"contact_name",label:"Name"},{key:"email",label:"Email"},{key:"phone",label:"Phone"},{key:"country",label:"Country"},{key:"destination",label:"Destination"},{key:"centre_name",label:"Retreat / centre"},{key:"programme",label:"Programme"},{key:"arrival_date",label:"Arrival date",kind:"date"},{key:"travellers",label:"Travellers"},{key:"interest",label:"Interest"},{key:"status",label:"Status"},{key:"message",label:"Message"}], columns:["contact_name","email","destination","centre_name","arrival_date","status","created_at"] },
   customers: { title: "Customers", fields: [{key:"full_name",label:"Full name"},{key:"email",label:"Email"},{key:"phone",label:"Phone"},{key:"country",label:"Country"},{key:"lead_source",label:"Lead source"},{key:"status",label:"Status"}], columns:["full_name","email","phone","country","status"] },
   tours: { title: "Tour products", fields: [{key:"title",label:"Tour title"},{key:"destination",label:"Destination"},{key:"code",label:"Product code"},{key:"duration_days",label:"Days",kind:"number"},{key:"duration_nights",label:"Nights",kind:"number"},{key:"category",label:"Category"},{key:"selling_price",label:"Selling price",kind:"number"},{key:"currency",label:"Currency"}], columns:["title","destination","duration_days","selling_price","status"] },
   quotes: { title: "Quotations", fields: [{key:"quote_number",label:"Quote number"},{key:"customer_id",label:"Customer",kind:"customer"},{key:"tour_id",label:"Tour product",kind:"tour"},{key:"total",label:"Total",kind:"number"},{key:"currency",label:"Currency"},{key:"valid_until",label:"Valid until",kind:"date"},{key:"terms",label:"Terms"}], columns:["quote_number","status","total","currency","valid_until"] },
@@ -13,7 +13,7 @@ const configs: Record<string, { title: string; fields: Field[]; columns: string[
   approvals: { title: "Approval centre", fields: [{key:"action_type",label:"Action type"},{key:"title",label:"Approval title"},{key:"description",label:"Description"},{key:"status",label:"Status"},{key:"decision_note",label:"Decision note"}], columns:["title","action_type","status","created_at"] },
 };
 
-const tableFor: Record<string,string> = { customers:"ib_customers", tours:"ib_tours", quotes:"ib_quotes", bookings:"ib_bookings", finance:"ib_finance_entries", tasks:"ib_tasks", approvals:"ib_approvals" };
+const tableFor: Record<string,string> = { enquiries:"ib_enquiries", customers:"ib_customers", tours:"ib_tours", quotes:"ib_quotes", bookings:"ib_bookings", finance:"ib_finance_entries", tasks:"ib_tasks", approvals:"ib_approvals" };
 
 export default function RecordsPanel({ module }: { module: string }) {
   const config = configs[module];
