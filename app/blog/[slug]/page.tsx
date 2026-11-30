@@ -4,14 +4,15 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Clock3 } from 'lucide-react';
 import { blogPosts, getBlogPost } from '../blog-data';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const post = getBlogPost(params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getBlogPost(slug);
   if (!post) return { title: 'Article not found' };
   return {
     title: post.title,
@@ -28,8 +29,9 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function BlogArticle({ params }: Props) {
-  const post = getBlogPost(params.slug);
+export default async function BlogArticle({ params }: Props) {
+  const { slug } = await params;
+  const post = getBlogPost(slug);
   if (!post) notFound();
   const related = blogPosts.filter((item) => item.slug !== post.slug && item.category !== post.category).slice(0, 3);
   const articleUrl = `https://indiauncharted.com/blog/${post.slug}`;
