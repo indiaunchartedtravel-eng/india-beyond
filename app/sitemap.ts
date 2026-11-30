@@ -7,7 +7,7 @@ import { retreatDestinations } from '../lib/retreat-directory';
 const site = 'https://indiauncharted.com';
 
 async function getPublishedCmsSlugs(): Promise<string[]> {
-  const base = process.env.SUPABASE_URL?.replace(/\\/+$/, '');
+  const base = process.env.SUPABASE_URL?.replace(/\/+$/, '');
   const key = process.env.SUPABASE_ANON_KEY;
   if (!base || !key) return [];
   try {
