@@ -43,7 +43,7 @@ export async function POST(request: Request) {
     }
     const response = await fetch(`${supabaseUrl.replace(/\\/$/, "")}/rest/v1/ib_enquiries`, {
       method: "POST",
-      headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}`, "Content-Type": "application/json", Prefer: useServiceRole ? "return=representation" : "return=minimal" },
+      headers: { apikey: supabaseKey, ...(useServiceRole ? { Authorization: `Bearer ${supabaseKey}` } : {}), "Content-Type": "application/json", Prefer: useServiceRole ? "return=representation" : "return=minimal" },
       body: JSON.stringify(enquiry)
     });
     if (!response.ok) {
