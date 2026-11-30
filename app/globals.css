@@ -341,3 +341,44 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .site-footer-bottom{max-width:1240px;margin:0 auto;border-top:1px solid #36564b;padding-top:18px;display:flex;justify-content:space-between;gap:16px;color:#b5c5bb;font-size:10px}
 @media(max-width:760px){.site-footer{padding:42px 7% 20px}.site-footer-inner{grid-template-columns:1fr 1fr;gap:30px 22px}.site-footer-brand{grid-column:1/-1;max-width:440px}.site-footer-bottom{flex-direction:column;gap:8px}}
 @media(max-width:420px){.site-footer-inner{grid-template-columns:1fr 1fr;gap:25px 16px}.site-footer-column a,.site-footer-column span{font-size:11px}}
+
+
+/* Homepage polish: clear hierarchy, calmer spacing and four obvious ways into the marketplace */
+.header{padding-left:5%;padding-right:5%;gap:22px}
+.brand{flex:0 0 auto}
+.nav{gap:clamp(10px,1.15vw,19px);justify-content:center;flex:1;min-width:0}
+.nav a{font-size:11px;white-space:nowrap}
+.header-actions{flex:0 0 auto}
+.hero{min-height:620px}
+.hero-content{max-width:650px}
+.hero h1{font-size:clamp(58px,6.2vw,78px)}
+.search-panel{width:min(1120px,90%);border:1px solid #f0eee8}
+.home-pathways{padding:78px 8% 68px;background:#f7f6f1}
+.home-pathways-heading{max-width:1240px;margin:0 auto 28px;display:flex;align-items:end;justify-content:space-between;gap:28px}
+.home-pathways-heading h2{font:500 clamp(30px,3.7vw,43px)/1.15 'Playfair Display',serif;margin:12px 0 9px;color:#192d2b}
+.home-pathways-heading p{max-width:650px;font-size:13px;line-height:1.8;color:#667571;margin:0}
+.home-pathways-all,.home-pathways-foot a{display:inline-flex;align-items:center;gap:8px;color:#244c43;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}
+.home-pathways-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.home-pathway{min-height:260px;border-radius:7px;overflow:hidden;padding:22px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;position:relative;color:#fff;text-decoration:none;background-size:cover;background-position:center;isolation:isolate;transition:transform .2s ease}
+.home-pathway:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(14,34,29,.91),rgba(14,34,29,.10) 90%)}
+.home-pathway:hover{transform:translateY(-3px)}
+.home-pathway>span{font-size:9px;letter-spacing:1.4px;color:#e9d6b5;margin-bottom:auto}
+.home-pathway strong{font:500 24px/1.15 'Playfair Display',serif;max-width:230px;margin:24px 0 8px}
+.home-pathway small{font-size:11px;line-height:1.65;color:#e1e8e3;max-width:240px;min-height:54px}
+.home-pathway b{display:flex;align-items:center;gap:7px;font-size:11px;margin-top:17px;color:#f0dcb8}
+.home-pathway-tours{background-image:url('https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=900&q=85')}
+.home-pathway-wellness{background-image:url('https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=900&q=85')}
+.home-pathway-groups{background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85')}
+.home-pathway-host{background-image:url('https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=85')}
+.home-pathways-foot{max-width:1240px;margin:20px auto 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;color:#718078}
+.deals-section{padding-top:82px;padding-bottom:72px}
+.deal-card{border-radius:8px;box-shadow:0 7px 25px rgba(25,45,43,.06)}
+.deal-card-image{min-height:220px}
+.destination-card,.tour-card,.wellness-grid>div{border-radius:8px}
+.tour-card{box-shadow:0 5px 18px rgba(25,45,43,.035)}
+.section-head{gap:22px}
+.section-head>div{max-width:760px}
+.travel-faq .general-faq-grid{gap:0 28px}
+@media(max-width:1100px){.header{gap:14px}.nav{gap:10px}.nav a{font-size:10px}.home-pathways{padding-left:5%;padding-right:5%}.home-pathways-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.header{padding:0 5%}.nav{gap:0}.nav a{font-size:14px}.home-pathways{padding:56px 6%}.home-pathways-heading{align-items:flex-start;flex-direction:column;gap:14px}.home-pathways-grid{grid-template-columns:1fr 1fr}.home-pathway{min-height:230px;padding:17px}.home-pathway strong{font-size:21px}.hero{min-height:690px}}
+@media(max-width:480px){.home-pathways-grid{grid-template-columns:1fr}.home-pathway{min-height:210px}.home-pathways-foot{align-items:flex-start;flex-direction:column}.home-pathways-heading h2{font-size:32px}.hero h1{font-size:54px}}
