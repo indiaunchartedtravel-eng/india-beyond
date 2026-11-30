@@ -6,8 +6,24 @@ import { retreatDestinations } from '../lib/retreat-directory';
 
 const site = 'https://indiauncharted.com';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+async function getPublishedCmsSlugs(): Promise<string[]> {
+  const base = process.env.SUPABASE_URL?.replace(/\\/+$/, '');
+  const key = process.env.SUPABASE_ANON_KEY;
+  if (!base || !key) return [];
+  try {
+    const query = new URLSearchParams({ select: 'slug', status: 'eq.published', order: 'updated_at.desc', limit: '500' });
+    const response = await fetch(`${base}/rest/v1/ib_cms_pages?${query.toString()}`, { headers: { apikey: key }, next: { revalidate: 300 } });
+    if (!response.ok) return [];
+    const rows = (await response.json()) as Array<{ slug?: string }>;
+    return rows.map((row) => row.slug).filter((slug): slug is string => !!slug);
+  } catch {
+    return [];
+  }
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
+  const cmsSlugs = await getPublishedCmsSlugs();
   return [
     { url: site + '/', lastModified: now, changeFrequency: 'weekly', priority: 1 },
     ...destinations.map((destination) => ({
@@ -30,6 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   { url: site + '/wellness/host-a-retreat', lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
   ...wellnessPackages.map((programme) => ({ url: site + '/wellness/programmes/' + programme.slug, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.8 })),
   { url: site + '/blog', lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    ...cmsSlugs.map((slug) => ({ url: site + '/pages/' + slug, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.65 })),
     ...blogPosts.map((post) => ({
       url: site + '/blog/' + post.slug,
       lastModified: new Date(post.published),
