@@ -81,6 +81,39 @@ export const retreatDestinations: RetreatDestination[] = [
       { name: "Sree Shanti Wellness", place: "Nerul, North Goa", type: ["Ayurveda", "Wellness"], setting: "Wellness centre", note: "A centre name listed in public retreat directories. Verify current programme availability and exact services with the provider.", sourceNote: directorySource },
       { name: "Bhakti Kutir", place: "Palolem, South Goa", type: ["Yoga", "Wellness"], setting: "Nature and yoga retreat setting", note: "A nature-led stay listed in public retreat directories. Confirm whether the current offering matches your intended retreat dates and needs.", sourceNote: directorySource }
     ]
+  },
+  {
+    slug: "tamil-nadu",
+    name: "Tamil Nadu",
+    intro: "Tamil Nadu offers Ayurveda healing villages, yoga and meditation stays, temple towns and nature-based wellness experiences. Coimbatore is a useful starting point for travellers comparing residential Ayurveda programmes.",
+    bestFor: ["Residential Ayurveda stays", "Yoga and meditation retreats", "Wellness trips combined with culture and nature"],
+    experiences: ["Ayurveda consultations and residential programmes", "Yoga, meditation and retreat hosting", "Local spiritual and cultural excursions"],
+    centres: [
+      { name: "Vaidyagrama Ayurveda Healing Village", place: "Coimbatore", type: ["Ayurveda", "Panchakarma", "Yoga"], setting: "Residential Ayurveda healing village", note: "The official site describes residential Ayurveda programmes, consultations, therapies and retreat hosting. Programme duration and treatment sequence are decided by the responsible Vaidya; request current written details.", sourceNote: "Official provider information: vaidyagrama.com", website: "https://www.vaidyagrama.com/" }
+    ]
+  },
+  {
+    slug: "himachal-pradesh",
+    name: "Himachal Pradesh",
+    intro: "Dharamshala, Dharamkot and the surrounding Himalayan foothills appeal to travellers looking for yoga, meditation, quiet retreat stays and selected Ayurveda programmes in a mountain setting.",
+    bestFor: ["Yoga and meditation retreats", "Himalayan nature stays", "Ayurveda programmes in a mountain setting"],
+    experiences: ["Yoga, breathwork and meditation", "Residential Ayurveda consultations and programmes", "Quiet mountain and village stays"],
+    centres: [
+      { name: "Ayuskama Ayurveda", place: "Bhagsunag, Dharamshala", type: ["Ayurveda", "Panchakarma", "Wellness"], setting: "Himalayan Ayurveda retreat", note: "The provider describes residential rooms, Ayurveda consultations and practitioner-planned programmes. Confirm practitioner details, suitability, room availability and current inclusions.", sourceNote: "Official provider information: ayuskama.com", website: "https://www.ayuskama.com/stay-with-us" },
+      { name: "Bhagsu Yoga Institute", place: "Dharamshala", type: ["Yoga", "Meditation", "Retreats"], setting: "Yoga institute and ashram stay", note: "The provider lists yoga, meditation and retreat formats ranging from short stays to longer programmes. Confirm dates, accommodation, teacher details and what the fee includes.", sourceNote: "Official provider information: bhagsuyogaashram.in", website: "https://bhagsuyogaashram.in/" }
+    ]
+  },
+  {
+    slug: "rajasthan",
+    name: "Rajasthan",
+    intro: "Rajasthan is known for heritage journeys, but travellers can also research Ayurveda, yoga and nature-cure options around Jodhpur and Jaipur. These can be combined with a wider cultural itinerary when the provider confirms dates and services.",
+    bestFor: ["Ayurveda and restorative stays", "Yoga and nature-cure experiences", "Wellness combined with heritage travel"],
+    experiences: ["Ayurveda consultations and therapies where offered", "Yoga and nature-cure programmes", "Heritage, food and desert experiences"],
+    centres: [
+      { name: "Sawitri Ayurveda", place: "Jodhpur", type: ["Ayurveda", "Panchakarma", "Wellness"], setting: "Boutique Ayurvedic wellness retreat", note: "The provider describes traditional Ayurveda therapies, wellness programmes and cottage-style accommodation. Confirm the clinical team, current programme, room availability and written pricing.", sourceNote: "Official provider information: sawitriayurveda.in", website: "https://www.sawitriayurveda.in/" },
+      { name: "Yoga Sadhana Ashram", place: "Jaipur", type: ["Yoga", "Ashram"], setting: "Yoga ashram", note: "Listed by Rajasthan Tourism as a yoga and naturopathy teaching centre. Confirm whether residential stays and current classes are available to visitors.", sourceNote: "Rajasthan Tourism public information." },
+      { name: "Nature Cure Centre", place: "Jaipur", type: ["Nature Cure", "Wellness"], setting: "Nature-cure centre", note: "Listed by Rajasthan Tourism among Jaipur nature-cure options. Contact the relevant authority to confirm present operations, admission criteria and services.", sourceNote: "Rajasthan Tourism public information." }
+    ]
   }
 ];
 export const destinationBySlug = (slug: string) => retreatDestinations.find((destination) => destination.slug === slug);
