@@ -2,8 +2,8 @@
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 
-type Field = { key: string; label: string; kind?: "number" | "date" | "json" | "boolean" | "customer" | "tour" | "quote" };
-const configs: Record<string, { title: string; fields: Field[]; columns: string[] }> = {
+type Field = { key: string; label: string; kind?: "number" | "date" | "json" | "boolean" | "customer" | "tour" | "quote" | "textarea" };
+const configs: Record<string, { title: string; fields: Field[]; columns: string[] }> = {\n  pages: { title: "Website pages & SEO", fields: [{key:"title",label:"Page title"},{key:"slug",label:"Page URL slug"},{key:"page_type",label:"Page type"},{key:"excerpt",label:"Short introduction",kind:"textarea"},{key:"content",label:"Main page content",kind:"textarea"},{key:"seo_title",label:"SEO title"},{key:"seo_description",label:"SEO description",kind:"textarea"},{key:"status",label:"Status (draft / published)"}], columns:["title","slug","page_type","status","updated_at"] },
   enquiries: { title: "Website enquiries", fields: [{key:"contact_name",label:"Name"},{key:"email",label:"Email"},{key:"phone",label:"Phone"},{key:"country",label:"Country"},{key:"destination",label:"Destination"},{key:"centre_name",label:"Retreat / centre"},{key:"programme",label:"Programme"},{key:"arrival_date",label:"Arrival date",kind:"date"},{key:"travellers",label:"Travellers"},{key:"interest",label:"Interest"},{key:"status",label:"Status"},{key:"message",label:"Message"}], columns:["contact_name","email","destination","centre_name","arrival_date","status","created_at"] },
   customers: { title: "Customers", fields: [{key:"full_name",label:"Full name"},{key:"email",label:"Email"},{key:"phone",label:"Phone"},{key:"country",label:"Country"},{key:"lead_source",label:"Lead source"},{key:"status",label:"Status"}], columns:["full_name","email","phone","country","status"] },
   tours: { title: "Tour products", fields: [{key:"title",label:"Tour title"},{key:"destination",label:"Destination"},{key:"code",label:"Product code"},{key:"duration_days",label:"Days",kind:"number"},{key:"duration_nights",label:"Nights",kind:"number"},{key:"category",label:"Category"},{key:"selling_price",label:"Selling price",kind:"number"},{key:"currency",label:"Currency"}], columns:["title","destination","duration_days","selling_price","status"] },
@@ -14,7 +14,7 @@ const configs: Record<string, { title: string; fields: Field[]; columns: string[
   approvals: { title: "Approval centre", fields: [{key:"action_type",label:"Action type"},{key:"title",label:"Approval title"},{key:"description",label:"Description"},{key:"status",label:"Status"},{key:"decision_note",label:"Decision note"}], columns:["title","action_type","status","created_at"] },
 };
 
-const tableFor: Record<string,string> = { enquiries:"ib_enquiries", customers:"ib_customers", tours:"ib_tours", quotes:"ib_quotes", bookings:"ib_bookings", finance:"ib_finance_entries", tasks:"ib_tasks", approvals:"ib_approvals" };
+const tableFor: Record<string,string> = { pages:"ib_cms_pages", enquiries:"ib_enquiries", customers:"ib_customers", tours:"ib_tours", quotes:"ib_quotes", bookings:"ib_bookings", finance:"ib_finance_entries", tasks:"ib_tasks", approvals:"ib_approvals" };
 
 export default function RecordsPanel({ module }: { module: string }) {
   const config = configs[module];
@@ -103,7 +103,7 @@ export default function RecordsPanel({ module }: { module: string }) {
   if (!config) return null;
   const inputStyle = { width:"100%", padding:"11px 12px", border:"1px solid #d9dedb", borderRadius:8, background:"#fff", color:"#1d2924", fontSize:14 };
   return <section className="ib-module-view">
-    <span className="ib-admin-eyebrow">PRIVATE CRM · LIVE DATABASE RECORDS</span>
+    <span className="ib-admin-eyebrow">PRIVATE CRM & CMS · OWNER-MANAGED RECORDS</span>
     <h2>{config.title}</h2>
     <p>Create and manage internal records. Only the signed-in owner workspace can call this API.</p>
     {error && <div className="ib-alert error" role="alert">{error}</div>}
@@ -112,7 +112,7 @@ export default function RecordsPanel({ module }: { module: string }) {
       <h3 style={{marginTop:0}}>{editingId ? "Edit record" : "Add a record"}</h3>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:14}}>
         {config.fields.map(field=><label key={field.key} style={{display:"grid",gap:6,fontSize:13,fontWeight:600,color:"#425149"}}>{field.label}
-          {field.kind === "customer" || field.kind === "tour" || field.kind === "quote" ? <select style={inputStyle} value={values[field.key]||""} onChange={e=>setValues(v=>({...v,[field.key]:e.target.value}))}><option value="">Select {field.label.toLowerCase()}</option>{(relations[field.kind] || []).map(item=><option key={String(item.id)} value={String(item.id)}>{String(item.full_name || item.title || item.quote_number || item.id)}</option>)}</select> :
+          {field.kind === "textarea" ? <textarea rows={field.key === "content" ? 8 : 3} style={inputStyle} value={values[field.key]||""} onChange={e=>setValues(v=>({...v,[field.key]:e.target.value}))} /> : field.kind === "customer" || field.kind === "tour" || field.kind === "quote" ? <select style={inputStyle} value={values[field.key]||""} onChange={e=>setValues(v=>({...v,[field.key]:e.target.value}))}><option value="">Select {field.label.toLowerCase()}</option>{(relations[field.kind] || []).map(item=><option key={String(item.id)} value={String(item.id)}>{String(item.full_name || item.title || item.quote_number || item.id)}</option>)}</select> :
           <input style={inputStyle} type={field.kind==="number"?"number":field.kind==="date"?"date":"text"} step={field.kind==="number"?"any":undefined} value={values[field.key]||""} onChange={e=>setValues(v=>({...v,[field.key]:e.target.value}))} />}
         </label>)}
       </div>
