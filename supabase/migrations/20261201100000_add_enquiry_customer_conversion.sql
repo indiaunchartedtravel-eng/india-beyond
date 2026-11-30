@@ -24,8 +24,8 @@ begin
   if nullif(trim(e.email), '') is not null then
     perform pg_advisory_xact_lock(hashtextextended('email:' || lower(trim(e.email)), 0));
   end if;
-  if nullif(regexp_replace(coalesce(e.phone,''), '\\D', '', 'g'), '') is not null then
-    perform pg_advisory_xact_lock(hashtextextended('phone:' || regexp_replace(e.phone, '\\D', '', 'g'), 0));
+  if nullif(regexp_replace(coalesce(e.phone,''), '[^0-9]', '', 'g'), '') is not null then
+    perform pg_advisory_xact_lock(hashtextextended('phone:' || regexp_replace(e.phone, '[^0-9]', '', 'g'), 0));
   end if;
 
   if nullif(trim(e.email), '') is not null then
