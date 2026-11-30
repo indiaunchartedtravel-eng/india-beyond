@@ -62,7 +62,7 @@ export default function RecordsPanel({ module }: { module: string }) {
     const next: Record<string, string> = {};
     for (const field of config.fields) {
       const value = row[field.key];
-      next[field.key] = value === null || value === undefined ? "" : String(value);
+      next[field.key] = value === null || value === undefined ? "" : field.kind === "json" ? JSON.stringify(value, null, 2) : String(value);
     }
     setValues(next);
     setEditingId(row.id);
@@ -74,15 +74,19 @@ export default function RecordsPanel({ module }: { module: string }) {
 
   async function create(event: FormEvent) {
     event.preventDefault(); setSaving(true); setError(""); setNotice("");
-    const record: Record<string, unknown> = {};
-    for (const field of config.fields) {
-      const raw = values[field.key];
-      if (raw === undefined || raw.trim() === "") continue;
-      if (field.kind === "number") record[field.key] = Number(raw);
-      else if (field.kind === "json") { try { record[field.key] = JSON.parse(raw); } catch { throw new Error(field.label + " must contain valid JSON."); } }
-      else record[field.key] = raw.trim();
-    }
     try {
+      const record: Record<string, unknown> = {};
+      for (const field of config.fields) {
+        const raw = values[field.key];
+        if (raw === undefined || raw.trim() === "") continue;
+        if (field.kind === "number") {
+          const numberValue = Number(raw);
+          if (!Number.isFinite(numberValue)) throw new Error(field.label + " must be a valid number.");
+          record[field.key] = numberValue;
+        } else if (field.kind === "json") {
+          try { record[field.key] = JSON.parse(raw); } catch { throw new Error(field.label + " must contain valid JSON."); }
+        } else record[field.key] = raw.trim();
+      }
       const response = await fetch("/api/admin/records", { method: editingId ? "PATCH" : "POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(editingId ? {table:tableFor[module],id:editingId,record} : {table:tableFor[module],record}) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not save record.");
