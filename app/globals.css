@@ -360,3 +360,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 @media(max-width:650px){.footer-top{grid-template-columns:1fr 1fr;gap:28px 20px}.footer-brand{grid-column:1/-1}.footer-bottom{grid-template-columns:1fr}.footer-bottom>span:last-child{text-align:left}.enquiry-cta-band{grid-template-columns:1fr!important}.enquiry-modal-head{padding:25px 20px 0}.enquiry-modal-form{padding:16px 20px 24px}.enquiry-modal-form .enquiry-form-grid{grid-template-columns:1fr}.destinations-index-hero{min-height:430px}.destinations-index-hero-copy{padding:55px 22px}.destinations-index-intro{grid-template-columns:1fr;padding:48px 22px 20px;gap:15px}.destinations-index-intro h2{font-size:30px}.destinations-index-grid{grid-template-columns:1fr;padding:12px 18px 48px}.destinations-index-cta{margin:0 18px 25px;padding:28px 23px;display:grid}.destinations-index-cta h2{font-size:25px}.destinations-index-note{padding:0 22px 30px}}
 
 .destination-view-all{display:inline-flex;align-items:center;gap:8px;margin:-12px 0 18px auto;color:#315e52;font-size:11px;font-weight:700;text-decoration:none}.destination-view-all:hover{text-decoration:underline}
+
+
+/* Scrollable five-photo travel showcase above the main footer */
+.footer-showcase{padding:54px 8% 42px;background:#f5f3ed;color:#203b33;overflow:hidden}
+.footer-showcase-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:22px}
+.footer-showcase-heading>div>span{font-size:9px;letter-spacing:2px;font-weight:700;color:#9b7748}
+.footer-showcase-heading h2{font-family:'Playfair Display',serif;font-size:32px;line-height:1.15;font-weight:500;margin:9px 0 0}
+.footer-showcase-heading p{max-width:390px;color:#6d7a72;font-size:11px;line-height:1.7;margin:0 0 3px}
+.footer-showcase-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/5);gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#b7a17d #e7e4dc;padding:2px 2px 13px}
+.footer-showcase-card{height:190px;min-width:0;position:relative;display:flex;flex-direction:column;justify-content:end;align-items:flex-start;padding:17px;border-radius:5px;background-size:cover;background-position:center;text-decoration:none;color:#fff;overflow:hidden;scroll-snap-align:start}
+.footer-showcase-card:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,25,21,.86),rgba(8,25,21,.03) 78%)}
+.footer-showcase-card>*{position:relative}
+.footer-showcase-card>span{font-size:8px;letter-spacing:1.2px;color:#e6cfaa;margin-bottom:7px}
+.footer-showcase-card>b{font-family:'Playfair Display',serif;font-size:21px;font-weight:500}
+.footer-showcase-card>small{font-size:9px;color:#e5e9e5;margin-top:4px}
+.footer-showcase-card:hover{background-position:center 44%}
+.footer-showcase-hint{display:flex;justify-content:flex-end;gap:8px;align-items:center;color:#78847b;font-size:9px;margin-top:8px}
+@media(max-width:900px){.footer-showcase{padding-left:5%;padding-right:5%}.footer-showcase-track{grid-auto-columns:calc((100% - 24px)/3)}}
+@media(max-width:650px){.footer-showcase{padding:38px 6% 30px}.footer-showcase-heading{display:block}.footer-showcase-heading h2{font-size:27px}.footer-showcase-heading p{margin-top:9px}.footer-showcase-track{grid-auto-columns:78%;gap:10px}.footer-showcase-card{height:205px}.footer-showcase-hint{justify-content:flex-start}}
