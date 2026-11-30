@@ -5,7 +5,7 @@ const secret = () => process.env.ADMIN_SESSION_SECRET || "";
 
 export function createAdminToken() {
   const key = secret();
-  if (!key) throw new Error("ADMIN_SESSION_SECRET is not configured");
+  if (Buffer.byteLength(key, "utf8") < 32) throw new Error("ADMIN_SESSION_SECRET must contain at least 32 bytes");
   const payload = Buffer.from(JSON.stringify({ role: "owner", exp: Date.now() + 8 * 60 * 60 * 1000 })).toString("base64url");
   const signature = createHmac("sha256", key).update(payload).digest("base64url");
   return payload + "." + signature;
@@ -13,8 +13,10 @@ export function createAdminToken() {
 
 export function verifyAdminToken(token?: string) {
   const key = secret();
-  if (!key || !token) return false;
-  const [payload, signature] = token.split(".");
+  if (Buffer.byteLength(key, "utf8") < 32 || !token) return false;
+  const parts = token.split(".");
+  if (parts.length !== 2) return false;
+  const [payload, signature] = parts;
   if (!payload || !signature) return false;
   const expected = createHmac("sha256", key).update(payload).digest();
   let actual: Buffer;
