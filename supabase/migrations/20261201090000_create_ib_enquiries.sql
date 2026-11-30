@@ -29,6 +29,24 @@ create table if not exists public.ib_enquiries (
   )
 );
 
+-- Bring forward installations where the table was created manually or by an
+-- earlier schema script with only a subset of the current website fields.
+alter table public.ib_enquiries
+  add column if not exists contact_name text,
+  add column if not exists email text,
+  add column if not exists phone text,
+  add column if not exists country text,
+  add column if not exists destination text,
+  add column if not exists centre_name text,
+  add column if not exists programme text,
+  add column if not exists arrival_date date,
+  add column if not exists departure_date date,
+  add column if not exists travellers text,
+  add column if not exists budget text,
+  add column if not exists interest text,
+  add column if not exists message text,
+  add column if not exists source text not null default 'website',
+  add column if not exists status text not null default 'new';
 alter table public.ib_enquiries
   add column if not exists customer_id uuid references public.ib_customers(id) on delete set null;
 alter table public.ib_enquiries
