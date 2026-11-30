@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { ADMIN_COOKIE, verifyAdminToken } from "@/lib/admin-auth";
+import { JsonBodyError, readLimitedJson } from "@/lib/read-limited-json";
 
 export const runtime = "nodejs";
 
@@ -84,7 +85,7 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   if (!authorised()) return responseError("Unauthorised", 401);
   try {
-    const body = await request.json();
+    const body = await readLimitedJson(request, 256 * 1024);
     const table = typeof body.table === "string" ? body.table : "";
     const record = cleanPayload(table, body.record);
     const rows = await supabase(table + "?select=*", {
@@ -94,6 +95,7 @@ export async function POST(request: Request) {
     });
     return NextResponse.json({ row: rows?.[0] ?? null }, { status: 201 });
   } catch (error) {
+    if (error instanceof JsonBodyError) return responseError(error.message, error.status);
     return responseError(error instanceof Error ? error.message : "Unable to create record.", 400);
   }
 }
@@ -101,7 +103,7 @@ export async function POST(request: Request) {
 export async function PATCH(request: Request) {
   if (!authorised()) return responseError("Unauthorised", 401);
   try {
-    const body = await request.json();
+    const body = await readLimitedJson(request, 256 * 1024);
     const table = typeof body.table === "string" ? body.table : "";
     const id = typeof body.id === "string" ? body.id : "";
     if (!fields[table] || !id) return responseError("A valid module and record ID are required.");
@@ -114,6 +116,7 @@ export async function PATCH(request: Request) {
     if (!rows?.length) return responseError("Record not found.", 404);
     return NextResponse.json({ row: rows[0] });
   } catch (error) {
+    if (error instanceof JsonBodyError) return responseError(error.message, error.status);
     return responseError(error instanceof Error ? error.message : "Unable to update record.", 400);
   }
 }
@@ -121,7 +124,7 @@ export async function PATCH(request: Request) {
 export async function DELETE(request: Request) {
   if (!authorised()) return responseError("Unauthorised", 401);
   try {
-    const body = await request.json();
+    const body = await readLimitedJson(request, 256 * 1024);
     const table = typeof body.table === "string" ? body.table : "";
     const id = typeof body.id === "string" ? body.id : "";
     if (!fields[table] || !id) return responseError("A valid module and record ID are required.");
@@ -132,6 +135,7 @@ export async function DELETE(request: Request) {
     if (!rows?.length) return responseError("Record not found.", 404);
     return NextResponse.json({ deleted: true });
   } catch (error) {
+    if (error instanceof JsonBodyError) return responseError(error.message, error.status);
     return responseError(error instanceof Error ? error.message : "Unable to delete record.", 400);
   }
 }
