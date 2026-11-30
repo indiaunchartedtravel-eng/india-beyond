@@ -5,7 +5,7 @@ import { FormEvent, useCallback, useEffect, useState } from "react";
 type Field = { key: string; label: string; kind?: "number" | "date" | "json" | "boolean" | "customer" | "tour" | "quote" | "textarea" };
 const configs: Record<string, { title: string; fields: Field[]; columns: string[] }> = {
   pages: { title: "Website pages & SEO", fields: [{key:"title",label:"Page title"},{key:"slug",label:"Page URL slug"},{key:"page_type",label:"Page type"},{key:"excerpt",label:"Short introduction",kind:"textarea"},{key:"content",label:"Main page content",kind:"textarea"},{key:"seo_title",label:"SEO title"},{key:"seo_description",label:"SEO description",kind:"textarea"},{key:"status",label:"Status (draft / published)"}], columns:["title","slug","page_type","status","updated_at"] },
-  enquiries: { title: "Website enquiries", fields: [{key:"contact_name",label:"Name"},{key:"email",label:"Email"},{key:"phone",label:"Phone"},{key:"country",label:"Country"},{key:"destination",label:"Destination"},{key:"centre_name",label:"Retreat / centre"},{key:"programme",label:"Programme"},{key:"arrival_date",label:"Arrival date",kind:"date"},{key:"travellers",label:"Travellers"},{key:"interest",label:"Interest"},{key:"status",label:"Status"},{key:"message",label:"Message"}], columns:["contact_name","email","destination","centre_name","arrival_date","status","created_at"] },
+  enquiries: { title: "Website enquiries", fields: [{key:"contact_name",label:"Name"},{key:"email",label:"Email"},{key:"phone",label:"Phone"},{key:"country",label:"Country"},{key:"destination",label:"Destination"},{key:"centre_name",label:"Retreat / centre"},{key:"programme",label:"Programme"},{key:"arrival_date",label:"Arrival date",kind:"date"},{key:"travellers",label:"Travellers"},{key:"interest",label:"Interest"},{key:"status",label:"Status"},{key:"message",label:"Message"}], columns:["contact_name","email","destination","centre_name","arrival_date","status","customer_id","created_at"] },
   customers: { title: "Customers", fields: [{key:"full_name",label:"Full name"},{key:"email",label:"Email"},{key:"phone",label:"Phone"},{key:"country",label:"Country"},{key:"lead_source",label:"Lead source"},{key:"status",label:"Status"}], columns:["full_name","email","phone","country","status"] },
   tours: { title: "Tour products", fields: [{key:"title",label:"Tour title"},{key:"destination",label:"Destination"},{key:"code",label:"Product code"},{key:"duration_days",label:"Days",kind:"number"},{key:"duration_nights",label:"Nights",kind:"number"},{key:"category",label:"Category"},{key:"selling_price",label:"Selling price",kind:"number"},{key:"currency",label:"Currency"}], columns:["title","destination","duration_days","selling_price","status"] },
   quotes: { title: "Quotations", fields: [{key:"quote_number",label:"Quote number"},{key:"customer_id",label:"Customer",kind:"customer"},{key:"tour_id",label:"Tour product",kind:"tour"},{key:"total",label:"Total",kind:"number"},{key:"currency",label:"Currency"},{key:"valid_until",label:"Valid until",kind:"date"},{key:"terms",label:"Terms"}], columns:["quote_number","status","total","currency","valid_until"] },
@@ -90,6 +90,18 @@ export default function RecordsPanel({ module }: { module: string }) {
     finally { setSaving(false); }
   }
 
+  async function convertEnquiry(id: unknown) {
+    if (typeof id !== "string") return;
+    setError(""); setNotice("");
+    try {
+      const response = await fetch("/api/admin/enquiries/convert", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({enquiryId:id}) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not convert enquiry.");
+      setNotice(data.conversion?.created ? "Customer created and linked to this enquiry." : "Existing customer found and linked to this enquiry.");
+      await load();
+    } catch (e) { setError(e instanceof Error ? e.message : "Could not convert enquiry."); }
+  }
+
   async function remove(id: unknown) {
     if (typeof id !== "string" || !window.confirm("Delete this record? This cannot be undone.")) return;
     setError(""); setNotice("");
@@ -125,7 +137,7 @@ export default function RecordsPanel({ module }: { module: string }) {
     <div style={{overflowX:"auto",background:"#fff",border:"1px solid #e2e8e4",borderRadius:12}}>
       <table style={{width:"100%",borderCollapse:"collapse",fontSize:13}}>
         <thead><tr>{config.columns.map(c=><th key={c} style={{textAlign:"left",padding:12,borderBottom:"1px solid #e8ece9",whiteSpace:"nowrap"}}>{c.replace(/_/g," ")}</th>)}<th style={{padding:12,borderBottom:"1px solid #e8ece9"}}>Action</th></tr></thead>
-        <tbody>{rows.map((row,i)=><tr key={String(row.id||i)}>{config.columns.map(c=><td key={c} style={{padding:12,borderBottom:"1px solid #f0f2f1",maxWidth:220,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{row[c]===null||row[c]===undefined?"—":typeof row[c]==="object"?JSON.stringify(row[c]):String(row[c])}</td>)}<td style={{padding:12,borderBottom:"1px solid #f0f2f1",whiteSpace:"nowrap"}}><button onClick={()=>startEdit(row)} style={{border:0,background:"transparent",color:"#17624b",cursor:"pointer",marginRight:10}}>Edit</button>{(module === "pages" || module === "tasks") && <button onClick={()=>remove(row.id)} style={{border:0,background:"transparent",color:"#a33",cursor:"pointer"}}>Delete</button>}</td></tr>)}
+        <tbody>{rows.map((row,i)=><tr key={String(row.id||i)}>{config.columns.map(c=><td key={c} style={{padding:12,borderBottom:"1px solid #f0f2f1",maxWidth:220,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{row[c]===null||row[c]===undefined?"—":typeof row[c]==="object"?JSON.stringify(row[c]):String(row[c])}</td>)}<td style={{padding:12,borderBottom:"1px solid #f0f2f1",whiteSpace:"nowrap"}}><button onClick={()=>startEdit(row)} style={{border:0,background:"transparent",color:"#17624b",cursor:"pointer",marginRight:10}}>Edit</button>{module === "enquiries" && !row.customer_id && <button onClick={()=>convertEnquiry(row.id)} style={{border:0,background:"transparent",color:"#17624b",cursor:"pointer",marginRight:10}}>Convert to customer</button>}{(module === "pages" || module === "tasks") && <button onClick={()=>remove(row.id)} style={{border:0,background:"transparent",color:"#a33",cursor:"pointer"}}>Delete</button>}</td></tr>)}
         {!loading&&rows.length===0&&<tr><td colSpan={config.columns.length+1} style={{padding:20,textAlign:"center",color:"#718078"}}>No records yet.</td></tr>}
         {loading&&<tr><td colSpan={config.columns.length+1} style={{padding:20,textAlign:"center",color:"#718078"}}>Loading records…</td></tr>}
       </tbody></table>
