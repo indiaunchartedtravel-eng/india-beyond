@@ -207,8 +207,8 @@ export async function POST(request: Request) {
           from,
           to: [to],
           reply_to: enquiry.email || undefined,
-          subject: "New India Beyond enquiry: " + (enquiry.destination || "India"),
-          html: "<h2>New India Beyond enquiry</h2><table style=\"border-collapse:collapse;width:100%\">" + rows + "</table>",
+          subject: "New India Uncharted enquiry: " + (enquiry.destination || "India"),
+          html: "<h2>New India Uncharted enquiry</h2><table style=\"border-collapse:collapse;width:100%\">" + rows + "</table>",
         }),
       });
       emailNotificationSent = emailResponse.ok;
