@@ -32,7 +32,7 @@ export async function POST(request: Request) {
     if (!enquiry.contact_name || (!enquiry.email && !enquiry.phone)) {
       return NextResponse.json({ error: "Please provide your name and either an email address or phone number." }, { status: 400 });
     }
-    if (enquiry.email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(enquiry.email)) {
+    if (enquiry.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email)) {
       return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
     }
     const supabaseUrl = process.env.SUPABASE_URL;
@@ -41,7 +41,7 @@ export async function POST(request: Request) {
     if (!supabaseUrl || !supabaseKey) {
       return NextResponse.json({ error: "The enquiry database is not connected yet. Please contact hello@indiabeyond.in directly." }, { status: 503 });
     }
-    const response = await fetch(`${supabaseUrl.replace(/\\/$/, "")}/rest/v1/ib_enquiries`, {
+    const response = await fetch(`${supabaseUrl.replace(/\/+$/, "")}/rest/v1/ib_enquiries`, {
       method: "POST",
       headers: { apikey: supabaseKey, ...(useServiceRole ? { Authorization: `Bearer ${supabaseKey}` } : {}), "Content-Type": "application/json", Prefer: useServiceRole ? "return=representation" : "return=minimal" },
       body: JSON.stringify(enquiry)
