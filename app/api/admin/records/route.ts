@@ -18,8 +18,9 @@ const fields: Record<string, string[]> = {
   ib_activity_log: ["actor","action","entity_type","entity_id","details"],
 };
 
-function authorised() {
-  return verifyAdminToken(cookies().get(ADMIN_COOKIE)?.value);
+async function authorised() {
+  const cookieStore = await cookies();
+  return verifyAdminToken(cookieStore.get(ADMIN_COOKIE)?.value);
 }
 function config() {
   const url = process.env.SUPABASE_URL?.replace(/\/$/, "");
@@ -83,7 +84,7 @@ async function supabase(path: string, init: RequestInit = {}) {
 }
 
 export async function GET(request: Request) {
-  if (!authorised()) return responseError("Unauthorised", 401);
+  if (!(await authorised())) return responseError("Unauthorised", 401);
   try {
     const table = new URL(request.url).searchParams.get("table") || "";
     if (!fields[table]) return responseError("Unknown CRM module.");
@@ -95,7 +96,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  if (!authorised()) return responseError("Unauthorised", 401);
+  if (!(await authorised())) return responseError("Unauthorised", 401);
   try {
     const body = await readLimitedJson(request, 256 * 1024);
     const table = typeof body.table === "string" ? body.table : "";
@@ -113,7 +114,7 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
-  if (!authorised()) return responseError("Unauthorised", 401);
+  if (!(await authorised())) return responseError("Unauthorised", 401);
   try {
     const body = await readLimitedJson(request, 256 * 1024);
     const table = typeof body.table === "string" ? body.table : "";
@@ -134,7 +135,7 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  if (!authorised()) return responseError("Unauthorised", 401);
+  if (!(await authorised())) return responseError("Unauthorised", 401);
   try {
     const body = await readLimitedJson(request, 256 * 1024);
     const table = typeof body.table === "string" ? body.table : "";
