@@ -9,10 +9,10 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const d = destinations.find((item) => item.slug === params.slug);
   if (!d) return {};
   return {
-    title: `${d.name} Tours & Travel Guide | India Beyond`,
-    description: `Plan a ${d.suggestedDays} ${d.name} holiday. Explore highlights, best time to visit, travel tips and private tour ideas with India Beyond.`,
+    title: `${d.name} Tours & Travel Guide | India Uncharted`,
+    description: `Plan a ${d.suggestedDays} ${d.name} holiday. Explore highlights, best time to visit, travel tips and private tour ideas with India Uncharted.`,
     alternates: { canonical: `${site}/destinations/${d.slug}` },
-    openGraph: { title: `${d.name} Tours & Travel Guide | India Beyond`, description: d.intro, url: `${site}/destinations/${d.slug}`, type: "article" },
+    openGraph: { title: `${d.name} Tours & Travel Guide | India Uncharted`, description: d.intro, url: `${site}/destinations/${d.slug}`, type: "article" },
   };
 }
 export default function DestinationPage({ params }: { params: { slug: string } }) {
