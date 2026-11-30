@@ -23,8 +23,18 @@ const journeys = [
   { name: "Varanasi & Spiritual India", route: "Varanasi · Sarnath", days: "4 days / 3 nights", season: "Multiple 2027 dates planned", note: "Explore the riverfront, historic lanes and living spiritual traditions.", fit: "Culture & spirituality" },
 ];
 
+const groupFaqs = [
+  { question: "Are the 2027 India group tour dates confirmed?", answer: "Not yet. The journeys shown are planned group-tour concepts. Dates, minimum group size, hotels, final route and prices will be shared in writing once operating arrangements are confirmed." },
+  { question: "Can I register my interest without paying?", answer: "Yes. Registering your interest is not a booking and does not require payment. It helps us understand which journey and dates you would consider." },
+  { question: "What is included in an India group tour?", answer: "Inclusions vary by journey. Your written proposal will set out accommodation, transport, guides, meals, activities, entry fees and any exclusions before you decide." },
+  { question: "Can I join a group tour alone?", answer: "Solo travellers are welcome to enquire. Room-sharing options, single supplements and the final group arrangement depend on the departure and will be explained before booking." },
+  { question: "Can you arrange a private trip instead?", answer: "Yes. India Beyond can discuss a private itinerary for couples, families, friends or a special-interest group, based on your dates, pace and budget." },
+  { question: "When is my place confirmed?", answer: "An enquiry or interest registration does not reserve a place. A booking is confirmed only after you receive written confirmation of availability, price, inclusions and payment conditions." },
+];
+
 export default function GroupDeparturesPage() {
-  return <main className="group-page">
+  const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: groupFaqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) };
+  return <main className="group-page">\n    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
     <section className="group-hero">
       <div className="group-hero-inner">
         <div className="eyebrow">TRAVEL TOGETHER · INDIA 2027</div>
@@ -53,6 +63,20 @@ export default function GroupDeparturesPage() {
       </div>
     </section>
     <section className="group-cta"><div><div className="eyebrow">YOUR INDIA, SHARED</div><h2>Prefer to travel on your own dates?</h2><p>We also arrange private journeys for couples, families, friends and special-interest groups.</p></div><Link href="/#enquiry" className="light-btn">Plan a private India trip <ArrowRight size={16}/></Link></section>
+    <section className="group-how group-faq-section">
+      <div><div className="eyebrow dark">COMMON QUESTIONS</div><h2>Planning an India group tour?</h2><p>Here are the practical details to know before registering your interest.</p></div>
+      <div className="group-faq-list">
+        {groupFaqs.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
+      </div>
+    </section>
+    <section className="group-how group-related-links">
+      <div><div className="eyebrow dark">KEEP EXPLORING</div><h2>Build the rest of your India plans.</h2><p>Explore destinations and private itineraries, or consider adding a slower wellness stay to your journey.</p></div>
+      <div className="group-steps">
+        <div><span>01</span><p><Link href="/destinations/rajasthan">Discover Rajasthan</Link> and its historic cities and desert landscapes.</p></div>
+        <div><span>02</span><p><Link href="/experiences">Explore experiences in India</Link>, from village life to food and short breaks.</p></div>
+        <div><span>03</span><p><Link href="/wellness">Add yoga and wellness</Link> to a longer India holiday.</p></div>
+      </div>
+    </section>
     <p className="group-disclaimer">Important: The journeys on this page are planned 2027 group-tour concepts, not confirmed departures. No seats are currently being sold through this page. Final dates, minimum group size, price, hotels, transport, guides, permits and inclusions will be shared in a written quotation before any booking is accepted.</p>
   </main>;
 }
