@@ -36,19 +36,19 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
     }
     const supabaseUrl = process.env.SUPABASE_URL;
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;\n    const useServiceRole = Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY);
     if (!supabaseUrl || !supabaseKey) {
       return NextResponse.json({ error: "The enquiry database is not connected yet. Please contact hello@indiabeyond.in directly." }, { status: 503 });
     }
     const response = await fetch(`${supabaseUrl.replace(/\\/$/, "")}/rest/v1/ib_enquiries`, {
       method: "POST",
-      headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}`, "Content-Type": "application/json", Prefer: "return=representation" },
+      headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}`, "Content-Type": "application/json", Prefer: useServiceRole ? "return=representation" : "return=minimal" },
       body: JSON.stringify(enquiry)
     });
     if (!response.ok) {
       return NextResponse.json({ error: "We could not save your enquiry just now. Please email hello@indiabeyond.in." }, { status: 502 });
     }
-    const saved = await response.json();
+    const saved = useServiceRole ? await response.json() : [];
     const resendKey = process.env.RESEND_API_KEY;
     if (resendKey) {
       const rows = Object.entries(enquiry).filter(([, value]) => value).map(([key, value]) => `<tr><th align="left" style="padding:8px;border-bottom:1px solid #eee">${key.replaceAll("_", " ")}</th><td style="padding:8px;border-bottom:1px solid #eee">${String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</td></tr>`).join("");
