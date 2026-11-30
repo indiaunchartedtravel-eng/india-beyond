@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import RecordsPanel from "./records-panel";
-import { Activity, Bot, CalendarCheck, ChartNoAxesCombined, CheckCircle2, ChevronRight, CircleDollarSign, ClipboardList, Compass, Headset, LayoutDashboard, LogOut, Mail, Megaphone, MessageSquare, Package, Plus, ShieldCheck, Sparkles, Users, Wallet, Workflow } from "lucide-react";
+import { Activity, Bot, CalendarCheck, ChartNoAxesCombined, CheckCircle2, ChevronRight, CircleDollarSign, ClipboardList, Compass, Headset, LayoutDashboard, LogOut, Mail, Megaphone, MessageSquare, Package, Plus, FileText, ShieldCheck, Sparkles, Users, Wallet, Workflow } from "lucide-react";
 
 const departments = [
   {name:"AI Manager",desc:"Daily priorities, approvals and company overview",icon:Bot},
@@ -13,7 +13,7 @@ const departments = [
   {name:"Customer Support",desc:"Customer questions and after-sales tasks",icon:Headset},
   {name:"Operations",desc:"Delivery checklists, suppliers and service quality",icon:Workflow},
 ];
-const modules = [
+const modules = [\n  {key:"pages",label:"Website CMS",icon:FileText,desc:"Edit page copy, introductions and SEO fields"},
   {key:"enquiries",label:"Website enquiries",icon:Mail,desc:"Retreat and travel enquiries awaiting follow-up"},
   {key:"customers",label:"Customers",icon:Users,desc:"Customer profiles and lead history"},
   {key:"tours",label:"Tour products",icon:Package,desc:"Your own products, costs and selling prices"},
