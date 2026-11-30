@@ -15,6 +15,7 @@ export default function SiteFooter() {
           <Link href="/#packages">Tours & private trips</Link>
           <Link href="/experiences">Local experiences</Link>
           <Link href="/group-departures">Group departures</Link>
+          <Link href="/how-it-works">How it works</Link>
           <Link href="/blog">Travel journal</Link>
         </div>
         <div className="site-footer-column">
