@@ -37,6 +37,8 @@ export function SiteFooter() {
           <Link href="/destinations">Destinations</Link>
           <Link href="/#packages">Tours &amp; retreats</Link>
           <Link href="/experiences">Experiences</Link>
+          <Link href="/group-departures">Group departures</Link>
+          <Link href="/blog">Travel guides</Link>
           <Link href="/#wellness">Wellness holidays</Link>
         </div>
         <div>
