@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import MarketplaceHeader from '@/app/components/marketplace-header';
 import { useMemo, useState } from 'react';
 import { ArrowRight, Search, Leaf, Waves, Flower2, Heart, Users, Sparkles, ShieldCheck, CalendarDays, MapPin, ChevronDown } from 'lucide-react';
 import { wellnessPackages, wellnessCategories } from '@/lib/wellness-data';
@@ -18,11 +19,7 @@ export default function WellnessHomePage() {
   const [query, setQuery] = useState('');
   const filtered = useMemo(() => wellnessPackages.filter(p => (active === 'All programmes' || p.category === active) && (p.name.toLowerCase().includes(query.toLowerCase()) || p.summary.toLowerCase().includes(query.toLowerCase()))), [active, query]);
   return <main className="wellness-site">
-    <header className="wellness-header">
-      <Link href="/" className="wellness-brand">INDIA BEYOND <span>WELLNESS</span></Link>
-      <nav><a href="#programmes">Programmes</a><a href="#experiences">Experiences</a><a href="/wellness/india">Retreats across India</a><a href="#goa">Goa</a><a href="#faqs">FAQs</a></nav>
-      <Link className="wellness-header-cta" href="/wellness/host-a-retreat">Host a retreat <ArrowRight size={15}/></Link>
-    </header>
+    <MarketplaceHeader />
     <section className="wellness-hero" style={{backgroundImage:`linear-gradient(90deg,rgba(12,35,30,.82),rgba(12,35,30,.26)),url(${photos.hero})`}}>
       <div className="wellness-hero-inner">
         <div className="wellness-kicker">INDIA BEYOND · WELLNESS & AYURVEDA</div>
