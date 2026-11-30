@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 
 const fields: Record<string, string[]> = {
   ib_cms_pages: ["title","slug","page_type","excerpt","content","seo_title","seo_description","status"],
-  ib_enquiries: ["contact_name","email","phone","country","destination","centre_name","programme","arrival_date","departure_date","travellers","budget","interest","message","source","status"],
+  ib_enquiries: ["contact_name","email","phone","country","destination","centre_name","programme","arrival_date","departure_date","travellers","budget","interest","message","source","status","customer_id"],
   ib_customers: ["full_name","email","phone","country","lead_source","status","preferences","notes","consent_marketing"],
   ib_tours: ["code","title","slug","destination","duration_days","duration_nights","category","description","itinerary","inclusions","exclusions","supplier_cost","operating_cost","selling_price","currency","margin_target","status","price_verified","supplier_verified"],
   ib_quotes: ["quote_number","customer_id","tour_id","status","currency","line_items","subtotal","tax","total","valid_until","terms"],
