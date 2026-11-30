@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
+import SiteFooter from './components/site-footer';
 export const metadata: Metadata = {
   title: { default: 'India Beyond | India Tours 2027, Group Departures & Private Holidays', template: '%s | India Beyond' },
   description: 'Plan India holidays for 2027 with India Beyond: Rajasthan tours, Golden Triangle journeys, Kerala holidays, Goa wellness retreats, group departures and private tailor-made trips.',
@@ -12,5 +13,5 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true }
 };
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body>{children}<SiteFooter /></body></html>;
 }

@@ -97,6 +97,6 @@ export default function HostARetreatPage() {
         </form>
       </div>
     </section>
-    <footer style={{ padding: "25px 6%", background: "#17382f", color: "#e7eee9", display: "flex", justifyContent: "space-between", gap: 16, flexWrap: "wrap", fontSize: 13 }}><span>© 2026 India Beyond · Wellness & Retreat Experiences</span><Link href="/" style={{ color: "#e7eee9" }}>India Beyond home</Link></footer>
+    
   </main>;
 }
