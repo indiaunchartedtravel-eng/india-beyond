@@ -20,7 +20,7 @@ export async function GET() {
   if (!verifyAdminToken(cookies().get(ADMIN_COOKIE)?.value)) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
   const url = process.env.SUPABASE_URL?.replace(/\/$/, "");
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) return NextResponse.json({ connected: false, counts: {}, message: "Database schema is installed. Add the server-only Supabase URL and service key in Vercel to activate live CRM records." });
+  if (!url || !key) return NextResponse.json({ connected: false, counts: {}, message: "Server-side database credentials are not configured. Add the Supabase URL and service-role key in Vercel to connect the owner workspace." });
   const results = await Promise.all(tables.map(table => countRows(url, key, table)));
   const counts = Object.fromEntries(tables.map((table, index) => [table, results[index].count]));
   const connected = results.every(result => result.connected);
