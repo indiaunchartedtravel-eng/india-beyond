@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next';
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       { userAgent: '*', allow: '/', disallow: ['/admin', '/api/admin'] }
     ],
-    sitemap: 'https://india-beyond.vercel.app/sitemap.xml'
+    sitemap: 'https://indiauncharted.com/sitemap.xml'
   };
 }
