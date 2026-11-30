@@ -78,7 +78,6 @@ export default function BlogArticle({ params }: Props) {
           <div className="article-related"><b>More from the journal</b>{related.map((item) => <Link key={item.slug} href={`/blog/${item.slug}`}>{item.title}<ArrowRight size={13}/></Link>)}</div>
         </aside>
       </div>
-      <footer className="blog-footer"><Link href="/">India Beyond</Link><Link href="/blog">More travel guides</Link></footer>
     </main>
   );
 }
