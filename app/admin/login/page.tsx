@@ -21,7 +21,7 @@ export default function AdminLoginPage() {
   return <main className="ib-login-shell"><section className="ib-login-card">
     <div className="ib-login-mark"><LockKeyhole size={25}/></div>
     <span className="ib-admin-eyebrow">PRIVATE BUSINESS WORKSPACE</span>
-    <h1>India Beyond <em>AI</em></h1>
+    <h1>India Uncharted <em>AI</em></h1>
     <p>Sign in to your company operating system.</p>
     <form onSubmit={submit}><label htmlFor="admin-password">Owner password</label><input id="admin-password" type="password" autoComplete="current-password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter your secure password"/><button disabled={loading}>{loading ? "Signing in…" : <>Open workspace <ArrowRight size={17}/></>}</button></form>
     {error && <div className="ib-login-error" role="alert">{error}</div>}
