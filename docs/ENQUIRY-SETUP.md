@@ -1,14 +1,14 @@
-# India Beyond enquiry form setup
+# India Uncharted enquiry form setup
 
 The website now has a detailed enquiry form and a server-side endpoint at `/api/enquiries`.
 
 ## 1. Email notifications (recommended)
 1. Create a Resend account and verify a sending domain you control.
 2. Create an API key.
-3. In Vercel → India Beyond → Settings → Environment Variables, add:
+3. In Vercel → India Uncharted → Settings → Environment Variables, add:
    - `RESEND_API_KEY`
-   - `ENQUIRY_FROM_EMAIL` using an address on the verified domain, for example `India Beyond <trips@your-verified-domain>`
-   - `ENQUIRY_TO_EMAIL` set to the address that should receive enquiries (currently intended: `hello@indiabeyond.in`)
+   - `ENQUIRY_FROM_EMAIL` using an address on the verified domain, for example `India Uncharted <indiaunchartedtravel@gmail.com>`
+   - `ENQUIRY_TO_EMAIL` set to the address that should receive enquiries (currently intended: `indiaunchartedtravel@gmail.com`)
 4. Redeploy the site after saving the variables.
 
 ## 2. Save enquiries in a database (optional but recommended)
