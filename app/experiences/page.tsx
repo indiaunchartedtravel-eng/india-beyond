@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Explore experience-led India holidays: solo travel, hidden villages, weekend breaks, food trails, creative workshops and slower journeys. Request a tailored itinerary.",
   alternates: { canonical: "https://india-beyond.vercel.app/experiences" },
   openGraph: {
-    title: "Experience India Beyond the Ordinary | India Beyond",
+    title: "Experience India Uncharted the Ordinary | India Uncharted",
     description: "Find a different way to experience India through local culture, food, nature, short breaks and tailor-made journeys.",
     url: "https://india-beyond.vercel.app/experiences",
     type: "website",
