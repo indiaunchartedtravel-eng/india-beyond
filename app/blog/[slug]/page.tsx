@@ -71,7 +71,7 @@ export default function BlogArticle({ params }: Props) {
           <Link className="article-back" href="/blog"><ArrowLeft size={15}/> Back to all travel guides</Link>
         </article>
         <aside className="article-sidebar">
-          <span className="eyebrow dark">PLAN WITH INDIA BEYOND</span>
+          <span className="eyebrow dark">PLAN WITH INDIA UNCHARTED</span>
           <h3>Make this journey your own.</h3>
           <p>Our team can help shape a private route around your dates, interests and preferred pace.</p>
           <Link href="/#enquiry">Talk to our team <ArrowRight size={14}/></Link>
