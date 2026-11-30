@@ -5,7 +5,7 @@
 ## Main sections
 - [Home](https://india-beyond.vercel.app/): India travel and wellness marketplace overview.
 - [India experiences](https://india-beyond.vercel.app/experiences): Solo travel, village experiences, short breaks, food trails, nature and cultural journeys.
-- [Destinations](https://india-beyond.vercel.app/destinations): Destination inspiration and travel planning across India.
+- [Destination pages](https://india-beyond.vercel.app/sitemap.xml): Individual destination guides and travel planning information across India.
 - [Tours](https://india-beyond.vercel.app/tours): Curated multi-day India tour itineraries.
 - [Group departures](https://india-beyond.vercel.app/group-departures): Planned small-group journeys; dates and operating details must be confirmed.
 - [Yoga and wellness](https://india-beyond.vercel.app/wellness): Yoga holidays, Ayurveda enquiries and restorative wellness stays.
