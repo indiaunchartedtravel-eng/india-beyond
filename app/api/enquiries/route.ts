@@ -4,7 +4,7 @@ type Enquiry = {
   name?: string; email?: string; phone?: string; country?: string;
   destination?: string; date?: string; departure?: string; travellers?: string;
   children?: string; budget?: string; hotel?: string; interests?: string;
-  message?: string; package?: string; website?: string;
+  message?: string; package?: string; centre?: string; website?: string;
 };
 const clean = (value: unknown, max = 1000) => typeof value === "string" ? value.trim().slice(0, max) : "";
 
@@ -18,7 +18,7 @@ export async function POST(request: Request) {
       phone: clean(body.phone, 40) || null,
       country: clean(body.country, 100) || null,
       destination: clean(body.destination, 180) || null,
-      centre_name: clean(body.centre, 180) || null,
+      centre_name: clean(body.centre, 180) || clean(body.package, 180) || null,
       programme: clean(body.package, 180) || null,
       arrival_date: clean(body.date, 30) || null,
       departure_date: clean(body.departure, 30) || null,
