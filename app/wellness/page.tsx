@@ -20,19 +20,19 @@ export default function WellnessHomePage() {
   return <main className="wellness-site">
     <header className="wellness-header">
       <Link href="/" className="wellness-brand">INDIA BEYOND <span>WELLNESS</span></Link>
-      <nav><a href="#programmes">Programmes</a><a href="#experiences">Experiences</a><a href="#goa">Goa</a><a href="#faqs">FAQs</a></nav>
+      <nav><a href="#programmes">Programmes</a><a href="#experiences">Experiences</a><a href="/wellness/india">Retreats across India</a><a href="#goa">Goa</a><a href="#faqs">FAQs</a></nav>
       <Link className="wellness-header-cta" href="/wellness/host-a-retreat">Host a retreat <ArrowRight size={15}/></Link>
     </header>
     <section className="wellness-hero" style={{backgroundImage:`linear-gradient(90deg,rgba(12,35,30,.82),rgba(12,35,30,.26)),url(${photos.hero})`}}>
       <div className="wellness-hero-inner">
         <div className="wellness-kicker">INDIA BEYOND · WELLNESS & AYURVEDA</div>
         <h1>Make space for<br/><em>well-being.</em></h1>
-        <p>Yoga holidays, traditional Ayurveda experiences and restorative coastal stays in Goa. Find a programme that fits your pace, or bring your own group together.</p>
+        <p>Yoga holidays, traditional Ayurveda experiences and restorative stays across India. Explore destinations from Kerala to the Himalayas, or start with our Goa programmes.</p>
         <div className="wellness-hero-actions"><a href="#programmes" className="wellness-primary">Explore wellness stays <ArrowRight size={16}/></a><Link href="/wellness/host-a-retreat" className="wellness-secondary">Host your retreat</Link></div>
-        <div className="wellness-hero-note"><span><Leaf size={16}/> Thoughtful wellness stays</span><span><MapPin size={16}/> Goa, India</span><span><ShieldCheck size={16}/> Enquire direct</span></div>
+        <div className="wellness-hero-note"><span><Leaf size={16}/> Thoughtful wellness stays</span><span><MapPin size={16}/> Across India</span><span><ShieldCheck size={16}/> Enquire direct</span></div>
       </div>
     </section>
-    <section className="wellness-intro">
+    <section className="wellness-intro"><div style={{gridColumn:"1 / -1",padding:"18px 22px",background:"#edf2ec",borderRadius:8,display:"flex",justifyContent:"space-between",alignItems:"center",gap:18,flexWrap:"wrap"}}><div><b>Looking beyond Goa?</b><p style={{margin:"5px 0 0"}}>Explore Ayurveda and yoga retreat destinations across Kerala, Uttarakhand, Karnataka, Maharashtra and Goa.</p></div><a href="/wellness/india" className="wellness-text-link">Discover retreats across India <ArrowRight size={15}/></a></div>
       <div><span className="wellness-overline">A DIFFERENT KIND OF HOLIDAY</span><h2>Come away to slow down.<br/><i>Return feeling refreshed.</i></h2></div>
       <p>Wellness is personal. Some guests want to begin the day with yoga; others are curious about Ayurveda or want a longer stay with time to rest. Explore our Goa programme ideas and enquire directly for dates, room options and a clear, personalised quotation.</p>
     </section>
