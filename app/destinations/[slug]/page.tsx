@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { destinations, tours } from "../../../lib/travel-data";
 
-const site = "https://india-beyond.vercel.app";
+const site = "https://indiauncharted.com";
 export function generateStaticParams() { return destinations.map((d) => ({ slug: d.slug })); }
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const d = destinations.find((item) => item.slug === params.slug);
