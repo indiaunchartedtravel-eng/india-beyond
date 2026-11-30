@@ -6,124 +6,55 @@ type Enquiry = {
   children?: string; budget?: string; hotel?: string; interests?: string;
   message?: string; package?: string; website?: string;
 };
-
-const clean = (value: unknown, max = 1000) =>
-  typeof value === "string" ? value.trim().slice(0, max) : "";
+const clean = (value: unknown, max = 1000) => typeof value === "string" ? value.trim().slice(0, max) : "";
 
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as Enquiry;
-    // Honeypot field: silently accept bot submissions without processing them.
     if (clean(body.website)) return NextResponse.json({ ok: true });
-
     const enquiry = {
-      name: clean(body.name, 120),
-      email: clean(body.email, 180).toLowerCase(),
-      phone: clean(body.phone, 40),
-      country: clean(body.country, 100),
-      destination: clean(body.destination, 180),
-      package: clean(body.package, 180),
-      arrival_date: clean(body.date, 30),
+      contact_name: clean(body.name, 120),
+      email: clean(body.email, 180).toLowerCase() || null,
+      phone: clean(body.phone, 40) || null,
+      country: clean(body.country, 100) || null,
+      destination: clean(body.destination, 180) || null,
+      centre_name: clean(body.centre, 180) || null,
+      programme: clean(body.package, 180) || null,
+      arrival_date: clean(body.date, 30) || null,
       departure_date: clean(body.departure, 30) || null,
-      adults: clean(body.travellers, 20),
-      children: clean(body.children, 20),
-      budget: clean(body.budget, 80),
-      accommodation: clean(body.hotel, 80),
-      interests: clean(body.interests, 500),
-      message: clean(body.message, 3000),
-      created_at: new Date().toISOString(),
+      travellers: clean(body.travellers, 30) || null,
+      budget: clean(body.budget, 80) || null,
+      interest: clean(body.interests, 500) || null,
+      message: clean(body.message, 3000) || null,
+      source: "website",
+      status: "new"
     };
-
-    if (!enquiry.name || !enquiry.email || !enquiry.phone || !enquiry.destination || !enquiry.arrival_date) {
-      return NextResponse.json({ error: "Please complete all required fields." }, { status: 400 });
+    if (!enquiry.contact_name || (!enquiry.email && !enquiry.phone)) {
+      return NextResponse.json({ error: "Please provide your name and either an email address or phone number." }, { status: 400 });
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email)) {
+    if (enquiry.email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(enquiry.email)) {
       return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
     }
-
-    const resendKey = process.env.RESEND_API_KEY;
     const supabaseUrl = process.env.SUPABASE_URL;
     const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    const telegramToken = process.env.TELEGRAM_BOT_TOKEN;
-    const telegramChatId = process.env.TELEGRAM_CHAT_ID;
-    const telegramReady = Boolean(telegramToken && telegramChatId);
-
-    if (!resendKey && !(supabaseUrl && supabaseKey) && !telegramReady) {
-      return NextResponse.json(
-        { error: "The enquiry service is not connected yet. Please contact hello@indiabeyond.in directly." },
-        { status: 503 }
-      );
+    if (!supabaseUrl || !supabaseKey) {
+      return NextResponse.json({ error: "The enquiry database is not connected yet. Please contact hello@indiabeyond.in directly." }, { status: 503 });
     }
-
-    const tasks: Promise<{ channel: string; ok: boolean }>[] = [];
-
+    const response = await fetch(`${supabaseUrl.replace(/\\/$/, "")}/rest/v1/ib_enquiries`, {
+      method: "POST",
+      headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}`, "Content-Type": "application/json", Prefer: "return=representation" },
+      body: JSON.stringify(enquiry)
+    });
+    if (!response.ok) {
+      return NextResponse.json({ error: "We could not save your enquiry just now. Please email hello@indiabeyond.in." }, { status: 502 });
+    }
+    const saved = await response.json();
+    const resendKey = process.env.RESEND_API_KEY;
     if (resendKey) {
-      const lines = Object.entries(enquiry)
-        .filter(([, value]) => value)
-        .map(([key, value]) => `<tr><th align="left" style="padding:8px;border-bottom:1px solid #eee">${key.replaceAll("_", " ")}</th><td style="padding:8px;border-bottom:1px solid #eee">${String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</td></tr>`)
-        .join("");
-      tasks.push(fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          from: process.env.ENQUIRY_FROM_EMAIL || "India Beyond <onboarding@resend.dev>",
-          to: [process.env.ENQUIRY_TO_EMAIL || "hello@indiabeyond.in"],
-          reply_to: enquiry.email,
-          subject: `New travel enquiry: ${enquiry.destination}`,
-          html: `<h2>New India Beyond travel enquiry</h2><table style="border-collapse:collapse;width:100%">${lines}</table>`,
-        }),
-      }).then(response => ({ channel: "email", ok: response.ok })));
+      const rows = Object.entries(enquiry).filter(([, value]) => value).map(([key, value]) => `<tr><th align="left" style="padding:8px;border-bottom:1px solid #eee">${key.replaceAll("_", " ")}</th><td style="padding:8px;border-bottom:1px solid #eee">${String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</td></tr>`).join("");
+      await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" }, body: JSON.stringify({ from: process.env.ENQUIRY_FROM_EMAIL || "India Beyond <onboarding@resend.dev>", to: [process.env.ENQUIRY_TO_EMAIL || "hello@indiabeyond.in"], reply_to: enquiry.email || undefined, subject: `New India Beyond enquiry: ${enquiry.destination || "India"}`, html: `<h2>New India Beyond enquiry</h2><table style="border-collapse:collapse;width:100%">${rows}</table>` }) });
     }
-
-    if (supabaseUrl && supabaseKey) {
-      tasks.push(fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/travel_enquiries`, {
-        method: "POST",
-        headers: {
-          apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal",
-        },
-        body: JSON.stringify(enquiry),
-      }).then(response => ({ channel: "database", ok: response.ok })));
-    }
-
-    if (telegramReady) {
-      const telegramText = [
-        "🔔 NEW INDIA BEYOND ENQUIRY",
-        "",
-        `Name: ${enquiry.name}`,
-        `Phone: ${enquiry.phone}`,
-        `Email: ${enquiry.email}`,
-        `Country: ${enquiry.country || "Not specified"}`,
-        `Destination: ${enquiry.destination}`,
-        `Package: ${enquiry.package || "Not specified"}`,
-        `Arrival: ${enquiry.arrival_date}`,
-        `Departure: ${enquiry.departure_date || "Not specified"}`,
-        `Travellers / group size: ${enquiry.adults || "Not specified"}`,
-        `Children: ${enquiry.children || "Not specified"}`,
-        `Accommodation: ${enquiry.accommodation || "Not specified"}`,
-        `Interests / retreat type: ${enquiry.interests || "Not specified"}`,
-        `Budget: ${enquiry.budget || "Not specified"}`,
-        enquiry.message ? `Additional notes:\n${enquiry.message}` : "",
-        "",
-        "Status: New enquiry — NOT a confirmed booking.",
-        `Received: ${enquiry.created_at}`,
-      ].filter(Boolean).join("\n").slice(0, 3900);
-      tasks.push(fetch(`https://api.telegram.org/bot${telegramToken}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: telegramChatId, text: telegramText, disable_web_page_preview: true }),
-      }).then(response => ({ channel: "telegram", ok: response.ok })));
-    }
-
-    const results = await Promise.allSettled(tasks);
-    const saved = results.some(result => result.status === "fulfilled" && result.value.ok);
-    if (!saved) {
-      return NextResponse.json({ error: "We could not deliver your enquiry just now. Please email hello@indiabeyond.in." }, { status: 502 });
-    }
-
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, enquiryId: saved?.[0]?.id });
   } catch {
     return NextResponse.json({ error: "Unable to process this enquiry. Please check your details and try again." }, { status: 400 });
   }
