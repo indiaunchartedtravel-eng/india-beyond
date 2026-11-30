@@ -10,7 +10,7 @@ declare
   matched_id uuid;
   email_match uuid;
   phone_match uuid;
-  customer_id uuid;
+  v_customer_id uuid;
   was_created boolean := false;
 begin
   select * into e from public.ib_enquiries where id = p_enquiry_id for update;
@@ -48,21 +48,21 @@ begin
          'arrival_date',e.arrival_date,'departure_date',e.departure_date,
          'travellers',e.travellers,'budget',e.budget,'interest',e.interest),
        nullif(e.message,''))
-    returning id into customer_id;
+    returning id into v_customer_id;
     was_created := true;
   else
-    customer_id := matched_id;
+    v_customer_id := matched_id;
   end if;
 
   update public.ib_enquiries
-    set customer_id = customer_id, status = 'converted', updated_at = now()
+    set customer_id = v_customer_id, status = 'converted', updated_at = now()
     where id = p_enquiry_id;
 
   insert into public.ib_activity_log(actor,action,entity_type,entity_id,details)
-    values ('owner','enquiry_converted','customer',customer_id,
+    values ('owner','enquiry_converted','customer',v_customer_id,
       jsonb_build_object('enquiry_id',p_enquiry_id,'customer_created',was_created));
 
-  return jsonb_build_object('customer_id',customer_id,'created',was_created,'already_converted',false);
+  return jsonb_build_object('customer_id',v_customer_id,'created',was_created,'already_converted',false);
 end;
 $$;
 
