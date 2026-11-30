@@ -1,4 +1,5 @@
 "use client";
+import { getIndiaTodayDate } from "../../../lib/india-date";
 
 import { FormEvent, useState } from "react";
 import Link from "next/link";
@@ -40,7 +41,7 @@ export default function HostARetreatPage() {
       setSent(true);
       setForm({ name: "", email: "", phone: "", country: "", date: "", departure: "", groupSize: "10–15", retreatType: "Yoga", accommodation: "Accommodation for the group", message: "", website: "" });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong. Please email hello@indiabeyond.in.");
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again later.");
     } finally { setSending(false); }
   }
 
@@ -84,7 +85,7 @@ export default function HostARetreatPage() {
             <label style={labelStyle}>Email address *<input style={fieldStyle} type="email" required value={form.email} onChange={e=>update("email",e.target.value)} placeholder="you@example.com"/></label>
             <label style={labelStyle}>WhatsApp / phone (optional)<input style={fieldStyle} type="tel" value={form.phone} onChange={e=>update("phone",e.target.value)} placeholder="+ country code and number"/></label>
             <label style={labelStyle}>Country<input style={fieldStyle} value={form.country} onChange={e=>update("country",e.target.value)} placeholder="Your country"/></label>
-            <label style={labelStyle}>Preferred arrival date<input style={fieldStyle} type="date" min={new Date().toISOString().slice(0,10)} value={form.date} onChange={e=>update("date",e.target.value)}/></label>
+            <label style={labelStyle}>Preferred arrival date<input style={fieldStyle} type="date" min={getIndiaTodayDate()} value={form.date} onChange={e=>update("date",e.target.value)}/></label>
             <label style={labelStyle}>Preferred departure date<input style={fieldStyle} type="date" min={form.date||undefined} value={form.departure} onChange={e=>update("departure",e.target.value)}/></label>
             <label style={labelStyle}>Expected group size<select style={fieldStyle} value={form.groupSize} onChange={e=>update("groupSize",e.target.value)}>{["5–9","10–15","16–20","21–30","31–40","40+"].map(v=><option key={v}>{v}</option>)}</select></label>
             <label style={labelStyle}>Retreat type<select style={fieldStyle} value={form.retreatType} onChange={e=>update("retreatType",e.target.value)}>{["Yoga","Meditation","Ayurveda & wellness","Fitness & movement","Women’s retreat","Spiritual retreat","Mixed / other"].map(v=><option key={v}>{v}</option>)}</select></label>
