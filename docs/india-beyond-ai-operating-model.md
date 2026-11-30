@@ -1,7 +1,7 @@
-# India Beyond AI — Operating Model
+# India Uncharted AI — Operating Model
 
 ## Business model
-India Beyond is the customer-facing travel seller and owns the customer relationship, sales process, product design, quotation and booking administration. Hotels, transport providers, guides and activity companies may be fulfilment suppliers, not customer-facing marketplace operators. Do not promise a service until supplier terms, cost and availability are verified.
+India Uncharted is the customer-facing travel seller and owns the customer relationship, sales process, product design, quotation and booking administration. Hotels, transport providers, guides and activity companies may be fulfilment suppliers, not customer-facing marketplace operators. Do not promise a service until supplier terms, cost and availability are verified.
 
 ## Authority mode
 Owner approval is required for:
