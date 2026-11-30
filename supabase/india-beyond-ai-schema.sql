@@ -1,6 +1,36 @@
--- India Beyond AI · initial owner-controlled business schema
--- Run in a new Supabase project only after the owner approves database creation.
+-- India Beyond AI · owner-controlled business schema
+-- Apply only to the owner-approved India Beyond Supabase project after reviewing
+-- the target project. Public website users may INSERT enquiries only; CRM reads
+-- and management remain behind the signed owner session and server-only service role.
 create extension if not exists pgcrypto;
+
+create table if not exists public.ib_enquiries (
+ id uuid primary key default gen_random_uuid(),
+ contact_name text not null,
+ email text,
+ phone text,
+ country text,
+ destination text,
+ centre_name text,
+ programme text,
+ arrival_date date,
+ departure_date date,
+ travellers text,
+ budget text,
+ interest text,
+ message text,
+ source text not null default 'website',
+ status text not null default 'new',
+ created_at timestamptz not null default now(),
+ constraint ib_enquiries_contact_required check (
+  length(btrim(contact_name)) > 0 and (nullif(btrim(email), '') is not null or nullif(btrim(phone), '') is not null)
+ ),
+ constraint ib_enquiries_date_order check (
+  arrival_date is null or departure_date is null or departure_date >= arrival_date
+ )
+);
+create index if not exists ib_enquiries_created_at_idx on public.ib_enquiries (created_at desc);
+create index if not exists ib_enquiries_status_idx on public.ib_enquiries (status);
 
 create table if not exists public.ib_customers (
  id uuid primary key default gen_random_uuid(), full_name text not null, email text, phone text,
@@ -66,13 +96,36 @@ create table if not exists public.ib_activity_log (
  created_at timestamptz not null default now()
 );
 
--- No public or anonymous access. The service-role key is server-only and must never
--- be exposed to the browser. Keep RLS enabled as an additional safeguard.
+-- Keep every CRM table inaccessible to browser roles. The public website receives
+-- INSERT-only access to ib_enquiries; it cannot read, update or delete submissions.
+revoke all privileges on table public.ib_enquiries, public.ib_customers, public.ib_tours,
+ public.ib_quotes, public.ib_bookings, public.ib_finance_entries, public.ib_tasks,
+ public.ib_approvals, public.ib_activity_log from anon, authenticated;
+grant insert on table public.ib_enquiries to anon;
+grant all privileges on table public.ib_enquiries, public.ib_customers, public.ib_tours,
+ public.ib_quotes, public.ib_bookings, public.ib_finance_entries, public.ib_tasks,
+ public.ib_approvals, public.ib_activity_log to service_role;
+
 do $$
 declare t text;
 begin
- foreach t in array array['ib_customers','ib_tours','ib_quotes','ib_bookings','ib_finance_entries','ib_tasks','ib_approvals','ib_activity_log']
+ foreach t in array array['ib_enquiries','ib_customers','ib_tours','ib_quotes','ib_bookings','ib_finance_entries','ib_tasks','ib_approvals','ib_activity_log']
  loop
   execute format('alter table public.%I enable row level security', t);
  end loop;
+ if not exists (
+  select 1 from pg_policies
+  where schemaname = 'public' and tablename = 'ib_enquiries'
+    and policyname = 'ib_enquiries_public_insert'
+ ) then
+  execute $policy$
+   create policy ib_enquiries_public_insert on public.ib_enquiries
+   for insert to anon
+   with check (
+    contact_name is not null
+    and length(btrim(contact_name)) > 0
+    and (nullif(btrim(email), '') is not null or nullif(btrim(phone), '') is not null)
+   )
+  $policy$;
+ end if;
 end $$;
