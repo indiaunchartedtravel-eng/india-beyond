@@ -36,7 +36,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
     }
     const supabaseUrl = process.env.SUPABASE_URL;
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;\n    const useServiceRole = Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY);
+    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;
+    const useServiceRole = Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY);
     if (!supabaseUrl || !supabaseKey) {
       return NextResponse.json({ error: "The enquiry database is not connected yet. Please contact hello@indiabeyond.in directly." }, { status: 503 });
     }
