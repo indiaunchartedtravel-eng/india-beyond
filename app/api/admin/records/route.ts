@@ -137,6 +137,9 @@ export async function DELETE(request: Request) {
     const table = typeof body.table === "string" ? body.table : "";
     const id = typeof body.id === "string" ? body.id : "";
     if (!fields[table] || !id) return responseError("A valid module and record ID are required.");
+    if (!["ib_cms_pages", "ib_tasks"].includes(table)) {
+      return responseError("This record is protected from deletion. Update its status or keep the audit history instead.", 403);
+    }
     const rows = await supabase(table + "?id=eq." + encodeURIComponent(id) + "&select=id", {
       method: "DELETE",
       headers: { Prefer: "return=representation" },
