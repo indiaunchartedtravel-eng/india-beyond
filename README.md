@@ -21,7 +21,7 @@ Push this project to the connected GitHub repository and let Vercel deploy the `
 - The enquiry form currently opens the visitor's email application; it does not save enquiries to a database or send email automatically.
 - The Admin button is a front-end catalogue editor preview. Edits are held in browser memory only and are not persistent or protected by login. Export JSON to preserve edited content. A production admin panel requires a database, server-side APIs, authentication and role permissions.
 - Online payments, customer accounts, partner accounts, live availability, booking confirmations and automated email/WhatsApp notifications are not connected yet.
-- Replace the placeholder contact addresses `hello@indiabeyond.in` and `partners@indiabeyond.in` with verified working mailboxes before launch.
+- Replace the placeholder contact addresses `indiaunchartedtravel@gmail.com` and `indiaunchartedtravel@gmail.com` with verified working mailboxes before launch.
 - Review all copy, pricing, legal policies, tax treatment, supplier contracts and customer terms before taking payment.
 
 ## Included SEO foundations
