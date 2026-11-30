@@ -18,7 +18,7 @@ export async function POST(request: Request) {
       phone: clean(body.phone, 40) || null,
       country: clean(body.country, 100) || null,
       destination: clean(body.destination, 180) || null,
-      centre_name: clean(body.centre, 180) || clean(body.package, 180) || null,
+      centre_name: clean(body.centre, 180) || null,
       programme: clean(body.package, 180) || null,
       arrival_date: clean(body.date, 30) || null,
       departure_date: clean(body.departure, 30) || null,
