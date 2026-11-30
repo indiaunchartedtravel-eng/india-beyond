@@ -50,6 +50,17 @@ function cleanPayload(table: string, value: unknown, partial = false) {
       if (result[key] === undefined || result[key] === null || result[key] === "") throw new Error(key + " is required.");
     }
   }
+  if (table === "ib_cms_pages") {
+    if (result.status !== undefined && !["draft", "published", "archived"].includes(String(result.status))) {
+      throw new Error("Page status must be draft, published or archived.");
+    }
+    if (result.slug !== undefined && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(result.slug))) {
+      throw new Error("Use a URL slug with lowercase letters, numbers and single hyphens only.");
+    }
+    if (result.page_type !== undefined && !/^[a-z][a-z0-9_-]{1,39}$/.test(String(result.page_type))) {
+      throw new Error("Page type must be a short lowercase identifier.");
+    }
+  }
   if (!Object.keys(result).length) throw new Error("No recognised fields were supplied.");
   return result;
 }
