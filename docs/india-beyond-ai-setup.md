@@ -1,10 +1,10 @@
-# India Beyond AI — owner setup checklist
+# India Uncharted AI — owner setup checklist
 
 This first implementation adds a private dashboard, password login, signed eight-hour owner session, protected overview API, operating-model documentation and the SQL schema. It does not connect live accounts or payment providers.
 
 ## Before enabling access
-1. Create a dedicated Supabase project for India Beyond.
-2. The owner-approved CRM schema is now installed in the existing India Beyond Supabase project. Do not run the initial schema a second time.
+1. Create a dedicated Supabase project for India Uncharted.
+2. The owner-approved CRM schema is now installed in the existing India Uncharted Supabase project. Do not run the initial schema a second time.
 3. Set `ADMIN_PASSWORD` to a strong unique password.
 4. Set `ADMIN_SESSION_SECRET` to at least 32 random bytes.
 5. Set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` as server-only Vercel environment variables. Never prefix the service key with `NEXT_PUBLIC_`.
