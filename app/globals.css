@@ -327,3 +327,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 @media(max-width:700px){.wellness-detail-content{grid-template-columns:1fr;gap:28px;padding:48px 6%}.wellness-detail-aside{position:static}.wellness-detail-hero{padding:55px 7%}}
 
 .wellness-enquiry-form{display:grid;gap:12px;margin-top:12px}.wellness-enquiry-form .wellness-primary{font-family:'DM Sans',sans-serif;font-size:12px}.wellness-detail-aside h4{font-weight:700}
+/* Shared footer used by every public route */
+.site-footer{background:#18382f;color:#edf2ed;padding:52px 8% 22px;margin-top:0}
+.site-footer-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:38px;padding-bottom:38px}
+.site-footer-brand{max-width:330px}
+.site-footer-logo{display:inline-block;color:#fff;text-decoration:none;font-size:17px;font-weight:700;letter-spacing:1.7px}
+.site-footer-brand p{font-size:12px;line-height:1.8;color:#c2d0c7;margin:17px 0}
+.site-footer-brand>a:last-child{font-size:12px;color:#e8d6b6;text-decoration:none}
+.site-footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.site-footer-column strong{font-size:12px;color:#e8d6b6;margin-bottom:3px}
+.site-footer-column a,.site-footer-column span{font-size:12px;line-height:1.5;color:#d2ddd5;text-decoration:none}
+.site-footer-column a:hover,.site-footer-brand>a:last-child:hover{color:#fff;text-decoration:underline}
+.site-footer-bottom{max-width:1240px;margin:0 auto;border-top:1px solid #36564b;padding-top:18px;display:flex;justify-content:space-between;gap:16px;color:#b5c5bb;font-size:10px}
+@media(max-width:760px){.site-footer{padding:42px 7% 20px}.site-footer-inner{grid-template-columns:1fr 1fr;gap:30px 22px}.site-footer-brand{grid-column:1/-1;max-width:440px}.site-footer-bottom{flex-direction:column;gap:8px}}
+@media(max-width:420px){.site-footer-inner{grid-template-columns:1fr 1fr;gap:25px 16px}.site-footer-column a,.site-footer-column span{font-size:11px}}
