@@ -1,5 +1,5 @@
--- India Beyond CMS page content
--- Apply only after reviewing in the project's migration workflow. This file does not change production by itself.
+-- India Uncharted CMS page content.
+-- The table is private by default; public users can read published pages only.
 create table if not exists public.ib_cms_pages (
   id uuid primary key default gen_random_uuid(),
   title text not null,
@@ -17,6 +17,14 @@ create table if not exists public.ib_cms_pages (
 alter table public.ib_cms_pages enable row level security;
 revoke all on table public.ib_cms_pages from anon, authenticated;
 grant all on table public.ib_cms_pages to service_role;
+grant select on table public.ib_cms_pages to anon;
+
+drop policy if exists published_pages_public_read on public.ib_cms_pages;
+create policy published_pages_public_read
+  on public.ib_cms_pages
+  for select
+  to anon
+  using (status = 'published');
 
 create index if not exists ib_cms_pages_status_updated_idx
   on public.ib_cms_pages (status, updated_at desc);
@@ -30,6 +38,8 @@ begin
   return new;
 end;
 $$;
+
+alter function public.ib_cms_pages_set_updated_at() set search_path = public, pg_temp;
 
 drop trigger if exists ib_cms_pages_updated_at on public.ib_cms_pages;
 create trigger ib_cms_pages_updated_at
