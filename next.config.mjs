@@ -1,3 +1,14 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = { images: { unoptimized: true } };
+const nextConfig = {
+  images: { unoptimized: true },
+  async redirects() {
+    return [
+      { source: "/2-nights-3-days-golden-city-jaisalmer-tour-package", destination: "/tours/jaisalmer-desert-discovery-3-days", permanent: true },
+      { source: "/rajasthan-wildlife-tour-package-6-days-5-nights", destination: "/tours/rajasthan-wildlife-trail-6-days", permanent: true },
+      { source: "/goa-7-days-yoga-wellness-retreat", destination: "/wellness/programmes/goa-yoga-wellness-retreat-7-days", permanent: true },
+      { source: "/golden-triangle-wildlife-tour-8-days-7-nights", destination: "/tours/golden-triangle-wildlife-tour-8-days", permanent: true },
+      { source: "/golden-triangle-tour-with-khajuraho-varanasi-10-days-9-nights", destination: "/tours/golden-triangle-khajuraho-varanasi-10-days", permanent: true }
+    ];
+  }
+};
 export default nextConfig;
