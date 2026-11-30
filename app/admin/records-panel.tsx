@@ -2,11 +2,11 @@
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 
-type Field = { key: string; label: string; kind?: "number" | "date" | "json" | "boolean" };
+type Field = { key: string; label: string; kind?: "number" | "date" | "json" | "boolean" | "customer" | "tour" | "quote" };
 const configs: Record<string, { title: string; fields: Field[]; columns: string[] }> = {
   customers: { title: "Customers", fields: [{key:"full_name",label:"Full name"},{key:"email",label:"Email"},{key:"phone",label:"Phone"},{key:"country",label:"Country"},{key:"lead_source",label:"Lead source"},{key:"status",label:"Status"}], columns:["full_name","email","phone","country","status"] },
   tours: { title: "Tour products", fields: [{key:"title",label:"Tour title"},{key:"destination",label:"Destination"},{key:"code",label:"Product code"},{key:"duration_days",label:"Days",kind:"number"},{key:"duration_nights",label:"Nights",kind:"number"},{key:"category",label:"Category"},{key:"selling_price",label:"Selling price",kind:"number"},{key:"currency",label:"Currency"}], columns:["title","destination","duration_days","selling_price","status"] },
-  quotes: { title: "Quotations", fields: [{key:"quote_number",label:"Quote number"},{key:"customer_id",label:"Customer ID"},{key:"tour_id",label:"Tour ID"},{key:"total",label:"Total",kind:"number"},{key:"currency",label:"Currency"},{key:"valid_until",label:"Valid until",kind:"date"},{key:"terms",label:"Terms"}], columns:["quote_number","status","total","currency","valid_until"] },
+  quotes: { title: "Quotations", fields: [{key:"quote_number",label:"Quote number"},{key:"customer_id",label:"Customer",kind:"customer"},{key:"tour_id",label:"Tour product",kind:"tour"},{key:"total",label:"Total",kind:"number"},{key:"currency",label:"Currency"},{key:"valid_until",label:"Valid until",kind:"date"},{key:"terms",label:"Terms"}], columns:["quote_number","status","total","currency","valid_until"] },
   bookings: { title: "Bookings", fields: [{key:"booking_reference",label:"Booking reference"},{key:"customer_id",label:"Customer ID"},{key:"travel_start",label:"Travel start",kind:"date"},{key:"travel_end",label:"Travel end",kind:"date"},{key:"travellers",label:"Travellers",kind:"number"},{key:"total_amount",label:"Total amount",kind:"number"},{key:"currency",label:"Currency"},{key:"status",label:"Status"}], columns:["booking_reference","travel_start","travellers","status","total_amount"] },
   finance: { title: "Accounts", fields: [{key:"entry_type",label:"Entry type"},{key:"category",label:"Category"},{key:"description",label:"Description"},{key:"amount",label:"Amount",kind:"number"},{key:"currency",label:"Currency"},{key:"transaction_date",label:"Transaction date",kind:"date"},{key:"payment_method",label:"Payment method"},{key:"reference",label:"Reference"}], columns:["entry_type","category","amount","currency","transaction_date"] },
   tasks: { title: "Tasks", fields: [{key:"title",label:"Task title"},{key:"department",label:"Department"},{key:"description",label:"Description"},{key:"assigned_to",label:"Assigned to"},{key:"priority",label:"Priority"},{key:"status",label:"Status"},{key:"due_at",label:"Due date",kind:"date"}], columns:["title","department","priority","status","due_at"] },
@@ -18,6 +18,7 @@ const tableFor: Record<string,string> = { customers:"ib_customers", tours:"ib_to
 export default function RecordsPanel({ module }: { module: string }) {
   const config = configs[module];
   const [rows, setRows] = useState<Record<string, unknown>[]>([]);
+  const [relations, setRelations] = useState<Record<string, Record<string, unknown>[]>>({});
   const [values, setValues] = useState<Record<string,string>>({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -38,6 +39,21 @@ export default function RecordsPanel({ module }: { module: string }) {
   }, [config, module]);
 
   useEffect(() => { load(); }, [load]);
+
+  useEffect(() => {
+    const sources = Array.from(new Set((config?.fields || []).map(field => field.kind).filter(kind => kind === "customer" || kind === "tour" || kind === "quote")));
+    if (!sources.length) return;
+    let cancelled = false;
+    Promise.all(sources.map(async source => {
+      const table = source === "customer" ? "ib_customers" : source === "tour" ? "ib_tours" : "ib_quotes";
+      const response = await fetch("/api/admin/records?table=" + table, { cache: "no-store" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not load linked records.");
+      return [source, data.rows || []];
+    })).then(entries => { if (!cancelled) setRelations(Object.fromEntries(entries)); })
+      .catch(e => { if (!cancelled) setError(e instanceof Error ? e.message : "Could not load linked records."); });
+    return () => { cancelled = true; };
+  }, [config]);
 
   function startEdit(row: Record<string, unknown>) {
     if (typeof row.id !== "string") return;
@@ -95,7 +111,8 @@ export default function RecordsPanel({ module }: { module: string }) {
       <h3 style={{marginTop:0}}>{editingId ? "Edit record" : "Add a record"}</h3>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:14}}>
         {config.fields.map(field=><label key={field.key} style={{display:"grid",gap:6,fontSize:13,fontWeight:600,color:"#425149"}}>{field.label}
-          <input style={inputStyle} type={field.kind==="number"?"number":field.kind==="date"?"date":"text"} step={field.kind==="number"?"any":undefined} value={values[field.key]||""} onChange={e=>setValues(v=>({...v,[field.key]:e.target.value}))} />
+          {field.kind === "customer" || field.kind === "tour" || field.kind === "quote" ? <select style={inputStyle} value={values[field.key]||""} onChange={e=>setValues(v=>({...v,[field.key]:e.target.value}))}><option value="">Select {field.label.toLowerCase()}</option>{(relations[field.kind] || []).map(item=><option key={String(item.id)} value={String(item.id)}>{String(item.full_name || item.title || item.quote_number || item.id)}</option>)}</select> :
+          <input style={inputStyle} type={field.kind==="number"?"number":field.kind==="date"?"date":"text"} step={field.kind==="number"?"any":undefined} value={values[field.key]||""} onChange={e=>setValues(v=>({...v,[field.key]:e.target.value}))} />}
         </label>)}
       </div>
       <div style={{display:"flex",gap:10,marginTop:16,flexWrap:"wrap"}}><button type="submit" disabled={saving} style={{padding:"11px 18px",border:0,borderRadius:8,background:"#173d32",color:"#fff",fontWeight:700,cursor:"pointer"}}>{saving?"Saving…":editingId?"Update record":"Save record"}</button>{editingId&&<button type="button" onClick={cancelEdit} style={{padding:"11px 18px",border:"1px solid #d9dedb",borderRadius:8,background:"#fff",color:"#24352d",cursor:"pointer"}}>Cancel edit</button>}</div>
