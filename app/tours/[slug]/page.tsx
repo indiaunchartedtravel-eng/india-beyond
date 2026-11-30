@@ -11,10 +11,10 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const t = tours.find((item) => item.slug === params.slug);
   if (!t) return {};
   return {
-    title: `${t.name} | ${t.days} Day Private India Tour – India Beyond`,
-    description: `Explore the ${t.days}-day ${t.name}. View a day-by-day itinerary, highlights, inclusions and exclusions, then request a tailored quote from India Beyond.`,
+    title: `${t.name} | ${t.days} Day Private India Tour – India Uncharted`,
+    description: `Explore the ${t.days}-day ${t.name}. View a day-by-day itinerary, highlights, inclusions and exclusions, then request a tailored quote from India Uncharted.`,
     alternates: { canonical: `${site}/tours/${t.slug}` },
-    openGraph: { title: `${t.name} | India Beyond`, description: t.summary, url: `${site}/tours/${t.slug}`, type: "article" },
+    openGraph: { title: `${t.name} | India Uncharted`, description: t.summary, url: `${site}/tours/${t.slug}`, type: "article" },
   };
 }
 export default function TourPage({ params }: { params: { slug: string } }) {
@@ -24,7 +24,7 @@ export default function TourPage({ params }: { params: { slug: string } }) {
   return <main className="editorial-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/>
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/#packages">Tours</Link><span>/</span><span>{t.name}</span></nav>
-    <header className="editorial-hero tour-editorial-hero"><div className="eyebrow">INDIA BEYOND · {t.category.toUpperCase()}</div><h1>{t.name}</h1><p>{t.summary}</p><div className="editorial-hero-meta"><span>{t.days} days / {t.days-1} nights</span><span>{t.region}</span><span>Private or small group, subject to confirmation</span></div><div className="tour-hero-price"><small>PRICE ON REQUEST</small><strong>{money(t.priceFrom)}</strong><span>Planning guide only · request a date-specific quote</span></div><a className="search-btn editorial-cta" href={`/?destination=${encodeURIComponent(t.region)}&package=${encodeURIComponent(t.name)}#enquiry`}>Request this tour <span>→</span></a></header>
+    <header className="editorial-hero tour-editorial-hero"><div className="eyebrow">INDIA UNCHARTED · {t.category.toUpperCase()}</div><h1>{t.name}</h1><p>{t.summary}</p><div className="editorial-hero-meta"><span>{t.days} days / {t.days-1} nights</span><span>{t.region}</span><span>Private or small group, subject to confirmation</span></div><div className="tour-hero-price"><small>PRICE ON REQUEST</small><strong>{money(t.priceFrom)}</strong><span>Planning guide only · request a date-specific quote</span></div><a className="search-btn editorial-cta" href={`/?destination=${encodeURIComponent(t.region)}&package=${encodeURIComponent(t.name)}#enquiry`}>Request this tour <span>→</span></a></header>
     <div className="editorial-layout"><article className="editorial-content">
       <section><div className="eyebrow dark">AT A GLANCE</div><h2>Who this journey is for</h2><div className="editorial-chip-list">{t.bestFor.map(x=><span key={x}>{x}</span>)}</div><h2>Trip highlights</h2><ul className="editorial-check-list">{t.highlights.map(x=><li key={x}>{x}</li>)}</ul></section>
       <section><div className="eyebrow dark">EXPLORE THE ROUTE</div><h2>Your journey on the map</h2><TourRouteMap stops={t.region.split("·").map((stop) => stop.trim()).filter(Boolean)} /><p className="route-map-note">Route overview is indicative. Final stop order, overnight stays and road connections are confirmed in your personalised itinerary.</p></section>
