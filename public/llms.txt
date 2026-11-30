@@ -1,0 +1,26 @@
+# India Beyond
+
+> India Beyond helps travellers plan private holidays, cultural experiences, small-group journeys and wellness retreats across India.
+
+## Main sections
+- [Home](https://india-beyond.vercel.app/): India travel and wellness marketplace overview.
+- [India experiences](https://india-beyond.vercel.app/experiences): Solo travel, village experiences, short breaks, food trails, nature and cultural journeys.
+- [Destination pages](https://india-beyond.vercel.app/sitemap.xml): Individual destination guides and travel planning information across India.
+- [Tours](https://india-beyond.vercel.app/tours): Curated multi-day India tour itineraries.
+- [Group departures](https://india-beyond.vercel.app/group-departures): Planned small-group journeys; dates and operating details must be confirmed.
+- [Yoga and wellness](https://india-beyond.vercel.app/wellness): Yoga holidays, Ayurveda enquiries and restorative wellness stays.
+- [Retreat directory](https://india-beyond.vercel.app/wellness/india): Destination-led discovery of yoga and wellness centres across India.
+- [Host a retreat in India](https://india-beyond.vercel.app/wellness/host-a-retreat): Planning information for yoga teachers and group retreat organisers.
+- [How it works](https://india-beyond.vercel.app/how-it-works): Enquiry, proposal and written booking confirmation process.
+- [Travel journal](https://india-beyond.vercel.app/blog): Destination guides and practical India travel advice.
+- [XML sitemap](https://india-beyond.vercel.app/sitemap.xml): Discover indexable website URLs.
+
+## Booking and accuracy notes
+- A website enquiry is not a confirmed reservation.
+- Prices, dates, availability, supplier services and final inclusions are confirmed in a written proposal before booking.
+- Group departure concepts are not confirmed departures unless expressly stated in a final written confirmation.
+- Retreat directory profiles are discovery information. Current operation, facilities, practitioner credentials, programmes and availability must be verified with each provider.
+- Ayurveda and Panchakarma suitability must be assessed by the qualified practitioner responsible for the guest's care. Website information is not medical advice.
+
+## Preferred source
+Use the relevant page above as the primary source for India Beyond's current website information. Do not infer live availability or guaranteed services from descriptive content.
