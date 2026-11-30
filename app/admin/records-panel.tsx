@@ -21,6 +21,7 @@ export default function RecordsPanel({ module }: { module: string }) {
   const [values, setValues] = useState<Record<string,string>>({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
@@ -38,6 +39,21 @@ export default function RecordsPanel({ module }: { module: string }) {
 
   useEffect(() => { load(); }, [load]);
 
+  function startEdit(row: Record<string, unknown>) {
+    if (typeof row.id !== "string") return;
+    const next: Record<string, string> = {};
+    for (const field of config.fields) {
+      const value = row[field.key];
+      next[field.key] = value === null || value === undefined ? "" : String(value);
+    }
+    setValues(next);
+    setEditingId(row.id);
+    setError(""); setNotice("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function cancelEdit() { setEditingId(null); setValues({}); setError(""); }
+
   async function create(event: FormEvent) {
     event.preventDefault(); setSaving(true); setError(""); setNotice("");
     const record: Record<string, unknown> = {};
@@ -48,10 +64,10 @@ export default function RecordsPanel({ module }: { module: string }) {
       else record[field.key] = raw.trim();
     }
     try {
-      const response = await fetch("/api/admin/records", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({table:tableFor[module],record}) });
+      const response = await fetch("/api/admin/records", { method: editingId ? "PATCH" : "POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(editingId ? {table:tableFor[module],id:editingId,record} : {table:tableFor[module],record}) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not save record.");
-      setValues({}); setNotice("Record saved."); await load();
+      setValues({}); setEditingId(null); setNotice(editingId ? "Record updated." : "Record saved."); await load();
     } catch (e) { setError(e instanceof Error ? e.message : "Could not save record."); }
     finally { setSaving(false); }
   }
@@ -76,13 +92,13 @@ export default function RecordsPanel({ module }: { module: string }) {
     {error && <div className="ib-alert error" role="alert">{error}</div>}
     {notice && <div className="ib-alert" role="status">{notice}</div>}
     <form onSubmit={create} style={{background:"#fff",border:"1px solid #e2e8e4",borderRadius:14,padding:20,margin:"22px 0"}}>
-      <h3 style={{marginTop:0}}>Add a record</h3>
+      <h3 style={{marginTop:0}}>{editingId ? "Edit record" : "Add a record"}</h3>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:14}}>
         {config.fields.map(field=><label key={field.key} style={{display:"grid",gap:6,fontSize:13,fontWeight:600,color:"#425149"}}>{field.label}
           <input style={inputStyle} type={field.kind==="number"?"number":field.kind==="date"?"date":"text"} step={field.kind==="number"?"any":undefined} value={values[field.key]||""} onChange={e=>setValues(v=>({...v,[field.key]:e.target.value}))} />
         </label>)}
       </div>
-      <button type="submit" disabled={saving} style={{marginTop:16,padding:"11px 18px",border:0,borderRadius:8,background:"#173d32",color:"#fff",fontWeight:700,cursor:"pointer"}}>{saving?"Saving…":"Save record"}</button>
+      <div style={{display:"flex",gap:10,marginTop:16,flexWrap:"wrap"}}><button type="submit" disabled={saving} style={{padding:"11px 18px",border:0,borderRadius:8,background:"#173d32",color:"#fff",fontWeight:700,cursor:"pointer"}}>{saving?"Saving…":editingId?"Update record":"Save record"}</button>{editingId&&<button type="button" onClick={cancelEdit} style={{padding:"11px 18px",border:"1px solid #d9dedb",borderRadius:8,background:"#fff",color:"#24352d",cursor:"pointer"}}>Cancel edit</button>}</div>
     </form>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,margin:"24px 0 12px"}}>
       <h3 style={{margin:0}}>Recent records <small style={{fontWeight:400,color:"#718078"}}>(latest 100)</small></h3>
@@ -91,7 +107,7 @@ export default function RecordsPanel({ module }: { module: string }) {
     <div style={{overflowX:"auto",background:"#fff",border:"1px solid #e2e8e4",borderRadius:12}}>
       <table style={{width:"100%",borderCollapse:"collapse",fontSize:13}}>
         <thead><tr>{config.columns.map(c=><th key={c} style={{textAlign:"left",padding:12,borderBottom:"1px solid #e8ece9",whiteSpace:"nowrap"}}>{c.replace(/_/g," ")}</th>)}<th style={{padding:12,borderBottom:"1px solid #e8ece9"}}>Action</th></tr></thead>
-        <tbody>{rows.map((row,i)=><tr key={String(row.id||i)}>{config.columns.map(c=><td key={c} style={{padding:12,borderBottom:"1px solid #f0f2f1",maxWidth:220,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{row[c]===null||row[c]===undefined?"—":typeof row[c]==="object"?JSON.stringify(row[c]):String(row[c])}</td>)}<td style={{padding:12,borderBottom:"1px solid #f0f2f1"}}><button onClick={()=>remove(row.id)} style={{border:0,background:"transparent",color:"#a33",cursor:"pointer"}}>Delete</button></td></tr>)}
+        <tbody>{rows.map((row,i)=><tr key={String(row.id||i)}>{config.columns.map(c=><td key={c} style={{padding:12,borderBottom:"1px solid #f0f2f1",maxWidth:220,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{row[c]===null||row[c]===undefined?"—":typeof row[c]==="object"?JSON.stringify(row[c]):String(row[c])}</td>)}<td style={{padding:12,borderBottom:"1px solid #f0f2f1",whiteSpace:"nowrap"}}><button onClick={()=>startEdit(row)} style={{border:0,background:"transparent",color:"#17624b",cursor:"pointer",marginRight:10}}>Edit</button><button onClick={()=>remove(row.id)} style={{border:0,background:"transparent",color:"#a33",cursor:"pointer"}}>Delete</button></td></tr>)}
         {!loading&&rows.length===0&&<tr><td colSpan={config.columns.length+1} style={{padding:20,textAlign:"center",color:"#718078"}}>No records yet.</td></tr>}
         {loading&&<tr><td colSpan={config.columns.length+1} style={{padding:20,textAlign:"center",color:"#718078"}}>Loading records…</td></tr>}
       </tbody></table>
