@@ -4,7 +4,7 @@ export type RetreatCentre = {
   type: string[];
   setting: string;
   note: string;
-  sourceNote: string;
+  sourceNote: string;\n  website?: string;
   featured?: boolean;
 };
 export type RetreatDestination = {
