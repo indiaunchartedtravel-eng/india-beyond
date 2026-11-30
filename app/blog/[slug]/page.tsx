@@ -22,7 +22,7 @@ export function generateMetadata({ params }: Props): Metadata {
       title: post.title,
       description: post.excerpt,
       type: 'article',
-      url: `https://india-beyond.vercel.app/blog/${post.slug}`,
+      url: `https://indiauncharted.com/blog/${post.slug}`,
       images: [{ url: post.image, alt: post.title }]
     }
   };
@@ -32,7 +32,7 @@ export default function BlogArticle({ params }: Props) {
   const post = getBlogPost(params.slug);
   if (!post) notFound();
   const related = blogPosts.filter((item) => item.slug !== post.slug && item.category !== post.category).slice(0, 3);
-  const articleUrl = `https://india-beyond.vercel.app/blog/${post.slug}`;
+  const articleUrl = `https://indiauncharted.com/blog/${post.slug}`;
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -42,19 +42,19 @@ export default function BlogArticle({ params }: Props) {
     datePublished: post.published,
     dateModified: post.published,
     mainEntityOfPage: articleUrl,
-    author: { '@type': 'Organization', name: 'India Beyond' },
-    publisher: { '@type': 'Organization', name: 'India Beyond', url: 'https://india-beyond.vercel.app' }
+    author: { '@type': 'Organization', name: 'India Uncharted' },
+    publisher: { '@type': 'Organization', name: 'India Uncharted', url: 'https://indiauncharted.com' }
   };
   return (
     <main className="blog-article-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <div className="blog-topbar"><Link href="/">← India Beyond</Link><Link href="/blog">THE JOURNAL</Link></div>
+      <div className="blog-topbar"><Link href="/">← India Uncharted</Link><Link href="/blog">THE JOURNAL</Link></div>
       <header className="article-hero" style={{ backgroundImage: `linear-gradient(90deg,rgba(18,42,36,.82),rgba(18,42,36,.28)),url('${post.image}')` }}>
         <div className="article-hero-inner">
           <span className="blog-category">{post.category}</span>
           <h1>{post.title}</h1>
           <p>{post.excerpt}</p>
-          <div className="article-meta"><span><Clock3 size={14}/>{post.readTime}</span><span>India Beyond Editorial</span></div>
+          <div className="article-meta"><span><Clock3 size={14}/>{post.readTime}</span><span>India Uncharted Editorial</span></div>
         </div>
       </header>
       <div className="article-layout">
@@ -78,7 +78,7 @@ export default function BlogArticle({ params }: Props) {
           <div className="article-related"><b>More from the journal</b>{related.map((item) => <Link key={item.slug} href={`/blog/${item.slug}`}>{item.title}<ArrowRight size={13}/></Link>)}</div>
         </aside>
       </div>
-      <footer className="blog-footer"><Link href="/">India Beyond</Link><Link href="/blog">More travel guides</Link></footer>
+      <footer className="blog-footer"><Link href="/">India Uncharted</Link><Link href="/blog">More travel guides</Link></footer>
     </main>
   );
 }
