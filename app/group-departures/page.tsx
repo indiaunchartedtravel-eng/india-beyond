@@ -3,11 +3,11 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, CheckCircle2, Clock3, MapPin, Users } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "India Group Tours & Fixed Departures 2027 | India Beyond",
+  title: "India Group Tours & Fixed Departures 2027 | India Uncharted",
   description: "Explore planned small-group India tours for 2027, including Rajasthan, the Golden Triangle, Kerala, Kashmir and wildlife journeys. Register your interest for dates and prices.",
   alternates: { canonical: "https://india-beyond.vercel.app/group-departures" },
   openGraph: {
-    title: "India Group Tours & Fixed Departures 2027 | India Beyond",
+    title: "India Group Tours & Fixed Departures 2027 | India Uncharted",
     description: "Join a small-group journey through India in 2027. Register your interest in upcoming fixed departures.",
     url: "https://india-beyond.vercel.app/group-departures",
     type: "website",
