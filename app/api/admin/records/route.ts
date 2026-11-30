@@ -5,6 +5,7 @@ import { ADMIN_COOKIE, verifyAdminToken } from "@/lib/admin-auth";
 export const runtime = "nodejs";
 
 const fields: Record<string, string[]> = {
+  ib_enquiries: ["contact_name","email","phone","country","destination","centre_name","programme","arrival_date","departure_date","travellers","budget","interest","message","source","status"],
   ib_customers: ["full_name","email","phone","country","lead_source","status","preferences","notes","consent_marketing"],
   ib_tours: ["code","title","slug","destination","duration_days","duration_nights","category","description","itinerary","inclusions","exclusions","supplier_cost","operating_cost","selling_price","currency","margin_target","status","price_verified","supplier_verified"],
   ib_quotes: ["quote_number","customer_id","tour_id","status","currency","line_items","subtotal","tax","total","valid_until","terms"],
@@ -38,7 +39,7 @@ function cleanPayload(table: string, value: unknown, partial = false) {
   }
   if (!partial) {
     const required: Record<string, string[]> = {
-      ib_customers: ["full_name"], ib_tours: ["title","destination"],
+      ib_enquiries: ["contact_name"], ib_customers: ["full_name"], ib_tours: ["title","destination"],
       ib_quotes: ["quote_number"], ib_bookings: ["booking_reference"],
       ib_finance_entries: ["entry_type","category","amount"],
       ib_tasks: ["title","department"], ib_approvals: ["action_type","title"],
