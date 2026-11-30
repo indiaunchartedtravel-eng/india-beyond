@@ -75,3 +75,11 @@ begin
   execute format('alter table public.%I enable row level security', t);
  end loop;
 end $$;
+
+-- Keep all CRM records private; the authenticated owner API uses service_role only.
+revoke all on table public.ib_customers, public.ib_tours, public.ib_quotes,
+  public.ib_bookings, public.ib_finance_entries, public.ib_tasks,
+  public.ib_approvals, public.ib_activity_log from anon, authenticated;
+grant all on table public.ib_customers, public.ib_tours, public.ib_quotes,
+  public.ib_bookings, public.ib_finance_entries, public.ib_tasks,
+  public.ib_approvals, public.ib_activity_log to service_role;
