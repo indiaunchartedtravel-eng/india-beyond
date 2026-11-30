@@ -3,6 +3,8 @@ const nextConfig = {
   images: { unoptimized: true },
   async redirects() {
     return [
+      { source: "/regions/rajasthan", destination: "/destinations/rajasthan", permanent: true },
+      { source: "/journeys", destination: "/tours", permanent: true },
       { source: "/2-nights-3-days-golden-city-jaisalmer-tour-package", destination: "/tours/jaisalmer-desert-discovery-3-days", permanent: true },
       { source: "/rajasthan-wildlife-tour-package-6-days-5-nights", destination: "/tours/rajasthan-wildlife-trail-6-days", permanent: true },
       { source: "/goa-7-days-yoga-wellness-retreat", destination: "/wellness/programmes/goa-yoga-wellness-retreat-7-days", permanent: true },
