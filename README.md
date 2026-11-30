@@ -1,6 +1,6 @@
-# India Beyond – Travel & Wellness Marketplace Starter
+# India Uncharted – Travel & Wellness Marketplace Starter
 
-Next.js 14 application for India Beyond. The homepage contains an initial catalogue of 50 sample tour, retreat and experience concepts across India, including Rajasthan, Kerala, Goa, Kashmir, the Himalayas, yoga, Ayurveda, Panchakarma, surf, wildlife and culture.
+Next.js 14 application for India Uncharted. The homepage contains an initial catalogue of 50 sample tour, retreat and experience concepts across India, including Rajasthan, Kerala, Goa, Kashmir, the Himalayas, yoga, Ayurveda, Panchakarma, surf, wildlife and culture.
 
 ## Run locally
 
