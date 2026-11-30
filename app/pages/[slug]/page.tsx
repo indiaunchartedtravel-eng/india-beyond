@@ -14,7 +14,7 @@ type CmsPage = {
 
 async function getPublishedPage(slug: string): Promise<CmsPage | null> {
   const base = process.env.SUPABASE_URL?.replace(/\/+$/, "");
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const key = process.env.SUPABASE_ANON_KEY;
   if (!base || !key) return null;
 
   const query = new URLSearchParams({
@@ -24,7 +24,7 @@ async function getPublishedPage(slug: string): Promise<CmsPage | null> {
     limit: "1",
   });
   const response = await fetch(`${base}/rest/v1/ib_cms_pages?${query.toString()}`, {
-    headers: { apikey: key, Authorization: `Bearer ${key}` },
+    headers: { apikey: key },
     next: { revalidate: 60 },
   });
   if (!response.ok) return null;
