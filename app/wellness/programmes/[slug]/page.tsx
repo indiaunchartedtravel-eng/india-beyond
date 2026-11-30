@@ -6,8 +6,9 @@ import { wellnessPackages } from "@/lib/wellness-data";
 import WellnessEnquiryForm from "./WellnessEnquiryForm";
 
 export function generateStaticParams() { return wellnessPackages.map((item) => ({ slug: item.slug })); }
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const item = wellnessPackages.find((p) => p.slug === params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const item = wellnessPackages.find((p) => p.slug === slug);
   if (!item) return { title: "Wellness Programme" };
   return {
     title: `${item.name} in Goa | India Uncharted Wellness`,
@@ -16,8 +17,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     openGraph: { title: `${item.name} in Goa | India Uncharted Wellness`, description: item.summary, type: "website" }
   };
 }
-export default function WellnessProgrammePage({ params }: { params: { slug: string } }) {
-  const item = wellnessPackages.find((p) => p.slug === params.slug);
+export default async function WellnessProgrammePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const item = wellnessPackages.find((p) => p.slug === slug);
   if (!item) notFound();
   const subject = encodeURIComponent(`Enquiry: ${item.name} in Goa`);
   const body = encodeURIComponent(`Hello India Uncharted,\n\nI am interested in the ${item.name} ( ${item.duration} ).\n\nPlease share available dates, room options, inclusions and the total price.\n\nName:\nPreferred dates:\nNumber of guests:\nRoom preference:\nQuestions:\n`);
