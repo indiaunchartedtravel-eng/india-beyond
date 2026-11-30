@@ -20,6 +20,14 @@ begin
     return jsonb_build_object('customer_id', e.customer_id, 'created', false, 'already_converted', true);
   end if;
 
+  -- Serialize conversions sharing the same email or phone to reduce duplicate creation.
+  if nullif(trim(e.email), '') is not null then
+    perform pg_advisory_xact_lock(hashtextextended('email:' || lower(trim(e.email)), 0));
+  end if;
+  if nullif(regexp_replace(coalesce(e.phone,''), '\\D', '', 'g'), '') is not null then
+    perform pg_advisory_xact_lock(hashtextextended('phone:' || regexp_replace(e.phone, '\\D', '', 'g'), 0));
+  end if;
+
   if nullif(trim(e.email), '') is not null then
     select id into email_match from public.ib_customers
       where lower(trim(email)) = lower(trim(e.email))
