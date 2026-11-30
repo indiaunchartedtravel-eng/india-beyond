@@ -11,9 +11,9 @@ export async function POST(request: Request) {
     const password = body.password;
     const expected = process.env.ADMIN_PASSWORD;
     const sessionSecret = process.env.ADMIN_SESSION_SECRET || "";
-    if (!expected || Buffer.byteLength(sessionSecret, "utf8") < 32) {
+    if (!expected || expected.length < 16 || Buffer.byteLength(sessionSecret, "utf8") < 32) {
       return NextResponse.json(
-        { error: "Admin access is not configured. Set ADMIN_PASSWORD and a session secret of at least 32 random bytes." },
+        { error: "Admin access is not configured. Use an ADMIN_PASSWORD of at least 16 characters and a session secret of at least 32 random bytes." },
         { status: 503 },
       );
     }
