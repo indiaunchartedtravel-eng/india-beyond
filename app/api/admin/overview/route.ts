@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { ADMIN_COOKIE, verifyAdminToken } from "@/lib/admin-auth";
 
 export const runtime = "nodejs";
-const tables = ["ib_customers", "ib_tours", "ib_quotes", "ib_bookings", "ib_finance_entries", "ib_tasks", "ib_approvals"];
+const tables = ["ib_customers", "ib_tours", "ib_quotes", "ib_bookings", "ib_finance_entries", "ib_tasks", "ib_approvals", "ib_activity_log"];
 
 async function countRows(base: string, key: string, table: string) {
   const response = await fetch(`${base}/rest/v1/${table}?select=id`, {
@@ -20,9 +20,9 @@ export async function GET() {
   if (!verifyAdminToken(cookies().get(ADMIN_COOKIE)?.value)) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
   const url = process.env.SUPABASE_URL?.replace(/\/$/, "");
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) return NextResponse.json({ connected: false, counts: {}, message: "Database not connected. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY after you approve the database setup." });
+  if (!url || !key) return NextResponse.json({ connected: false, counts: {}, message: "Database schema is installed. Add the server-only Supabase URL and service key in Vercel to activate live CRM records." });
   const results = await Promise.all(tables.map(table => countRows(url, key, table)));
   const counts = Object.fromEntries(tables.map((table, index) => [table, results[index].count]));
   const connected = results.every(result => result.connected);
-  return NextResponse.json({ connected, counts, message: connected ? "Database connected" : "Database schema not fully installed" });
+  return NextResponse.json({ connected, counts, message: connected ? "Database connected" : "Database connection or schema check failed" });
 }
