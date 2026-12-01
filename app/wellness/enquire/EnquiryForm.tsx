@@ -1,6 +1,7 @@
 'use client';
 import {useState,type FormEvent} from 'react';
 import {ArrowRight,CheckCircle2} from 'lucide-react';
+import {getIndiaTodayDate} from '@/lib/india-date';
 
 export default function EnquiryForm({destination,centre}:{destination:string;centre:string}) {
   const [form,setForm]=useState({name:'',email:'',country:'',date:'',travellers:'2',interest:'Ayurveda',message:'',website:''});
@@ -24,7 +25,7 @@ export default function EnquiryForm({destination,centre}:{destination:string;cen
     <label>Your name *<input required value={form.name} onChange={e=>update('name',e.target.value)} style={style}/></label>
     <label>Email address *<input required type='email' value={form.email} onChange={e=>update('email',e.target.value)} style={style}/></label>
     <label>Country<input value={form.country} onChange={e=>update('country',e.target.value)} style={style}/></label>
-    <label>Preferred arrival date<input type='date' min={new Date().toISOString().slice(0,10)} value={form.date} onChange={e=>update('date',e.target.value)} style={style}/></label>
+    <label>Preferred arrival date<input type='date' min={getIndiaTodayDate()} value={form.date} onChange={e=>update('date',e.target.value)} style={style}/></label>
     <label>Travellers<input value={form.travellers} onChange={e=>update('travellers',e.target.value)} style={style}/></label>
     <label>Retreat interest<select value={form.interest} onChange={e=>update('interest',e.target.value)} style={style}>{['Ayurveda','Panchakarma','Yoga','Meditation','Wellness holiday','Not sure yet'].map(x=><option key={x}>{x}</option>)}</select></label>
     <label style={{gridColumn:'1/-1'}}>What would you like to know?<textarea value={form.message} onChange={e=>update('message',e.target.value)} rows={5} style={style}/></label>
