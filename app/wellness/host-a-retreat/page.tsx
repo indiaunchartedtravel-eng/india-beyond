@@ -68,7 +68,7 @@ export default function HostARetreatPage() {
         <h2 style={{ fontFamily: "Georgia,serif", fontWeight: 500, fontSize: 38, margin: "13px 0" }}>You bring the group. We help plan the stay.</h2>
         <p style={{ color: "#62716a", lineHeight: 1.8 }}>Whether you are planning a yoga week, meditation gathering, Ayurveda-focused holiday or a small wellness escape, start with your group’s needs. Every arrangement is discussed and confirmed individually.</p>
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(210px,1fr))", gap: 18 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,210px),1fr))", gap: 18 }}>
         {[
           { icon: <Users/>, title: "Your own group", body: "Invite your students, clients, friends or retreat community. Share the expected group size and dates." },
           { icon: <MapPin/>, title: "Goa coastal setting", body: "Plan a retreat stay in Goa with accommodation and venue requirements discussed in advance." },
@@ -80,7 +80,7 @@ export default function HostARetreatPage() {
       </div>
     </section>
     <section id="retreat-enquiry" style={{ background: "#fff", padding: "64px 24px" }}>
-      <div style={{ maxWidth: 1050, margin: "0 auto", display: "grid", gridTemplateColumns: "minmax(0, .85fr) minmax(0, 1.15fr)", gap: 48, alignItems: "start" }}>
+      <div style={{ maxWidth: 1050, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 360px), 1fr))", gap: 48, alignItems: "start" }}>
         <div><div style={{ color: "#987544", letterSpacing: 2, fontWeight: 700, fontSize: 11 }}>START PLANNING</div><h2 style={{ fontFamily: "Georgia,serif", fontWeight: 500, fontSize: 40, lineHeight: 1.15 }}>Tell us about your group.</h2><p style={{ color: "#62716a", lineHeight: 1.8 }}>Send us your initial plans. Our team will review your requirements and contact you to discuss options. Submitting this form is an enquiry, not a confirmed reservation.</p><p style={{ color: "#62716a", display: "flex", gap: 9, alignItems: "center" }}><Mail size={17}/> hello@indiabeyond.in</p></div>
         <form onSubmit={submit} style={{ display: "grid", gap: 15, background: "#f8f7f2", padding: 24, borderRadius: 9, border: "1px solid #e7e7df" }}>
           <input type="text" name="website" value={form.website} onChange={e => update("website", e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }} />
@@ -103,6 +103,6 @@ export default function HostARetreatPage() {
         </form>
       </div>
     </section>
-    <footer style={{ padding: "25px 6%", background: "#17382f", color: "#e7eee9", display: "flex", justifyContent: "space-between", gap: 16, flexWrap: "wrap", fontSize: 13 }}><span>© 2026 India Beyond · Wellness & Retreat Experiences</span><Link href="/" style={{ color: "#e7eee9" }}>India Beyond home</Link></footer>
+    
   </main>;
 }
