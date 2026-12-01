@@ -77,6 +77,6 @@ export default function WellnessHomePage() {
       <details><summary>Are flights and airport transfers included?</summary><p>Not automatically. Your written quotation will clearly state whether transfers, meals, treatments and other services are included.</p></details>
       <details><summary>When is my booking confirmed?</summary><p>An enquiry is not a confirmed booking. We confirm your booking after availability, final terms and required payment have been agreed and confirmed in writing.</p></details>
     </div></section>
-    <footer className="wellness-footer"><div><Link href="/" className="wellness-brand wellness-brand-light">INDIA BEYOND <span>WELLNESS</span></Link><p>Thoughtful wellness holidays and retreat experiences in Goa, India.</p></div><div><b>Explore</b><a href="#programmes">Wellness programmes</a><a href="#experiences">Retreat types</a><Link href="/wellness/host-a-retreat">Host a retreat</Link></div><div><b>Contact</b><a href="mailto:hello@indiabeyond.in">hello@indiabeyond.in</a><Link href="/">India Beyond travel</Link></div><small>© 2026 India Beyond. All programme details and prices are subject to written confirmation.</small></footer>
+    
   </main>;
 }
