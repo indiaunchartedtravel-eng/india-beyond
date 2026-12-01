@@ -78,7 +78,7 @@ begin
 end $$;
 
 -- Do not allow authenticated users to bypass row-level security with TRUNCATE.
--- Owner-only CRM access is enforced by the application session and database policies.
+-- CRM routes must enforce the signed owner session before using the server-only service-role key. The service-role key bypasses RLS.
 revoke truncate on table
  public.ib_customers, public.ib_tours, public.ib_quotes, public.ib_bookings,
  public.ib_finance_entries, public.ib_tasks, public.ib_approvals, public.ib_activity_log
