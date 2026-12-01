@@ -5,8 +5,9 @@ import { ADMIN_COOKIE, verifyAdminToken } from "@/lib/admin-auth";
 export const runtime = "nodejs";
 const tables = ["ib_enquiries", "ib_customers", "ib_tours", "ib_quotes", "ib_bookings", "ib_finance_entries", "ib_tasks", "ib_approvals", "ib_activity_log"];
 
-async function countRows(base: string, key: string, table: string) {
-  const response = await fetch(`${base}/rest/v1/${table}?select=id`, {
+async function countRows(base: string, key: string, table: string, filter = "") {
+  const query = filter ? `?select=id&${filter}` : "?select=id";
+  const response = await fetch(`${base}/rest/v1/${table}${query}`, {
     headers: { apikey: key, Authorization: `Bearer ${key}`, Prefer: "count=exact", Range: "0-0" },
     cache: "no-store",
   });
@@ -21,8 +22,15 @@ export async function GET() {
   const url = process.env.SUPABASE_URL?.replace(/\/$/, "");
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return NextResponse.json({ connected: false, counts: {}, message: "Database schema is installed. Add the server-only Supabase URL and service key in Vercel to activate live CRM records." });
-  const results = await Promise.all(tables.map(table => countRows(url, key, table)));
-  const counts = Object.fromEntries(tables.map((table, index) => [table, results[index].count]));
-  const connected = results.every(result => result.connected);
+
+  const [results, newEnquiries, pendingApprovals] = await Promise.all([
+    Promise.all(tables.map(table => countRows(url, key, table))),
+    countRows(url, key, "ib_enquiries", "status=eq.new"),
+    countRows(url, key, "ib_approvals", "status=eq.pending"),
+  ]);
+  const counts: Record<string, number | null> = Object.fromEntries(tables.map((table, index) => [table, results[index].count]));
+  counts.ib_enquiries = newEnquiries.count;
+  counts.ib_approvals = pendingApprovals.count;
+  const connected = [...results, newEnquiries, pendingApprovals].every(result => result.connected);
   return NextResponse.json({ connected, counts, message: connected ? "Database connected" : "Database connection or schema check failed" });
 }
