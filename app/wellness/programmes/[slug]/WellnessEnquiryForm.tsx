@@ -15,7 +15,7 @@ export default function WellnessEnquiryForm({ programme }: { programme: string }
       const response=await fetch("/api/enquiries",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
         name:form.name,email:form.email,phone:form.phone,destination:"Goa, India",date:form.date,
         travellers:form.guests,package:programme,interests:"Wellness & Ayurveda",website:form.website,
-        message:[`Wellness programme enquiry: ${programme}`,`Number of guests: ${form.guests}`,form.message].filter(Boolean).join("\\n")
+        message:[`Wellness programme enquiry: ${programme}`,`Number of guests: ${form.guests}`,form.message].filter(Boolean).join("\n")
       })});
       const result=await response.json();
       if(!response.ok)throw new Error(result.error||"Unable to send enquiry. Please try again.");
