@@ -327,3 +327,93 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 @media(max-width:700px){.wellness-detail-content{grid-template-columns:1fr;gap:28px;padding:48px 6%}.wellness-detail-aside{position:static}.wellness-detail-hero{padding:55px 7%}}
 
 .wellness-enquiry-form{display:grid;gap:12px;margin-top:12px}.wellness-enquiry-form .wellness-primary{font-family:'DM Sans',sans-serif;font-size:12px}.wellness-detail-aside h4{font-weight:700}
+
+/* India Beyond owner CRM styles */
+.ib-admin{min-height:100vh;background:#f5f6f3;color:#1c302a;display:grid;grid-template-columns:260px minmax(0,1fr);font-family:'DM Sans',sans-serif}
+.ib-sidebar{background:#173c33;color:#f5f7f3;padding:25px 16px;display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh;overflow:auto}
+.ib-brand{display:flex;align-items:center;gap:11px;padding:0 9px 30px;color:white;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:1.3px}
+.ib-brand small{display:block;font-size:8px;letter-spacing:1.7px;color:#b4c6bd;margin-top:6px}
+.ib-brand-icon{width:38px;height:38px;border-radius:11px;background:#d9e6d9;color:#244c43;display:grid;place-items:center}
+.ib-side-label{font-size:9px;letter-spacing:1.8px;color:#9db4a9;font-weight:700;padding:17px 10px 8px}
+.ib-sidebar>button{display:flex;align-items:center;gap:11px;width:100%;padding:10px;border:0;border-radius:7px;background:transparent;color:#d8e3dc;text-align:left;font-size:12px;margin:2px 0}
+.ib-sidebar>button:hover,.ib-sidebar>button.active{background:#315d50;color:#fff}
+.ib-side-chevron{margin-left:auto;opacity:.55}
+.ib-sidebar-bottom{margin-top:auto;padding-top:25px}
+.ib-owner-chip{background:#254c40;border:1px solid #426759;border-radius:9px;padding:12px;margin-bottom:12px}
+.ib-owner-chip span,.ib-owner-chip small{display:block;color:#b6c9bf;font-size:9px}
+.ib-owner-chip b{display:block;font-size:11px;margin:6px 0}
+.ib-main{min-width:0;padding:0 34px 25px}
+.ib-topbar{min-height:92px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e2e7e1;gap:20px}
+.ib-admin-eyebrow{font-size:9px;letter-spacing:1.8px;color:#8b9b90;font-weight:700}
+.ib-topbar h1{font-family:'Playfair Display',serif;font-weight:500;font-size:27px;margin:5px 0 0}
+.ib-top-actions{display:flex;align-items:center;gap:12px}
+.ib-top-actions>button{border:1px solid #dce3dc;background:white;border-radius:6px;padding:10px 13px;font-size:11px;color:#365448}
+.ib-secure-pill{display:flex;align-items:center;gap:7px;color:#315e52;font-size:10px;font-weight:700;background:#e7f0e8;padding:9px 11px;border-radius:30px}
+.ib-welcome{margin:26px 0 18px;border-radius:12px;padding:27px 30px;background:linear-gradient(110deg,#214d41,#356858);color:white;display:flex;align-items:center;justify-content:space-between}
+.ib-welcome>div:first-child>span,.ib-section-heading span,.ib-panel-title span{font-size:9px;letter-spacing:1.8px;font-weight:700;color:#d0b98e}
+.ib-welcome h2{font-family:'Playfair Display',serif;font-weight:500;font-size:30px;margin:10px 0 7px}
+.ib-welcome p{font-size:12px;color:#e0e9e2;margin:0;line-height:1.7}
+.ib-welcome-icon{width:65px;height:65px;border:1px solid #ffffff50;border-radius:50%;display:grid;place-items:center;color:#e4cda7}
+.ib-connection{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e4e9e3;padding:14px 16px;border-radius:9px;margin:16px 0}
+.ib-connection.pending{background:#fffaf0;border-color:#efe2c5}
+.ib-connection.ok{background:#f2faf4;border-color:#d7e9dc}
+.ib-connection-dot{width:9px;height:9px;border-radius:50%;background:#c49342;flex:none}
+.ib-connection.ok .ib-connection-dot{background:#3c9562}
+.ib-connection b,.ib-connection small{display:block}
+.ib-connection b{font-size:11px}
+.ib-connection small{font-size:10px;color:#7b8980;margin-top:3px}
+.ib-connection-note{margin-left:auto;font-size:8px;letter-spacing:1px;font-weight:800;color:#8a754f}
+.ib-kpi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin:17px 0 29px}
+.ib-kpi{background:white;border:1px solid #e6eae5;border-radius:9px;padding:15px;min-width:0}
+.ib-kpi>span{display:grid;place-items:center;width:32px;height:32px;background:#edf3ed;color:#315e52;border-radius:8px;margin-bottom:12px}
+.ib-kpi small{display:block;color:#78867d;font-size:10px}
+.ib-kpi strong{display:block;font-size:24px;margin-top:4px;font-weight:600}
+.ib-section-heading{display:flex;align-items:end;justify-content:space-between;margin:24px 0 14px}
+.ib-section-heading span{color:#9a7b4c}
+.ib-section-heading h2{font-family:'Playfair Display',serif;font-size:23px;font-weight:500;margin:5px 0 0}
+.ib-demo-label{background:#eee9df;padding:6px 9px;border-radius:4px;font-size:8px!important;color:#856d48!important}
+.ib-department-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.ib-department{border:1px solid #e4e9e3;background:white;border-radius:9px;padding:16px;text-align:left;color:#213b31;display:flex;flex-direction:column;align-items:flex-start;min-height:150px}
+.ib-department:hover{border-color:#91aa9a;box-shadow:0 8px 22px #183b2d0d;transform:translateY(-1px)}
+.ib-department>span{width:35px;height:35px;border-radius:8px;background:#edf3ed;color:#315e52;display:grid;place-items:center;margin-bottom:12px}
+.ib-department b{font-size:12px}
+.ib-department small{font-size:10px;line-height:1.5;color:#7b8980;margin-top:5px}
+.ib-department i{display:flex;align-items:center;font-style:normal;font-size:9px;font-weight:700;color:#52705f;margin-top:auto;padding-top:12px}
+.ib-bottom-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:13px;margin-top:17px}
+.ib-panel{background:#fff;border:1px solid #e4e9e3;border-radius:10px;padding:18px}
+.ib-panel-title{display:flex;align-items:center;justify-content:space-between;color:#587765}
+.ib-panel-title span{color:#9a7b4c}
+.ib-panel-title h3{font-family:'Playfair Display',serif;font-weight:500;font-size:18px;margin:5px 0 14px;color:#1e382e}
+.ib-workflow-row{display:flex;align-items:center;gap:11px;padding:10px 0;border-top:1px solid #eff1ed;font-size:10px;color:#53645a}
+.ib-workflow-row>span{font-size:9px;color:#9a7b4c;font-weight:800}
+.ib-workflow-row em{font-style:normal;margin-left:auto;font-size:7px;letter-spacing:.7px;color:#966f38;background:#f7f0e4;padding:5px 6px;border-radius:3px}
+.ib-control-row{display:flex;align-items:flex-start;gap:9px;padding:11px 0;border-top:1px solid #eff1ed;font-size:10px;line-height:1.5;color:#53645a}
+.ib-control-row svg{color:#54816a;flex:none}
+.ib-admin-footer{display:flex;justify-content:space-between;gap:15px;padding:23px 0 4px;color:#8a968e;font-size:9px}
+.ib-module-view{max-width:850px;margin:32px auto;background:#fff;border:1px solid #e5eae4;border-radius:12px;padding:32px}
+.ib-module-icon{width:52px;height:52px;border-radius:12px;background:#eaf1e9;color:#315e52;display:grid;place-items:center;margin-bottom:18px}
+.ib-module-view h2{font-family:'Playfair Display',serif;font-size:32px;font-weight:500;margin:8px 0}
+.ib-module-view>p{color:#728077;font-size:13px;line-height:1.7}
+.ib-module-status{display:flex;align-items:center;gap:12px;padding:14px;background:#fff9ed;border:1px solid #f0e3c9;border-radius:8px;margin:22px 0}
+.ib-module-status b,.ib-module-status small{display:block;font-size:11px}
+.ib-module-status small{font-size:10px;color:#7c887e;margin-top:4px}
+.ib-module-view h3{font-family:'Playfair Display',serif;font-weight:500;font-size:21px;margin-top:25px}
+.ib-module-view ul{padding-left:20px;color:#58685f;font-size:12px;line-height:2.2}
+.ib-approval-note{display:flex;gap:12px;padding:15px;background:#eef5ef;border-radius:8px;color:#37664d;margin-top:24px}
+.ib-approval-note b,.ib-approval-note small{display:block;font-size:11px}
+.ib-approval-note small{color:#6b7e71;margin-top:4px;font-size:10px}
+.ib-alert{padding:12px;border-radius:7px;margin-top:15px;font-size:12px}.ib-alert.error{background:#fff0ed;color:#9c4438}
+.ib-login-shell{min-height:100vh;background:radial-gradient(circle at 20% 20%,#e8eee6,transparent 35%),#f5f6f2;display:grid;place-items:center;padding:25px}
+.ib-login-card{width:min(440px,100%);background:white;border:1px solid #e4e9e3;border-radius:14px;padding:38px;box-shadow:0 18px 55px #183b2d0d}
+.ib-login-mark{width:48px;height:48px;border-radius:12px;background:#eaf1e9;color:#315e52;display:grid;place-items:center;margin-bottom:23px}
+.ib-login-card h1{font-family:'Playfair Display',serif;font-size:31px;font-weight:500;margin:9px 0}
+.ib-login-card h1 em{color:#9a7b4c;font-style:normal}
+.ib-login-card>p{font-size:12px;color:#7a887f;margin:0 0 25px}
+.ib-login-card form label{display:block;font-size:10px;font-weight:700;margin-bottom:8px}
+.ib-login-card form input{width:100%;height:46px;border:1px solid #dce3dc;border-radius:6px;padding:0 12px;outline-color:#8ba894}
+.ib-login-card form button{width:100%;height:46px;border:0;border-radius:6px;background:#244c43;color:white;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:700}
+.ib-login-card form button:disabled{opacity:.65}
+.ib-login-error{background:#fff0ed;color:#9c4438;padding:10px;border-radius:6px;font-size:11px;margin-top:12px}
+.ib-login-security{display:flex;align-items:center;gap:8px;color:#7b897f;font-size:9px;border-top:1px solid #edf0eb;padding-top:17px;margin-top:24px}
+@media(max-width:1100px){.ib-kpi-grid{grid-template-columns:repeat(3,1fr)}.ib-department-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.ib-admin{grid-template-columns:1fr}.ib-sidebar{position:relative;height:auto;min-height:0;padding:15px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.ib-brand{grid-column:1/-1;padding-bottom:10px}.ib-side-label{grid-column:1/-1;padding:10px}.ib-sidebar-bottom{grid-column:1/-1;margin-top:5px}.ib-main{padding:0 15px 20px}.ib-topbar{align-items:flex-start;padding:17px 0;flex-direction:column}.ib-top-actions{flex-wrap:wrap}.ib-welcome{padding:22px}.ib-welcome h2{font-size:24px}.ib-kpi-grid{grid-template-columns:repeat(2,1fr)}.ib-department-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ib-bottom-grid{grid-template-columns:1fr}.ib-admin-footer{flex-direction:column}.ib-module-view{padding:22px;margin:20px auto}}
