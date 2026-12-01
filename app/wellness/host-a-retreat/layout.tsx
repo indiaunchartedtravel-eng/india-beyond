@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://india-beyond-new.vercel.app").replace(/\/$/, "");
+
 export const metadata: Metadata = {
   title: "Host a Yoga or Wellness Retreat in Goa",
   description:
@@ -13,7 +15,7 @@ export const metadata: Metadata = {
     description:
       "Planning a group retreat? Enquire about a Goa stay for your yoga, meditation or wellness community.",
     type: "website",
-    url: "https://india-beyond.vercel.app/wellness/host-a-retreat",
+    url: siteUrl + "/wellness/host-a-retreat",
     siteName: "India Beyond",
   },
   robots: {
