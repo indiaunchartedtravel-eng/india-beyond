@@ -6,7 +6,11 @@ export const runtime = "nodejs";
 const tables = ["ib_enquiries", "ib_customers", "ib_tours", "ib_quotes", "ib_bookings", "ib_finance_entries", "ib_tasks", "ib_approvals", "ib_activity_log"];
 
 async function countRows(base: string, key: string, table: string) {
-  const response = await fetch(`${base}/rest/v1/${table}?select=id`, {
+  const filters: Record<string, string> = {
+    ib_enquiries: "&status=eq.new",
+    ib_approvals: "&status=eq.pending",
+  };
+  const response = await fetch(`${base}/rest/v1/${table}?select=id${filters[table] ?? ""}`, {
     headers: { apikey: key, Authorization: `Bearer ${key}`, Prefer: "count=exact", Range: "0-0" },
     cache: "no-store",
   });
