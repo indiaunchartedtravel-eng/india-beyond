@@ -55,7 +55,7 @@ function cleanPayload(table: string, value: unknown, partial = false) {
     const phone = typeof result.phone === "string" ? result.phone.trim() : "";
     if (!partial && !name) throw new Error("Contact name is required.");
     if (!partial && !email && !phone) throw new Error("Please provide an email address or phone number.");
-    if (email && !/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email)) {
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       throw new Error("Please enter a valid email address.");
     }
     const arrival = typeof result.arrival_date === "string" ? result.arrival_date : "";
