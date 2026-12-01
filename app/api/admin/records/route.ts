@@ -55,12 +55,12 @@ function cleanPayload(table: string, value: unknown, partial = false) {
     const phone = typeof result.phone === "string" ? result.phone.trim() : "";
     if (!partial && !name) throw new Error("Contact name is required.");
     if (!partial && !email && !phone) throw new Error("Please provide an email address or phone number.");
-    if (email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    if (email && !/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email)) {
       throw new Error("Please enter a valid email address.");
     }
     const arrival = typeof result.arrival_date === "string" ? result.arrival_date : "";
     const departure = typeof result.departure_date === "string" ? result.departure_date : "";
-    const validDate = (value: string) => /^\\d{4}-\\d{2}-\\d{2}$/.test(value)
+    const validDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value)
       && !Number.isNaN(Date.parse(value + "T00:00:00.000Z"))
       && new Date(value + "T00:00:00.000Z").toISOString().slice(0, 10) === value;
     if (arrival && !validDate(arrival)) throw new Error("Please enter a valid arrival date.");
