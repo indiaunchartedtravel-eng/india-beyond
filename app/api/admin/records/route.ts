@@ -28,6 +28,61 @@ function config() {
 function responseError(message: string, status = 400) {
   return NextResponse.json({ error: message }, { status });
 }
+
+const MAX_BODY_BYTES = 64 * 1024;
+
+class RequestBodyError extends Error {
+  constructor(message: string, readonly status: number) {
+    super(message);
+  }
+}
+
+async function readJsonBody(request: Request): Promise<Record<string, unknown>> {
+  const contentType = request.headers.get("content-type") || "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    throw new RequestBodyError("Please submit a JSON request.", 415);
+  }
+
+  const declaredLength = request.headers.get("content-length");
+  if (declaredLength && Number(declaredLength) > MAX_BODY_BYTES) {
+    throw new RequestBodyError("The request is too large.", 413);
+  }
+
+  const reader = request.body?.getReader();
+  if (!reader) throw new RequestBodyError("A request body is required.", 400);
+
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (!value) continue;
+    total += value.byteLength;
+    if (total > MAX_BODY_BYTES) {
+      await reader.cancel().catch(() => undefined);
+      throw new RequestBodyError("The request is too large.", 413);
+    }
+    chunks.push(value);
+  }
+
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(new TextDecoder().decode(bytes));
+  } catch {
+    throw new RequestBodyError("Please submit valid JSON.", 400);
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new RequestBodyError("A JSON object is required.", 400);
+  }
+  return parsed as Record<string, unknown>;
+}
 function cleanPayload(table: string, value: unknown, partial = false) {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("A record object is required.");
   const allowed = fields[table];
@@ -104,7 +159,7 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   if (!authorised()) return responseError("Unauthorised", 401);
   try {
-    const body = await request.json();
+    const body = await readJsonBody(request);
     const table = typeof body.table === "string" ? body.table : "";
     const record = cleanPayload(table, body.record);
     const rows = await supabase(table + "?select=*", {
@@ -114,14 +169,14 @@ export async function POST(request: Request) {
     });
     return NextResponse.json({ row: rows?.[0] ?? null }, { status: 201 });
   } catch (error) {
-    return responseError(error instanceof Error ? error.message : "Unable to create record.", 400);
+    return responseError(error instanceof Error ? error.message : "Unable to create record.", error instanceof RequestBodyError ? error.status : 400);
   }
 }
 
 export async function PATCH(request: Request) {
   if (!authorised()) return responseError("Unauthorised", 401);
   try {
-    const body = await request.json();
+    const body = await readJsonBody(request);
     const table = typeof body.table === "string" ? body.table : "";
     const id = typeof body.id === "string" ? body.id : "";
     if (!fields[table] || !id) return responseError("A valid module and record ID are required.");
@@ -134,14 +189,14 @@ export async function PATCH(request: Request) {
     if (!rows?.length) return responseError("Record not found.", 404);
     return NextResponse.json({ row: rows[0] });
   } catch (error) {
-    return responseError(error instanceof Error ? error.message : "Unable to update record.", 400);
+    return responseError(error instanceof Error ? error.message : "Unable to update record.", error instanceof RequestBodyError ? error.status : 400);
   }
 }
 
 export async function DELETE(request: Request) {
   if (!authorised()) return responseError("Unauthorised", 401);
   try {
-    const body = await request.json();
+    const body = await readJsonBody(request);
     const table = typeof body.table === "string" ? body.table : "";
     const id = typeof body.id === "string" ? body.id : "";
     if (!fields[table] || !id) return responseError("A valid module and record ID are required.");
@@ -152,6 +207,6 @@ export async function DELETE(request: Request) {
     if (!rows?.length) return responseError("Record not found.", 404);
     return NextResponse.json({ deleted: true });
   } catch (error) {
-    return responseError(error instanceof Error ? error.message : "Unable to delete record.", 400);
+    return responseError(error instanceof Error ? error.message : "Unable to delete record.", error instanceof RequestBodyError ? error.status : 400);
   }
 }
