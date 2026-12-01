@@ -1,11 +1,14 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 export const ADMIN_COOKIE = "ib_admin_session";
-const secret = () => process.env.ADMIN_SESSION_SECRET || "";
+const secret = () => {
+  const value = process.env.ADMIN_SESSION_SECRET || "";
+  return Buffer.byteLength(value, "utf8") >= 32 ? value : "";
+};
 
 export function createAdminToken() {
   const key = secret();
-  if (!key) throw new Error("ADMIN_SESSION_SECRET is not configured");
+  if (!key) throw new Error("ADMIN_SESSION_SECRET must contain at least 32 bytes");
   const payload = Buffer.from(JSON.stringify({ role: "owner", exp: Date.now() + 8 * 60 * 60 * 1000 })).toString("base64url");
   const signature = createHmac("sha256", key).update(payload).digest("base64url");
   return payload + "." + signature;
