@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     description:
       "Planning a group retreat? Enquire about a Goa stay for your yoga, meditation or wellness community.",
     type: "website",
-    url: "https://india-beyond.vercel.app/wellness/host-a-retreat",
+    url: "/wellness/host-a-retreat",
     siteName: "India Beyond",
   },
   robots: {
