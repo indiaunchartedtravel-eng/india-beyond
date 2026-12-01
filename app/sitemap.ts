@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { wellnessPackages } from '../lib/wellness-data';
 import { retreatDestinations } from '../lib/retreat-directory';
 
-const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://india-beyond-new.vercel.app').replace(/\\/$/, '');
+const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://india-beyond-new.vercel.app').replace(/\/$/, '');
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
