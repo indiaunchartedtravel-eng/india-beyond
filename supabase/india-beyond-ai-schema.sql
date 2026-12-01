@@ -76,3 +76,10 @@ begin
   execute format('alter table public.%I enable row level security', t);
  end loop;
 end $$;
+
+-- Do not allow authenticated users to bypass row-level security with TRUNCATE.
+-- Owner-only CRM access is enforced by the application session and database policies.
+revoke truncate on table
+ public.ib_customers, public.ib_tours, public.ib_quotes, public.ib_bookings,
+ public.ib_finance_entries, public.ib_tasks, public.ib_approvals, public.ib_activity_log
+from authenticated;
