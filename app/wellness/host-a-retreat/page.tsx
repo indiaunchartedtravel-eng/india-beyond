@@ -3,12 +3,13 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, Mail, MapPin, Users } from "lucide-react";
+import { getIndiaTodayDate } from "@/lib/india-date";
 
 const fieldStyle: React.CSSProperties = { width: "100%", padding: "13px 14px", border: "1px solid #dce3dd", borderRadius: 6, background: "#fff", color: "#19332d", font: "inherit" };
 const labelStyle: React.CSSProperties = { display: "grid", gap: 7, color: "#43534c", fontSize: 13, fontWeight: 600 };
 
 export default function HostARetreatPage() {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", country: "", date: "", departure: "", groupSize: "10–15", retreatType: "Yoga", accommodation: "Accommodation for the group", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", country: "", date: "", departure: "", groupSize: "10–15", retreatType: "Yoga", accommodation: "Accommodation for the group", message: "", website: "" });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
@@ -16,6 +17,10 @@ export default function HostARetreatPage() {
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (form.departure && !form.date) {
+      setError("Please choose an arrival date before selecting a departure date.");
+      return;
+    }
     setSending(true); setSent(false); setError("");
     const message = [
       "RETREAT HOSTING ENQUIRY — GOA",
@@ -29,7 +34,7 @@ export default function HostARetreatPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: form.name, email: form.email, phone: form.phone, country: form.country,
+          name: form.name, email: form.email, phone: form.phone, country: form.country, website: form.website,
           destination: "Goa, India", date: form.date, departure: form.departure,
           travellers: form.groupSize, children: "0", interests: form.retreatType,
           hotel: form.accommodation, package: "Host a retreat in Goa", message
@@ -38,7 +43,7 @@ export default function HostARetreatPage() {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "We could not send your enquiry. Please try again.");
       setSent(true);
-      setForm({ name: "", email: "", phone: "", country: "", date: "", departure: "", groupSize: "10–15", retreatType: "Yoga", accommodation: "Accommodation for the group", message: "" });
+      setForm({ name: "", email: "", phone: "", country: "", date: "", departure: "", groupSize: "10–15", retreatType: "Yoga", accommodation: "Accommodation for the group", message: "", website: "" });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please email hello@indiabeyond.in.");
     } finally { setSending(false); }
@@ -78,13 +83,14 @@ export default function HostARetreatPage() {
       <div style={{ maxWidth: 1050, margin: "0 auto", display: "grid", gridTemplateColumns: "minmax(0, .85fr) minmax(0, 1.15fr)", gap: 48, alignItems: "start" }}>
         <div><div style={{ color: "#987544", letterSpacing: 2, fontWeight: 700, fontSize: 11 }}>START PLANNING</div><h2 style={{ fontFamily: "Georgia,serif", fontWeight: 500, fontSize: 40, lineHeight: 1.15 }}>Tell us about your group.</h2><p style={{ color: "#62716a", lineHeight: 1.8 }}>Send us your initial plans. Our team will review your requirements and contact you to discuss options. Submitting this form is an enquiry, not a confirmed reservation.</p><p style={{ color: "#62716a", display: "flex", gap: 9, alignItems: "center" }}><Mail size={17}/> hello@indiabeyond.in</p></div>
         <form onSubmit={submit} style={{ display: "grid", gap: 15, background: "#f8f7f2", padding: 24, borderRadius: 9, border: "1px solid #e7e7df" }}>
+          <input type="text" name="website" value={form.website} onChange={e => update("website", e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }} />
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(210px,1fr))", gap: 13 }}>
             <label style={labelStyle}>Your name *<input style={fieldStyle} required value={form.name} onChange={e=>update("name",e.target.value)} placeholder="Full name"/></label>
             <label style={labelStyle}>Email address *<input style={fieldStyle} type="email" required value={form.email} onChange={e=>update("email",e.target.value)} placeholder="you@example.com"/></label>
             <label style={labelStyle}>WhatsApp / phone (optional)<input style={fieldStyle} type="tel" value={form.phone} onChange={e=>update("phone",e.target.value)} placeholder="+ country code and number"/></label>
             <label style={labelStyle}>Country<input style={fieldStyle} value={form.country} onChange={e=>update("country",e.target.value)} placeholder="Your country"/></label>
-            <label style={labelStyle}>Preferred arrival date<input style={fieldStyle} type="date" min={new Date().toISOString().slice(0,10)} value={form.date} onChange={e=>update("date",e.target.value)}/></label>
-            <label style={labelStyle}>Preferred departure date<input style={fieldStyle} type="date" min={form.date||undefined} value={form.departure} onChange={e=>update("departure",e.target.value)}/></label>
+            <label style={labelStyle}>Preferred arrival date<input style={fieldStyle} type="date" min={getIndiaTodayDate()} required={Boolean(form.departure)} value={form.date} onChange={e=>update("date",e.target.value)}/></label>
+            <label style={labelStyle}>Preferred departure date<input style={fieldStyle} type="date" min={form.date || getIndiaTodayDate()} value={form.departure} onChange={e=>update("departure",e.target.value)}/></label>
             <label style={labelStyle}>Expected group size<select style={fieldStyle} value={form.groupSize} onChange={e=>update("groupSize",e.target.value)}>{["5–9","10–15","16–20","21–30","31–40","40+"].map(v=><option key={v}>{v}</option>)}</select></label>
             <label style={labelStyle}>Retreat type<select style={fieldStyle} value={form.retreatType} onChange={e=>update("retreatType",e.target.value)}>{["Yoga","Meditation","Ayurveda & wellness","Fitness & movement","Women’s retreat","Spiritual retreat","Mixed / other"].map(v=><option key={v}>{v}</option>)}</select></label>
           </div>
