@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     description:
       "Discover Goa wellness stays, yoga holidays, Ayurveda programme enquiries and retreat hosting with India Beyond.",
     type: "website",
-    url: "https://india-beyond.vercel.app/wellness",
+    url: "/wellness",
     siteName: "India Beyond",
   },
   robots: {
