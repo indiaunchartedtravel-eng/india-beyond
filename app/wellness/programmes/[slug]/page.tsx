@@ -9,11 +9,13 @@ export function generateStaticParams() { return wellnessPackages.map((item) => (
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const item = wellnessPackages.find((p) => p.slug === params.slug);
   if (!item) return { title: "Wellness Programme" };
+  const title = `${item.name} in Goa | India Beyond Wellness`;
+  const description = `${item.name} — ${item.duration}. Review programme details, suitability notes and inclusions, then enquire for current dates and a personalised quotation.`;
   return {
-    title: `${item.name} in Goa | India Beyond Wellness`,
-    description: `${item.name} — ${item.duration}. Explore this Goa wellness stay, programme details and request a personalised quotation from India Beyond.`,
+    title, description,
     alternates: { canonical: `/wellness/programmes/${item.slug}` },
-    openGraph: { title: `${item.name} in Goa | India Beyond Wellness`, description: item.summary, type: "website" }
+    openGraph: { title, description: item.summary, type: "website", url: `/wellness/programmes/${item.slug}`, siteName: "India Beyond" },
+    twitter: { card: "summary_large_image", title, description }
   };
 }
 export default function WellnessProgrammePage({ params }: { params: { slug: string } }) {
