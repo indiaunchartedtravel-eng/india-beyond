@@ -5,11 +5,11 @@ import { ArrowRight, Compass, Heart, MapPin, Sparkles, Users, Utensils, Footprin
 export const metadata: Metadata = {
   title: "Unique Experiences in India | Solo, Hidden India, Food & Short Breaks",
   description: "Explore experience-led India holidays: solo travel, hidden villages, weekend breaks, food trails, creative workshops and slower journeys. Request a tailored itinerary.",
-  alternates: { canonical: "https://india-beyond.vercel.app/experiences" },
+  alternates: { canonical: "/experiences" },
   openGraph: {
     title: "Experience India Beyond the Ordinary | India Beyond",
     description: "Find a different way to experience India through local culture, food, nature, short breaks and tailor-made journeys.",
-    url: "https://india-beyond.vercel.app/experiences",
+    url: "/experiences",
     type: "website",
   },
 };
