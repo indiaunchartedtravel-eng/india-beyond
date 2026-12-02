@@ -9,7 +9,7 @@ const fieldStyle: React.CSSProperties = { width: "100%", padding: "13px 14px", b
 const labelStyle: React.CSSProperties = { display: "grid", gap: 7, color: "#43534c", fontSize: 13, fontWeight: 600 };
 
 export default function HostARetreatPage() {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", country: "", date: "", departure: "", groupSize: "10–15", retreatType: "Yoga", accommodation: "Accommodation for the group", message: "", website: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", country: "", date: "", departure: "", groupSize: "10–15", retreatType: "Yoga", location: "Goa", yogaSpace: "Yoga shala for the group", yogaCapacity: "10–15", accommodation: "Accommodation for the group", meals: "Breakfast and dinner", transport: "Airport transfers and local transport", message: "", website: "" });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
@@ -17,6 +17,7 @@ export default function HostARetreatPage() {
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!form.email.trim() && !form.phone.trim()) { setError("Please provide either an email address or a WhatsApp / phone number."); return; }
     if (form.departure && !form.date) {
       setError("Please choose an arrival date before selecting a departure date.");
       return;
@@ -26,7 +27,12 @@ export default function HostARetreatPage() {
       "RETREAT HOSTING ENQUIRY — GOA",
       `Retreat type: ${form.retreatType}`,
       `Expected group size: ${form.groupSize}`,
+      `Preferred location: ${form.location}`,
+      `Yoga / practice space: ${form.yogaSpace}`,
+      `Yoga shala capacity: ${form.yogaCapacity}`,
       `Accommodation requirement: ${form.accommodation}`,
+      `Meal preferences: ${form.meals}`,
+      `Transport requirement: ${form.transport}`,
       form.message ? `Additional details: ${form.message}` : ""
     ].filter(Boolean).join("\n");
     try {
@@ -35,7 +41,7 @@ export default function HostARetreatPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: form.name, email: form.email, phone: form.phone, country: form.country, website: form.website,
-          destination: "Goa, India", date: form.date, departure: form.departure,
+          destination: `${form.location}, India`, date: form.date, departure: form.departure,
           travellers: form.groupSize, children: "0", interests: form.retreatType,
           hotel: form.accommodation, package: "Host a retreat in Goa", message
         })
@@ -43,7 +49,7 @@ export default function HostARetreatPage() {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "We could not send your enquiry. Please try again.");
       setSent(true);
-      setForm({ name: "", email: "", phone: "", country: "", date: "", departure: "", groupSize: "10–15", retreatType: "Yoga", accommodation: "Accommodation for the group", message: "", website: "" });
+      setForm({ name: "", email: "", phone: "", country: "", date: "", departure: "", groupSize: "10–15", retreatType: "Yoga", location: "Goa", yogaSpace: "Yoga shala for the group", yogaCapacity: "10–15", accommodation: "Accommodation for the group", meals: "Breakfast and dinner", transport: "Airport transfers and local transport", message: "", website: "" });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please email hello@indiabeyond.in.");
     } finally { setSending(false); }
@@ -86,15 +92,20 @@ export default function HostARetreatPage() {
           <input type="text" name="website" value={form.website} onChange={e => update("website", e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }} />
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(210px,1fr))", gap: 13 }}>
             <label style={labelStyle}>Your name *<input style={fieldStyle} required value={form.name} onChange={e=>update("name",e.target.value)} placeholder="Full name"/></label>
-            <label style={labelStyle}>Email address *<input style={fieldStyle} type="email" required value={form.email} onChange={e=>update("email",e.target.value)} placeholder="you@example.com"/></label>
-            <label style={labelStyle}>WhatsApp / phone (optional)<input style={fieldStyle} type="tel" value={form.phone} onChange={e=>update("phone",e.target.value)} placeholder="+ country code and number"/></label>
+            <label style={labelStyle}>Email address (or provide phone)<input style={fieldStyle} type="email" value={form.email} onChange={e=>update("email",e.target.value)} placeholder="you@example.com"/></label>
+            <label style={labelStyle}>WhatsApp / phone (or provide email)<input style={fieldStyle} type="tel" value={form.phone} onChange={e=>update("phone",e.target.value)} placeholder="+ country code and number"/></label>
             <label style={labelStyle}>Country<input style={fieldStyle} value={form.country} onChange={e=>update("country",e.target.value)} placeholder="Your country"/></label>
             <label style={labelStyle}>Preferred arrival date<input style={fieldStyle} type="date" min={getIndiaTodayDate()} required={Boolean(form.departure)} value={form.date} onChange={e=>update("date",e.target.value)}/></label>
             <label style={labelStyle}>Preferred departure date<input style={fieldStyle} type="date" min={form.date || getIndiaTodayDate()} value={form.departure} onChange={e=>update("departure",e.target.value)}/></label>
             <label style={labelStyle}>Expected group size<select style={fieldStyle} value={form.groupSize} onChange={e=>update("groupSize",e.target.value)}>{["5–9","10–15","16–20","21–30","31–40","40+"].map(v=><option key={v}>{v}</option>)}</select></label>
             <label style={labelStyle}>Retreat type<select style={fieldStyle} value={form.retreatType} onChange={e=>update("retreatType",e.target.value)}>{["Yoga","Meditation","Ayurveda & wellness","Fitness & movement","Women’s retreat","Spiritual retreat","Mixed / other"].map(v=><option key={v}>{v}</option>)}</select></label>
           </div>
+          <label style={labelStyle}>Preferred retreat location<select style={fieldStyle} value={form.location} onChange={e=>update("location",e.target.value)}>{["Goa","Kerala","Rajasthan","Himachal Pradesh","Uttarakhand","Karnataka","Tamil Nadu","Other / flexible"].map(v=><option key={v}>{v}</option>)}</select></label>
+          <label style={labelStyle}>Yoga / practice space<select style={fieldStyle} value={form.yogaSpace} onChange={e=>update("yogaSpace",e.target.value)}>{["Yoga shala for the group","Indoor practice room","Outdoor practice space","No practice space needed","Not sure yet"].map(v=><option key={v}>{v}</option>)}</select></label>
+          <label style={labelStyle}>Yoga shala / practice capacity<select style={fieldStyle} value={form.yogaCapacity} onChange={e=>update("yogaCapacity",e.target.value)}>{["5–9","10–15","16–20","21–30","31–40","40+","Not required"].map(v=><option key={v}>{v}</option>)}</select></label>
           <label style={labelStyle}>Accommodation requirement<select style={fieldStyle} value={form.accommodation} onChange={e=>update("accommodation",e.target.value)}>{["Accommodation for the group","Accommodation and meals","Venue / practice space only","Not sure yet"].map(v=><option key={v}>{v}</option>)}</select></label>
+          <label style={labelStyle}>Meal preferences<select style={fieldStyle} value={form.meals} onChange={e=>update("meals",e.target.value)}>{["Breakfast and dinner","All meals","Breakfast only","Special / dietary meals","No meals required","To discuss"].map(v=><option key={v}>{v}</option>)}</select></label>
+          <label style={labelStyle}>Transport requirement<select style={fieldStyle} value={form.transport} onChange={e=>update("transport",e.target.value)}>{["Airport transfers and local transport","Airport transfers only","Local transport only","No transport required","To discuss"].map(v=><option key={v}>{v}</option>)}</select></label>
           <label style={labelStyle}>Tell us about your retreat<textarea style={{ ...fieldStyle, minHeight: 110, resize: "vertical" }} value={form.message} onChange={e=>update("message",e.target.value)} placeholder="Your programme, room preferences, meal requirements, facilities needed and any questions…"/></label>
           <button type="submit" disabled={sending} style={{ border: 0, borderRadius: 5, padding: 15, background: "#244c43", color: "#fff", fontWeight: 700, cursor: sending ? "wait" : "pointer" }}>{sending ? "Sending enquiry…" : "Send retreat enquiry"} <ArrowRight size={16} style={{ verticalAlign: "middle" }}/></button>
           {sent && <p role="status" style={{ color: "#226344", margin: 0 }}>Thank you. Your retreat enquiry has been submitted. Our team will contact you to discuss the details.</p>}
