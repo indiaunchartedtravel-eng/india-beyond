@@ -16,8 +16,9 @@ const fields: Record<string, string[]> = {
   ib_activity_log: ["actor","action","entity_type","entity_id","details"],
 };
 
-function authorised() {
-  return verifyAdminToken(cookies().get(ADMIN_COOKIE)?.value);
+async function authorised() {
+  const cookieStore = await cookies();
+  return verifyAdminToken(cookieStore.get(ADMIN_COOKIE)?.value);
 }
 function config() {
   const url = process.env.SUPABASE_URL?.replace(/\/$/, "");
@@ -25,8 +26,15 @@ function config() {
   if (!url || !key) throw new Error("Database connection is not configured on the server.");
   return { url, key };
 }
+function json(data: unknown, init?: ResponseInit) {
+  const response = NextResponse.json(data, init);
+  response.headers.set("Cache-Control", "private, no-store, max-age=0");
+  response.headers.set("Pragma", "no-cache");
+  return response;
+}
+
 function responseError(message: string, status = 400) {
-  return NextResponse.json({ error: message }, { status });
+  return json({ error: message }, { status });
 }
 
 const MAX_BODY_BYTES = 64 * 1024;
@@ -145,19 +153,19 @@ async function supabase(path: string, init: RequestInit = {}) {
 }
 
 export async function GET(request: Request) {
-  if (!authorised()) return responseError("Unauthorised", 401);
+  if (!(await authorised())) return responseError("Unauthorised", 401);
   try {
     const table = new URL(request.url).searchParams.get("table") || "";
     if (!fields[table]) return responseError("Unknown CRM module.");
     const rows = await supabase(table + "?select=*&order=created_at.desc&limit=100");
-    return NextResponse.json({ rows });
+    return json({ rows });
   } catch (error) {
     return responseError(error instanceof Error ? error.message : "Unable to load records.", 503);
   }
 }
 
 export async function POST(request: Request) {
-  if (!authorised()) return responseError("Unauthorised", 401);
+  if (!(await authorised())) return responseError("Unauthorised", 401);
   try {
     const body = await readJsonBody(request);
     const table = typeof body.table === "string" ? body.table : "";
@@ -167,14 +175,14 @@ export async function POST(request: Request) {
       headers: { Prefer: "return=representation" },
       body: JSON.stringify(record),
     });
-    return NextResponse.json({ row: rows?.[0] ?? null }, { status: 201 });
+    return json({ row: rows?.[0] ?? null }, { status: 201 });
   } catch (error) {
     return responseError(error instanceof Error ? error.message : "Unable to create record.", error instanceof RequestBodyError ? error.status : 400);
   }
 }
 
 export async function PATCH(request: Request) {
-  if (!authorised()) return responseError("Unauthorised", 401);
+  if (!(await authorised())) return responseError("Unauthorised", 401);
   try {
     const body = await readJsonBody(request);
     const table = typeof body.table === "string" ? body.table : "";
@@ -187,14 +195,14 @@ export async function PATCH(request: Request) {
       body: JSON.stringify(record),
     });
     if (!rows?.length) return responseError("Record not found.", 404);
-    return NextResponse.json({ row: rows[0] });
+    return json({ row: rows[0] });
   } catch (error) {
     return responseError(error instanceof Error ? error.message : "Unable to update record.", error instanceof RequestBodyError ? error.status : 400);
   }
 }
 
 export async function DELETE(request: Request) {
-  if (!authorised()) return responseError("Unauthorised", 401);
+  if (!(await authorised())) return responseError("Unauthorised", 401);
   try {
     const body = await readJsonBody(request);
     const table = typeof body.table === "string" ? body.table : "";
@@ -205,7 +213,7 @@ export async function DELETE(request: Request) {
       headers: { Prefer: "return=representation" },
     });
     if (!rows?.length) return responseError("Record not found.", 404);
-    return NextResponse.json({ deleted: true });
+    return json({ deleted: true });
   } catch (error) {
     return responseError(error instanceof Error ? error.message : "Unable to delete record.", error instanceof RequestBodyError ? error.status : 400);
   }
