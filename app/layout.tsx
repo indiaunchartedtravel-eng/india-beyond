@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://india-beyond.vercel.app').replace(/\/$/, '');
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://india-beyond-new.vercel.app').replace(/\/$/, '');
 
 export const metadata: Metadata = {
   title: { default: 'India Tours, Private Holidays & Wellness Retreats | India Beyond', template: '%s | India Beyond' },
