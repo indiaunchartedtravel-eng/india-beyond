@@ -418,3 +418,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 @media(max-width:700px){.wellness-detail-content{grid-template-columns:1fr;gap:28px;padding:48px 6%}.wellness-detail-aside{position:static}.wellness-detail-hero{padding:55px 7%}}
 
 .wellness-enquiry-form{display:grid;gap:12px;margin-top:12px}.wellness-enquiry-form .wellness-primary{font-family:'DM Sans',sans-serif;font-size:12px}.wellness-detail-aside h4{font-weight:700}
+
+/* Homepage conversion and mobile refinements */
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-primary,.hero-secondary{min-height:46px;padding:0 19px;display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:4px;text-decoration:none;font-size:12px;font-weight:700}
+.hero-primary{background:#e8d6b6;color:#203a31}
+.hero-primary:hover{background:#f1e4cd}
+.hero-secondary{border:1px solid rgba(255,255,255,.7);color:#fff;background:rgba(15,35,29,.16)}
+.hero-secondary:hover{background:rgba(255,255,255,.12)}
+@media(max-width:900px){.search-fields{grid-template-columns:1fr 1fr}.search-fields .search-btn{width:100%}}
+@media(max-width:560px){.hero{height:690px;align-items:flex-start}.hero-content{margin:65px 7% 0;max-width:100%}.hero h1{font-size:54px}.hero-content>p{font-size:14px;line-height:1.7}.hero-points{gap:12px 16px;margin-top:20px}.hero-actions{margin-top:23px}.search-panel{bottom:-105px;width:90%;padding:17px}.search-title{align-items:flex-start}.search-label{display:none}.search-fields{grid-template-columns:1fr;gap:9px}.search-fields .field{margin-top:5px}.search-fields .search-btn{height:43px}.trust-strip{padding-top:145px}}
