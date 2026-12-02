@@ -7,11 +7,11 @@ const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://india-beyond-new.verc
 export const metadata: Metadata = {
   title: "India Group Tours & Fixed Departures 2027 | India Beyond",
   description: "Explore planned small-group India tours for 2027, including Rajasthan, the Golden Triangle, Kerala, Kashmir and wildlife journeys. Register your interest for dates and prices.",
-  alternates: { canonical: "${site}/group-departures" },
+  alternates: { canonical: `${site}/group-departures` },
   openGraph: {
     title: "India Group Tours & Fixed Departures 2027 | India Beyond",
     description: "Join a small-group journey through India in 2027. Register your interest in upcoming fixed departures.",
-    url: "${site}/group-departures",
+    url: `${site}/group-departures`,
     type: "website",
   },
 };
