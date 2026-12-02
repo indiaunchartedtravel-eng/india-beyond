@@ -10,7 +10,7 @@ export default function WellnessEnquiryForm({ programme }: { programme: string }
   const [error,setError] = useState("");
   const change=(key:keyof typeof form,value:string)=>setForm(old=>({...old,[key]:value}));
   async function submit(e:FormEvent<HTMLFormElement>){
-    e.preventDefault();setBusy(true);setSent(false);setError("");
+    e.preventDefault();if(!form.email.trim()&&!form.phone.trim()){setError("Please provide either an email address or phone number.");return;}setBusy(true);setSent(false);setError("");
     try{
       const response=await fetch("/api/enquiries",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
         name:form.name,email:form.email,phone:form.phone,destination:"Goa, India",date:form.date,
@@ -28,8 +28,8 @@ export default function WellnessEnquiryForm({ programme }: { programme: string }
   return <form onSubmit={submit} className="wellness-enquiry-form">
     <input type="text" name="website" value={form.website} onChange={e=>change("website",e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{position:"absolute",left:"-10000px",width:1,height:1,overflow:"hidden"}}/>
     <label style={label}>Your name *<input style={input} required value={form.name} onChange={e=>change("name",e.target.value)} placeholder="Full name"/></label>
-    <label style={label}>Email address *<input style={input} type="email" required value={form.email} onChange={e=>change("email",e.target.value)} placeholder="you@example.com"/></label>
-    <label style={label}>WhatsApp / phone *<input style={input} type="tel" required value={form.phone} onChange={e=>change("phone",e.target.value)} placeholder="+ country code and number"/></label>
+    <label style={label}>Email address (or provide phone)<input style={input} type="email" value={form.email} onChange={e=>change("email",e.target.value)} placeholder="you@example.com"/></label>
+    <label style={label}>WhatsApp / phone (or provide email)<input style={input} type="tel" value={form.phone} onChange={e=>change("phone",e.target.value)} placeholder="+ country code and number"/></label>
     <label style={label}>Preferred arrival date *<input style={input} type="date" required min={getIndiaTodayDate()} value={form.date} onChange={e=>change("date",e.target.value)}/></label>
     <label style={label}>Number of guests<select style={input} value={form.guests} onChange={e=>change("guests",e.target.value)}>{["1","2","3","4","5","6","7","8","9","10+"].map(x=><option key={x}>{x}</option>)}</select></label>
     <label style={label}>Questions or room preference<textarea style={{...input,minHeight:76,resize:"vertical"}} value={form.message} onChange={e=>change("message",e.target.value)} placeholder="Tell us anything we should know…"/></label>
