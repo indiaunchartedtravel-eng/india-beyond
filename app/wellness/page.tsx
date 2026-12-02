@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { ArrowRight, Search, Leaf, Waves, Flower2, Heart, Users, Sparkles, ShieldCheck, CalendarDays, MapPin, ChevronDown } from 'lucide-react';
 import { wellnessPackages, wellnessCategories } from '@/lib/wellness-data';
+import WellnessHeader from '@/components/wellness/WellnessHeader';
+import WellnessFooter from '@/components/wellness/WellnessFooter';
 
 const photos = {
   hero: 'https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=2200&q=88',
@@ -18,11 +20,7 @@ export default function WellnessHomePage() {
   const [query, setQuery] = useState('');
   const filtered = useMemo(() => wellnessPackages.filter(p => (active === 'All programmes' || p.category === active) && (p.name.toLowerCase().includes(query.toLowerCase()) || p.summary.toLowerCase().includes(query.toLowerCase()))), [active, query]);
   return <main className="wellness-site">
-    <header className="wellness-header">
-      <Link href="/" className="wellness-brand">INDIA UNCHARTED <span>WELLNESS</span></Link>
-      <nav><a href="#programmes">Programmes</a><a href="#experiences">Experiences</a><a href="/wellness/india">Retreats across India</a><a href="#goa">Goa</a><a href="#faqs">FAQs</a></nav>
-      <Link className="wellness-header-cta" href="/wellness/host-a-retreat">Host a retreat <ArrowRight size={15}/></Link>
-    </header>
+    <WellnessHeader />
     <section className="wellness-hero" style={{backgroundImage:`linear-gradient(90deg,rgba(12,35,30,.82),rgba(12,35,30,.26)),url(${photos.hero})`}}>
       <div className="wellness-hero-inner">
         <div className="wellness-kicker">INDIA UNCHARTED · WELLNESS & AYURVEDA</div>
@@ -77,6 +75,6 @@ export default function WellnessHomePage() {
       <details><summary>Are flights and airport transfers included?</summary><p>Not automatically. Your written quotation will clearly state whether transfers, meals, treatments and other services are included.</p></details>
       <details><summary>When is my booking confirmed?</summary><p>An enquiry is not a confirmed booking. We confirm your booking after availability, final terms and required payment have been agreed and confirmed in writing.</p></details>
     </div></section>
-    <footer className="wellness-footer"><div><Link href="/" className="wellness-brand wellness-brand-light">INDIA UNCHARTED <span>WELLNESS</span></Link><p>Thoughtful wellness holidays and retreat experiences in Goa, India.</p></div><div><b>Explore</b><a href="#programmes">Wellness programmes</a><a href="#experiences">Retreat types</a><Link href="/wellness/host-a-retreat">Host a retreat</Link></div><div><b>Contact</b><a href="mailto:indiaunchartedtravel@gmail.com">indiaunchartedtravel@gmail.com</a><Link href="/">India Uncharted travel</Link></div><small>© 2026 India Uncharted. All programme details and prices are subject to written confirmation.</small></footer>
+    <WellnessFooter />
   </main>;
 }
