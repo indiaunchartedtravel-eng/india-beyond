@@ -58,7 +58,7 @@ export default function WellnessHomePage() {
       <div className="wellness-section-heading"><span className="wellness-overline">FIND YOUR STAY</span><h2>Wellness programmes in Goa.</h2><p>Explore suggested stays and enquire for a personalised quotation. Dates, room category, services and availability are confirmed before payment.</p></div>
       <div className="wellness-filterbar"><div className="wellness-search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search yoga, Ayurveda, Panchakarma…"/></div><div className="wellness-filterchips">{categories.map(c=><button key={c} className={active===c?'active':''} onClick={()=>setActive(c)}>{c}</button>)}</div></div>
       <div className="wellness-package-grid">{filtered.map((p,i)=><article className="wellness-package-card" key={p.slug}>
-        <div className="wellness-package-image" style={{backgroundImage:`url(${[photos.yoga,photos.ayurveda,photos.retreat][i%3]})`}}><span>{p.category}</span></div>
+        <div className="wellness-package-image" style={{backgroundImage:`url(${p.image})`}}><span>{p.category}</span></div>
         <div className="wellness-package-body"><div className="wellness-duration"><CalendarDays size={14}/>{p.duration}</div><h3>{p.name}</h3><p>{p.summary}</p><div className="wellness-package-bottom"><span><small>PACKAGE PRICE</small><b>On request</b></span><Link href={`/wellness/programmes/${p.slug}`} aria-label={`View ${p.name}`}><ArrowRight size={18}/></Link></div></div>
       </article>)}</div>
       {filtered.length===0&&<p className="wellness-empty">No programmes match that search. Try another keyword or choose all programmes.</p>}
