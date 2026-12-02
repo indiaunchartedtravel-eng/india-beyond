@@ -165,7 +165,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  if (!authorised()) return responseError("Unauthorised", 401);
+  if (!(await authorised())) return responseError("Unauthorised", 401);
   try {
     const body = await readJsonBody(request);
     const table = typeof body.table === "string" ? body.table : "";
@@ -182,7 +182,7 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
-  if (!authorised()) return responseError("Unauthorised", 401);
+  if (!(await authorised())) return responseError("Unauthorised", 401);
   try {
     const body = await readJsonBody(request);
     const table = typeof body.table === "string" ? body.table : "";
@@ -202,7 +202,7 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  if (!authorised()) return responseError("Unauthorised", 401);
+  if (!(await authorised())) return responseError("Unauthorised", 401);
   try {
     const body = await readJsonBody(request);
     const table = typeof body.table === "string" ? body.table : "";
