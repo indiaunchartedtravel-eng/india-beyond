@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { ArrowRight, Clock3 } from 'lucide-react';
 import { blogPosts } from './blog-data';
 
+const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://india-beyond-new.vercel.app').replace(/\/$/, '');
+
 export const metadata: Metadata = {
   title: 'India Travel Blog & Holiday Guides',
   description: 'Read practical India travel guides, Rajasthan itineraries, Goa yoga and wellness advice, Kerala holiday ideas and Golden Triangle planning tips from India Beyond.',
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
     title: 'India Travel Blog | India Beyond',
     description: 'Ideas, practical advice and destination inspiration for planning your India holiday.',
     type: 'website',
-    url: 'https://india-beyond.vercel.app/blog'
+    url: `${site}/blog`
   }
 };
 
