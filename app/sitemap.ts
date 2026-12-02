@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { destinations, tours } from '../lib/travel-data';
 import { blogPosts } from './blog/blog-data';
 import { wellnessPackages } from '../lib/wellness-data';
-import { retreatDestinations } from './wellness/retreat-directory';
+import { retreatDestinations } from '../lib/retreat-directory';
 
 const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://india-beyond.vercel.app').replace(/\/$/, '');
 
