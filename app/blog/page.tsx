@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, Clock3 } from 'lucide-react';
 import { blogPosts } from './blog-data';
 
-const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://india-beyond.vercel.app').replace(/\/$/, '');
+const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://india-beyond-new.vercel.app').replace(/\/$/, '');
 
 export const metadata: Metadata = {
   title: 'India Travel Blog & Holiday Guides',
