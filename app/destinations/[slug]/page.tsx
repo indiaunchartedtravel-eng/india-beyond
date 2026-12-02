@@ -5,8 +5,9 @@ import { destinations, tours } from "../../../lib/travel-data";
 
 const site = "https://india-beyond.vercel.app";
 export function generateStaticParams() { return destinations.map((d) => ({ slug: d.slug })); }
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const d = destinations.find((item) => item.slug === params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const d = destinations.find((item) => item.slug === slug);
   if (!d) return {};
   return {
     title: `${d.name} Tours & Travel Guide | India Beyond`,
@@ -15,8 +16,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     openGraph: { title: `${d.name} Tours & Travel Guide | India Beyond`, description: d.intro, url: `${site}/destinations/${d.slug}`, type: "article" },
   };
 }
-export default function DestinationPage({ params }: { params: { slug: string } }) {
-  const d = destinations.find((item) => item.slug === params.slug);
+export default async function DestinationPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const d = destinations.find((item) => item.slug === slug);
   if (!d) notFound();
   const related = tours.filter((t) => (d.slug === "rajasthan" && ["royal-rajasthan-discovery","ranthambore-wildlife-escape"].includes(t.slug)) || (d.slug === "kerala" && t.slug === "kerala-backwater-and-hills") || (d.slug === "goa" && t.slug === "goa-coast-and-culture") || (d.slug === "kashmir" && t.slug === "kashmir-valley-escape") || (d.slug === "ladakh" && t.slug === "ladakh-high-pass-adventure") || (d.slug === "uttarakhand" && t.slug === "rishikesh-yoga-and-ganges") || (d.slug === "varanasi" && t.slug === "varanasi-spiritual-experience"));
   const jsonLd = { "@context": "https://schema.org", "@type": "TouristDestination", name: d.name, description: d.intro, touristType: d.idealFor, url: `${site}/destinations/${d.slug}` };
