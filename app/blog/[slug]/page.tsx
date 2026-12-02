@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Clock3 } from 'lucide-react';
 import { blogPosts, getBlogPost } from '../blog-data';
 
-const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://india-beyond.vercel.app').replace(/\/$/, '');
+const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://india-beyond-new.vercel.app').replace(/\/$/, '');
 
 type Props = { params: { slug: string } };
 
@@ -44,7 +44,7 @@ export default function BlogArticle({ params }: Props) {
     datePublished: post.published,
     mainEntityOfPage: articleUrl,
     author: { '@type': 'Organization', name: 'India Beyond' },
-    publisher: { '@type': 'Organization', name: 'India Beyond', url: 'https://india-beyond.vercel.app' }
+    publisher: { '@type': 'Organization', name: 'India Beyond', url: 'https://india-beyond-new.vercel.app' }
   };
   return (
     <main className="blog-article-page">
