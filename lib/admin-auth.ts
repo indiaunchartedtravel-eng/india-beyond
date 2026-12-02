@@ -17,8 +17,11 @@ export function createAdminToken() {
 export function verifyAdminToken(token?: string) {
   const key = secret();
   if (!key || !token) return false;
-  const [payload, signature] = token.split(".");
-  if (!payload || !signature) return false;
+  const parts = token.split(".");
+  if (parts.length !== 2) return false;
+  const [payload, signature] = parts;
+  // Accept only canonical base64url token segments; reject extra or malformed segments.
+  if (!/^[A-Za-z0-9_-]+$/.test(payload) || !/^[A-Za-z0-9_-]+$/.test(signature)) return false;
   const expected = createHmac("sha256", key).update(payload).digest();
   let actual: Buffer;
   try { actual = Buffer.from(signature, "base64url"); } catch { return false; }
