@@ -1,5 +1,20 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import EnquiryForm from './EnquiryForm';
+
+export const metadata: Metadata = {
+  title: { absolute: 'Wellness Retreat Enquiry | India Beyond Wellness' },
+  description: 'Tell India Beyond about your preferred wellness destination, retreat centre, dates and requirements. Send an enquiry before making a booking.',
+  alternates: { canonical: '/wellness/enquire' },
+  openGraph: {
+    title: 'Wellness Retreat Enquiry | India Beyond Wellness',
+    description: 'Share your wellness retreat requirements with India Beyond.',
+    url: '/wellness/enquire',
+    type: 'website',
+    siteName: 'India Beyond',
+  },
+  robots: { index: false, follow: true },
+};
 
 type WellnessEnquiryPageProps = {
   searchParams: Promise<{ destination?: string; centre?: string }>;
