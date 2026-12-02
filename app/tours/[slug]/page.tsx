@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { tours } from "../../../lib/travel-data";
 import TourRouteMap from "../../components/tour-route-map";
 
-const site = "https://india-beyond.vercel.app";
+const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://india-beyond.vercel.app').replace(/\/$/, '');
 const money = (n:number) => n > 0 ? "₹" + n.toLocaleString("en-IN") : "Price on request";
 export function generateStaticParams() { return tours.map((t) => ({ slug: t.slug })); }
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
