@@ -3,30 +3,19 @@ import type { ReactNode } from "react";
 import WellnessFooter from "./WellnessFooter";
 
 export const metadata: Metadata = {
-  title: "Wellness & Ayurveda Holidays in Goa",
-  description:
-    "Explore yoga holidays, Ayurveda experiences, Panchakarma enquiries and hosted retreats in Goa with India Beyond Wellness. Request programme details, dates and a personalised quotation.",
-  alternates: {
-    canonical: "/wellness",
-  },
+  title: "Yoga, Ayurveda & Wellness Retreats Across India",
+  description: "Discover yoga retreats, Ayurveda centres, Panchakarma programmes and complete wellness holidays across India. Compare destinations and send an enquiry for programme details and a personalised quotation.",
+  alternates: { canonical: "/wellness" },
   openGraph: {
-    title: "India Beyond Wellness | Yoga & Ayurveda Holidays in Goa",
-    description:
-      "Discover Goa wellness stays, yoga holidays, Ayurveda programme enquiries and retreat hosting with India Beyond.",
+    title: "India Wellness & Ayurveda Retreats | India Beyond",
+    description: "Explore wellness destinations, yoga retreats, Ayurveda centres and hosted retreat options across India.",
     type: "website",
     url: "/wellness",
     siteName: "India Beyond",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
 
-export default function WellnessLayout({
-  children,
-}: Readonly<{
-  children: ReactNode;
-}>) {
+export default function WellnessLayout({ children }: Readonly<{ children: ReactNode }>) {
   return <>{children}<WellnessFooter /></>;
 }
