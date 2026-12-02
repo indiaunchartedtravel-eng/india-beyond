@@ -24,7 +24,7 @@ export default function HostARetreatPage() {
     }
     setSending(true); setSent(false); setError("");
     const message = [
-      "RETREAT HOSTING ENQUIRY — GOA",
+      "RETREAT HOSTING ENQUIRY",
       `Retreat type: ${form.retreatType}`,
       `Expected group size: ${form.groupSize}`,
       `Preferred location: ${form.location}`,
@@ -62,9 +62,9 @@ export default function HostARetreatPage() {
     </header>
     <section style={{ background: "linear-gradient(110deg,rgba(16,43,36,.91),rgba(22,56,46,.72)),url('https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=2000&q=85') center/cover", color: "#fff", padding: "90px 7% 84px" }}>
       <div style={{ maxWidth: 850, margin: "0 auto" }}>
-        <div style={{ color: "#e5c99b", letterSpacing: 2.2, fontSize: 11, fontWeight: 700 }}>WELLNESS & RETREAT EXPERIENCES · GOA, INDIA</div>
-        <h1 style={{ fontFamily: "Georgia,serif", fontWeight: 500, fontSize: "clamp(42px,6vw,68px)", lineHeight: 1.08, margin: "20px 0" }}>Bring your retreat to the coast.</h1>
-        <p style={{ maxWidth: 650, color: "#e7eee9", fontSize: 17, lineHeight: 1.8 }}>A welcoming Goa base for yoga teachers, meditation guides and wellness organisers who want to bring their own group together. Share your plans and we’ll help you explore the stay and arrangements for your retreat.</p>
+        <div style={{ color: "#e5c99b", letterSpacing: 2.2, fontSize: 11, fontWeight: 700 }}>WELLNESS & RETREAT EXPERIENCES · INDIA</div>
+        <h1 style={{ fontFamily: "Georgia,serif", fontWeight: 500, fontSize: "clamp(42px,6vw,68px)", lineHeight: 1.08, margin: "20px 0" }}>Bring your retreat to India.</h1>
+        <p style={{ maxWidth: 650, color: "#e7eee9", fontSize: 17, lineHeight: 1.8 }}>A welcoming India-wide planning service for yoga teachers, meditation guides and wellness organisers who want to bring their own group together. Share your preferred destination and we’ll help you explore the stay and arrangements for your retreat.</p>
         <a href="#retreat-enquiry" style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "#e5c99b", color: "#1c392f", padding: "14px 20px", borderRadius: 5, textDecoration: "none", fontWeight: 700, marginTop: 14 }}>Discuss your retreat <ArrowRight size={17}/></a>
       </div>
     </section>
@@ -77,7 +77,7 @@ export default function HostARetreatPage() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,210px),1fr))", gap: 18 }}>
         {[
           { icon: <Users/>, title: "Your own group", body: "Invite your students, clients, friends or retreat community. Share the expected group size and dates." },
-          { icon: <MapPin/>, title: "Goa coastal setting", body: "Plan a retreat stay in Goa with accommodation and venue requirements discussed in advance." },
+          { icon: <MapPin/>, title: "Choose your destination", body: "Explore retreat settings across India, with accommodation and venue requirements discussed in advance." },
           { icon: <CalendarDays/>, title: "Flexible retreat format", body: "Yoga, meditation, movement, wellness, Ayurveda themes or a programme you design yourself." },
           { icon: <CheckCircle2/>, title: "Clear arrangements", body: "We confirm available rooms, facilities, meals, services, pricing and terms before you commit." }
         ].map(item => <article key={item.title} style={{ background: "#fff", padding: 24, border: "1px solid #e6e8e1", borderRadius: 8 }}>
