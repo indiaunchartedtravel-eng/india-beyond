@@ -32,9 +32,9 @@ export default function WellnessHomePage() {
         <div className="wellness-hero-note"><span><Leaf size={16}/> Thoughtful wellness stays</span><span><MapPin size={16}/> Across India</span><span><ShieldCheck size={16}/> Enquire direct</span></div>
       </div>
     </section>
-    <section className="wellness-intro"><div style={{gridColumn:"1 / -1",padding:"18px 22px",background:"#edf2ec",borderRadius:8,display:"flex",justifyContent:"space-between",alignItems:"center",gap:18,flexWrap:"wrap"}}><div><b>Looking beyond Goa?</b><p style={{margin:"5px 0 0"}}>Explore Ayurveda and yoga retreat destinations across Kerala, Uttarakhand, Karnataka, Maharashtra and Goa.</p></div><a href="/wellness/india" className="wellness-text-link">Discover retreats across India <ArrowRight size={15}/></a></div>
+    <section className="wellness-intro"><div style={{gridColumn:"1 / -1",padding:"18px 22px",background:"#edf2ec",borderRadius:8,display:"flex",justifyContent:"space-between",alignItems:"center",gap:18,flexWrap:"wrap"}}><div><b>Looking beyond Goa?</b><p style={{margin:"5px 0 0"}}>Explore Ayurveda and yoga retreat destinations across Kerala, Uttarakhand, Karnataka, Maharashtra, Goa, Himachal Pradesh, Rajasthan and Tamil Nadu.</p></div><a href="/wellness/india" className="wellness-text-link">Discover retreats across India <ArrowRight size={15}/></a></div>
       <div><span className="wellness-overline">A DIFFERENT KIND OF HOLIDAY</span><h2>Come away to slow down.<br/><i>Return feeling refreshed.</i></h2></div>
-      <p>Wellness is personal. Some guests want to begin the day with yoga; others are curious about Ayurveda or want a longer stay with time to rest. Explore our Goa programme ideas and enquire directly for dates, room options and a clear, personalised quotation.</p>
+      <p>Wellness is personal. Some guests want to begin the day with yoga; others are curious about Ayurveda or want a longer stay with time to rest. Explore our Goa programme ideas or browse retreat destinations across India. Enquire directly for dates, room options and a clear, personalised quotation.</p>
     </section>
     <section className="wellness-benefits">
       <div><Leaf/><b>Wellness with intention</b><span>Understand the programme before you book.</span></div>
