@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const t = tours.find((item) => item.slug === slug);
   if (!t) return {};
   return {
-    title: `${t.name} | ${t.days} Day Private India Tour – India Beyond`,
+    title: { absolute: `${t.name} | ${t.days} Day Private India Tour – India Beyond` },
     description: `Explore the ${t.days}-day ${t.name}. View a day-by-day itinerary, highlights, inclusions and exclusions, then request a tailored quote from India Beyond.`,
     alternates: { canonical: `${site}/tours/${t.slug}` },
     openGraph: { title: `${t.name} | India Beyond`, description: t.summary, url: `${site}/tours/${t.slug}`, type: "article" },
