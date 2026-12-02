@@ -43,7 +43,7 @@ export default function HostARetreatPage() {
           name: form.name, email: form.email, phone: form.phone, country: form.country, website: form.website,
           destination: `${form.location}, India`, date: form.date, departure: form.departure,
           travellers: form.groupSize, children: "0", interests: form.retreatType,
-          hotel: form.accommodation, package: "Host a retreat in Goa", message
+          hotel: form.accommodation, package: "Host a retreat in India", message
         })
       });
       const result = await response.json();
