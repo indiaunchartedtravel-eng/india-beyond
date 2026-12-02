@@ -3,6 +3,8 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, Mail, MapPin, Users } from "lucide-react";
+import WellnessHeader from "@/components/wellness/WellnessHeader";
+import WellnessFooter from "@/components/wellness/WellnessFooter";
 
 const fieldStyle: React.CSSProperties = { width: "100%", padding: "13px 14px", border: "1px solid #dce3dd", borderRadius: 6, background: "#fff", color: "#19332d", font: "inherit" };
 const labelStyle: React.CSSProperties = { display: "grid", gap: 7, color: "#43534c", fontSize: 13, fontWeight: 600 };
@@ -45,10 +47,7 @@ export default function HostARetreatPage() {
   }
 
   return <main style={{ background: "#f8f7f2", color: "#1b332d", minHeight: "100vh" }}>
-    <header style={{ background: "#fff", borderBottom: "1px solid #e6e8e1", padding: "18px 6%", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
-      <Link href="/" style={{ color: "#244c43", textDecoration: "none", fontWeight: 700, letterSpacing: 1.2 }}>INDIA UNCHARTED <span style={{ fontWeight: 400 }}>· WELLNESS</span></Link>
-      <Link href="/" style={{ color: "#52635b", textDecoration: "none", fontSize: 13 }}> <ArrowLeft size={14} style={{ verticalAlign: "middle" }}/> Back to India Uncharted</Link>
-    </header>
+    <WellnessHeader />
     <section style={{ background: "linear-gradient(110deg,rgba(16,43,36,.91),rgba(22,56,46,.72)),url('https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=2000&q=85') center/cover", color: "#fff", padding: "90px 7% 84px" }}>
       <div style={{ maxWidth: 850, margin: "0 auto" }}>
         <div style={{ color: "#e5c99b", letterSpacing: 2.2, fontSize: 11, fontWeight: 700 }}>WELLNESS & RETREAT EXPERIENCES · GOA, INDIA</div>
@@ -97,6 +96,6 @@ export default function HostARetreatPage() {
         </form>
       </div>
     </section>
-    <footer style={{ padding: "25px 6%", background: "#17382f", color: "#e7eee9", display: "flex", justifyContent: "space-between", gap: 16, flexWrap: "wrap", fontSize: 13 }}><span>© 2026 India Uncharted · Wellness & Retreat Experiences</span><Link href="/" style={{ color: "#e7eee9" }}>India Uncharted home</Link></footer>
+    <WellnessFooter />
   </main>;
 }
