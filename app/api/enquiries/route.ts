@@ -41,6 +41,19 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
     }
 
+    const arrival = new Date(enquiry.arrival_date);
+    const today = new Date();
+    today.setUTCHours(0, 0, 0, 0);
+    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(enquiry.arrival_date) || Number.isNaN(arrival.getTime()) || arrival < today) {
+      return NextResponse.json({ error: "Please choose a valid arrival date that is not in the past." }, { status: 400 });
+    }
+    if (enquiry.departure_date) {
+      const departure = new Date(enquiry.departure_date);
+      if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(enquiry.departure_date) || Number.isNaN(departure.getTime()) || departure < arrival) {
+        return NextResponse.json({ error: "Departure date must be the same as or later than arrival date." }, { status: 400 });
+      }
+    }
+
     const resendKey = process.env.RESEND_API_KEY;
     const supabaseUrl = process.env.SUPABASE_URL;
     const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
