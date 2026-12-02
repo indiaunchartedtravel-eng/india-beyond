@@ -90,7 +90,27 @@ export async function POST(request: Request) {
     }
 
     if (supabaseUrl && supabaseKey) {
-      tasks.push(fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/travel_enquiries`, {
+      const crmEnquiry = {
+        contact_name: enquiry.name,
+        email: enquiry.email,
+        phone: enquiry.phone,
+        country: enquiry.country || null,
+        destination: enquiry.destination,
+        centre_name: null,
+        programme: enquiry.package || null,
+        arrival_date: enquiry.arrival_date,
+        departure_date: enquiry.departure_date,
+        travellers: `${enquiry.adults} adults, ${enquiry.children} children`,
+        budget: enquiry.budget || null,
+        interest: enquiry.interests || null,
+        message: [
+          enquiry.message,
+          enquiry.accommodation ? `Accommodation preference: ${enquiry.accommodation}` : "",
+        ].filter(Boolean).join("\\n\\n") || null,
+        source: "india-beyond-website",
+        status: "new",
+      };
+      tasks.push(fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/ib_enquiries`, {
         method: "POST",
         headers: {
           apikey: supabaseKey,
@@ -98,7 +118,7 @@ export async function POST(request: Request) {
           "Content-Type": "application/json",
           Prefer: "return=minimal",
         },
-        body: JSON.stringify(enquiry),
+        body: JSON.stringify(crmEnquiry),
       }).then(async response => ({ channel: "database", ok: response.ok })));
     }
 
