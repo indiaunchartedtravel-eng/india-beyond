@@ -7,6 +7,18 @@ export const metadata: Metadata = {
   title: 'Ayurveda & Yoga Retreats Across India | India Beyond',
   description: 'Explore Ayurveda centres, Panchakarma programmes, yoga retreats and wellness stays across Kerala, Goa, Uttarakhand, Karnataka and Maharashtra.',
   alternates: { canonical: '/wellness/india' },
+  openGraph: {
+    title: 'Discover Wellness Retreats Across India | India Beyond',
+    description: 'Explore Ayurveda, yoga, meditation and wellness retreat destinations across India. Compare regions and send an enquiry before you decide.',
+    url: '/wellness/india',
+    siteName: 'India Beyond',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Discover Wellness Retreats Across India | India Beyond',
+    description: 'Explore Ayurveda, yoga, meditation and wellness retreat destinations across India.',
+  },
 };
 
 export default function IndiaWellnessDirectoryPage() {
