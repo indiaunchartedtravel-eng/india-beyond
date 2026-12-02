@@ -25,7 +25,8 @@ async function countRows(base: string, key: string, table: string, filter = "") 
 }
 
 export async function GET() {
-  if (!verifyAdminToken(cookies().get(ADMIN_COOKIE)?.value)) return json({ error: "Unauthorised" }, { status: 401 });
+  const cookieStore = await cookies();
+  if (!verifyAdminToken(cookieStore.get(ADMIN_COOKIE)?.value)) return json({ error: "Unauthorised" }, { status: 401 });
   const url = process.env.SUPABASE_URL?.replace(/\/$/, "");
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return json({ connected: false, counts: {}, message: "Database schema is installed. Add the server-only Supabase URL and service key in Vercel to activate live CRM records." });
