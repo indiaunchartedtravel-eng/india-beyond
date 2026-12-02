@@ -4,7 +4,7 @@ import { ArrowRight, MapPin, CalendarDays, Compass } from "lucide-react";
 import { destinations } from "@/lib/travel-data";
 
 export const metadata: Metadata = {
-  title: "India Tours & Private Holidays | India Beyond",
+  title: { absolute: "India Tours & Private Holidays | India Beyond" },
   description: "Explore private India holidays, Rajasthan tours, Golden Triangle journeys, Himalayan escapes and South India itineraries. Plan a personalised trip with India Beyond.",
   alternates: { canonical: "/tours" },
   openGraph: {
@@ -12,6 +12,16 @@ export const metadata: Metadata = {
     description: "Discover India through private holidays, cultural journeys and carefully paced regional itineraries.",
     type: "website",
   },
+};
+
+const destinationImages: Record<string, string> = {
+  rajasthan: "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=900&q=80",
+  kerala: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=80",
+  goa: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=80",
+  kashmir: "https://images.unsplash.com/photo-1595815771614-ade9d9b8d6e1?auto=format&fit=crop&w=900&q=80",
+  ladakh: "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=900&q=80",
+  uttarakhand: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
+  varanasi: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=900&q=80",
 };
 
 export default function ToursPage() {
@@ -51,7 +61,7 @@ export default function ToursPage() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {destinations.map((destination) => (
             <article key={destination.slug} className="overflow-hidden rounded-lg border border-[#e4e6df] bg-white">
-              <div className="h-48 bg-[#dfe7df]" style={{backgroundImage:"linear-gradient(0deg,rgba(16,43,36,.22),rgba(16,43,36,.02)),url(https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=80)",backgroundSize:"cover",backgroundPosition:"center"}}/>
+              <div className="h-48 bg-[#dfe7df]" style={{backgroundImage: "linear-gradient(0deg,rgba(16,43,36,.22),rgba(16,43,36,.02)),url(" + (destinationImages[destination.slug] || "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=80") + ")",backgroundSize:"cover",backgroundPosition:"center"}}/>
               <div className="p-6">
                 <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#987544]"><MapPin size={14}/>{destination.region}</p>
                 <h3 className="mt-3 font-serif text-2xl">{destination.name}</h3>
