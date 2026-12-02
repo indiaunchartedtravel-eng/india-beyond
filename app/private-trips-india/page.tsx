@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PrivateTripsPage from "./PrivateTripsPage";
 
-const site = (process.env.NEXT_PUBLIC_SITE_URL || "https://india-beyond-new.vercel.app").replace(/\\/$/, "");
+const site = process.env.NEXT_PUBLIC_SITE_URL || "https://india-beyond-new.vercel.app";
 
 export const metadata: Metadata = {
   title: "Private Trips in India | Tailor-Made Private Holidays – India Beyond",
