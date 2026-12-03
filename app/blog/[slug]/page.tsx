@@ -6,14 +6,15 @@ import { blogPosts, getBlogPost } from '../blog-data';
 
 const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://india-beyond-new.vercel.app').replace(/\/$/, '');
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const post = getBlogPost(params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getBlogPost(slug);
   if (!post) return { title: 'Article not found' };
   return {
     title: post.title,
@@ -30,8 +31,9 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function BlogArticle({ params }: Props) {
-  const post = getBlogPost(params.slug);
+export default async function BlogArticle({ params }: Props) {
+  const { slug } = await params;
+  const post = getBlogPost(slug);
   if (!post) notFound();
   const related = blogPosts.filter((item) => item.slug !== post.slug && item.category !== post.category).slice(0, 3);
   const articleUrl = `${site}/blog/${post.slug}`;
@@ -45,7 +47,7 @@ export default function BlogArticle({ params }: Props) {
     dateModified: post.published,
     mainEntityOfPage: articleUrl,
     author: { '@type': 'Organization', name: 'India Beyond' },
-    publisher: { '@type': 'Organization', name: 'India Beyond', url: '${site}' }
+    publisher: { '@type': 'Organization', name: 'India Beyond', url: site }
   };
   return (
     <main className="blog-article-page">
