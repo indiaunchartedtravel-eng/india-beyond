@@ -30,6 +30,8 @@ function responseError(message: string, status = 400) {
 }
 
 const MAX_BODY_BYTES = 64 * 1024;
+const READ_ONLY_TABLES = new Set(["ib_finance_entries", "ib_activity_log"]);
+const APPROVAL_TABLE = "ib_approvals";
 
 class RequestBodyError extends Error {
   constructor(message: string, readonly status: number) {
@@ -140,7 +142,11 @@ async function supabase(path: string, init: RequestInit = {}) {
     cache: "no-store",
   });
   const body = await result.text();
-  if (!result.ok) throw new Error("Database request failed (" + result.status + "): " + body.slice(0, 500));
+  if (!result.ok) {
+    const error = new Error("Database operation failed.");
+    (error as Error & { status?: number }).status = result.status;
+    throw error;
+  }
   return body ? JSON.parse(body) : null;
 }
 
@@ -151,8 +157,8 @@ export async function GET(request: Request) {
     if (!fields[table]) return responseError("Unknown CRM module.");
     const rows = await supabase(table + "?select=*&order=created_at.desc&limit=100");
     return NextResponse.json({ rows });
-  } catch (error) {
-    return responseError(error instanceof Error ? error.message : "Unable to load records.", 503);
+  } catch {
+    return responseError("Unable to load records. Check the database connection and try again.", 503);
   }
 }
 
@@ -161,7 +167,18 @@ export async function POST(request: Request) {
   try {
     const body = await readJsonBody(request);
     const table = typeof body.table === "string" ? body.table : "";
+    if (READ_ONLY_TABLES.has(table)) return responseError("This module is read-only. Use its approved workflow.", 403);
     const record = cleanPayload(table, body.record);
+    if (table === "ib_bookings" && (record.owner_approved === true || record.supplier_confirmed === true)) {
+      return responseError("Booking approval and supplier confirmation must use the approval workflow.", 403);
+    }
+    if (table === APPROVAL_TABLE) {
+      if (record.status && record.status !== "pending") return responseError("New approvals must start as pending.", 400);
+      record.status = "pending";
+      delete record.reviewed_by;
+      delete record.reviewed_at;
+      delete record.decision_note;
+    }
     const rows = await supabase(table + "?select=*", {
       method: "POST",
       headers: { Prefer: "return=representation" },
@@ -169,7 +186,7 @@ export async function POST(request: Request) {
     });
     return NextResponse.json({ row: rows?.[0] ?? null }, { status: 201 });
   } catch (error) {
-    return responseError(error instanceof Error ? error.message : "Unable to create record.", error instanceof RequestBodyError ? error.status : 400);
+    return responseError(error instanceof RequestBodyError ? error.message : "Unable to create record. Check the submitted fields and database connection.", error instanceof RequestBodyError ? error.status : 400);
   }
 }
 
@@ -180,7 +197,13 @@ export async function PATCH(request: Request) {
     const table = typeof body.table === "string" ? body.table : "";
     const id = typeof body.id === "string" ? body.id : "";
     if (!fields[table] || !id) return responseError("A valid module and record ID are required.");
+    if (READ_ONLY_TABLES.has(table) || table === APPROVAL_TABLE) {
+      return responseError("This module cannot be edited directly. Use its approved workflow.", 403);
+    }
     const record = cleanPayload(table, body.record, true);
+    if (table === "ib_bookings" && (record.owner_approved === true || record.supplier_confirmed === true)) {
+      return responseError("Booking approval and supplier confirmation must use the approval workflow.", 403);
+    }
     const rows = await supabase(table + "?id=eq." + encodeURIComponent(id) + "&select=*", {
       method: "PATCH",
       headers: { Prefer: "return=representation" },
@@ -189,7 +212,7 @@ export async function PATCH(request: Request) {
     if (!rows?.length) return responseError("Record not found.", 404);
     return NextResponse.json({ row: rows[0] });
   } catch (error) {
-    return responseError(error instanceof Error ? error.message : "Unable to update record.", error instanceof RequestBodyError ? error.status : 400);
+    return responseError(error instanceof RequestBodyError ? error.message : "Unable to update record. Check the submitted fields and database connection.", error instanceof RequestBodyError ? error.status : 400);
   }
 }
 
@@ -200,6 +223,9 @@ export async function DELETE(request: Request) {
     const table = typeof body.table === "string" ? body.table : "";
     const id = typeof body.id === "string" ? body.id : "";
     if (!fields[table] || !id) return responseError("A valid module and record ID are required.");
+    if (READ_ONLY_TABLES.has(table) || table === APPROVAL_TABLE || table === "ib_bookings") {
+      return responseError("This module cannot be deleted directly.", 403);
+    }
     const rows = await supabase(table + "?id=eq." + encodeURIComponent(id) + "&select=id", {
       method: "DELETE",
       headers: { Prefer: "return=representation" },
@@ -207,6 +233,6 @@ export async function DELETE(request: Request) {
     if (!rows?.length) return responseError("Record not found.", 404);
     return NextResponse.json({ deleted: true });
   } catch (error) {
-    return responseError(error instanceof Error ? error.message : "Unable to delete record.", error instanceof RequestBodyError ? error.status : 400);
+    return responseError(error instanceof RequestBodyError ? error.message : "Unable to delete record. Check the database connection and try again.", error instanceof RequestBodyError ? error.status : 400);
   }
 }
