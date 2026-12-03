@@ -33,6 +33,33 @@ const MAX_BODY_BYTES = 64 * 1024;
 const READ_ONLY_TABLES = new Set(["ib_finance_entries", "ib_activity_log"]);
 const APPROVAL_TABLE = "ib_approvals";
 
+function enforceWorkflowGuards(table: string, record: Record<string, unknown>) {
+  const status = typeof record.status === "string" ? record.status.toLowerCase() : "";
+  if (table === "ib_bookings") {
+    if (record.owner_approved === true || record.supplier_confirmed === true) {
+      throw new Error("Booking approval and supplier confirmation must use the approval workflow.");
+    }
+    if (["confirmed", "booked", "completed"].includes(status)) {
+      throw new Error("A booking cannot be confirmed or completed through general record editing.");
+    }
+    const paymentStatus = typeof record.payment_status === "string" ? record.payment_status.toLowerCase() : "";
+    if (["paid", "partially_paid", "refunded"].includes(paymentStatus)) {
+      throw new Error("Payment status must be updated only by a verified payment workflow.");
+    }
+  }
+  if (table === "ib_tours") {
+    if (record.supplier_verified === true || record.price_verified === true) {
+      throw new Error("Supplier and price verification must use the approval workflow.");
+    }
+    if (["active", "published"].includes(status)) {
+      throw new Error("A tour cannot be published through general record editing.");
+    }
+  }
+  if (table === "ib_quotes" && ["approved", "sent", "accepted"].includes(status)) {
+    throw new Error("Quote approval and sending must use the approved quote workflow.");
+  }
+}
+
 class RequestBodyError extends Error {
   constructor(message: string, readonly status: number) {
     super(message);
@@ -169,12 +196,13 @@ export async function POST(request: Request) {
     const table = typeof body.table === "string" ? body.table : "";
     if (READ_ONLY_TABLES.has(table)) return responseError("This module is read-only. Use its approved workflow.", 403);
     const record = cleanPayload(table, body.record);
-    if (table === "ib_bookings" && (record.owner_approved === true || record.supplier_confirmed === true)) {
-      return responseError("Booking approval and supplier confirmation must use the approval workflow.", 403);
+    try { enforceWorkflowGuards(table, record); } catch (error) {
+      return responseError(error instanceof Error ? error.message : "This action requires approval.", 403);
     }
     if (table === APPROVAL_TABLE) {
       if (record.status && record.status !== "pending") return responseError("New approvals must start as pending.", 400);
       record.status = "pending";
+      record.requested_by = "owner";
       delete record.reviewed_by;
       delete record.reviewed_at;
       delete record.decision_note;
@@ -201,8 +229,8 @@ export async function PATCH(request: Request) {
       return responseError("This module cannot be edited directly. Use its approved workflow.", 403);
     }
     const record = cleanPayload(table, body.record, true);
-    if (table === "ib_bookings" && (record.owner_approved === true || record.supplier_confirmed === true)) {
-      return responseError("Booking approval and supplier confirmation must use the approval workflow.", 403);
+    try { enforceWorkflowGuards(table, record); } catch (error) {
+      return responseError(error instanceof Error ? error.message : "This action requires approval.", 403);
     }
     const rows = await supabase(table + "?id=eq." + encodeURIComponent(id) + "&select=*", {
       method: "PATCH",
