@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Compass, Heart, MapPin, Sparkles, Users, Utensils, Footprints, Clock3 } from "lucide-react";
 
+const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://india-beyond-new.vercel.app').replace(/\/$/, '');
+
 export const metadata: Metadata = {
   title: "Unique Experiences in India | Solo, Hidden India, Food & Short Breaks",
   description: "Explore experience-led India holidays: solo travel, hidden villages, weekend breaks, food trails, creative workshops and slower journeys. Request a tailored itinerary.",
-  alternates: { canonical: "https://india-beyond.vercel.app/experiences" },
+  alternates: { canonical: `${site}/experiences` },
   openGraph: {
     title: "Experience India Beyond the Ordinary | India Beyond",
     description: "Find a different way to experience India through local culture, food, nature, short breaks and tailor-made journeys.",
-    url: "https://india-beyond.vercel.app/experiences",
+    url: `${site}/experiences`,
     type: "website",
   },
 };

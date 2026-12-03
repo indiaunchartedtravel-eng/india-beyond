@@ -4,14 +4,17 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Clock3 } from 'lucide-react';
 import { blogPosts, getBlogPost } from '../blog-data';
 
-type Props = { params: { slug: string } };
+const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://india-beyond-new.vercel.app').replace(/\/$/, '');
+
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const post = getBlogPost(params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getBlogPost(slug);
   if (!post) return { title: 'Article not found' };
   return {
     title: post.title,
@@ -22,17 +25,18 @@ export function generateMetadata({ params }: Props): Metadata {
       title: post.title,
       description: post.excerpt,
       type: 'article',
-      url: `https://india-beyond.vercel.app/blog/${post.slug}`,
+      url: `${site}/blog/${post.slug}`,
       images: [{ url: post.image, alt: post.title }]
     }
   };
 }
 
-export default function BlogArticle({ params }: Props) {
-  const post = getBlogPost(params.slug);
+export default async function BlogArticle({ params }: Props) {
+  const { slug } = await params;
+  const post = getBlogPost(slug);
   if (!post) notFound();
   const related = blogPosts.filter((item) => item.slug !== post.slug && item.category !== post.category).slice(0, 3);
-  const articleUrl = `https://india-beyond.vercel.app/blog/${post.slug}`;
+  const articleUrl = `${site}/blog/${post.slug}`;
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -43,7 +47,7 @@ export default function BlogArticle({ params }: Props) {
     dateModified: post.published,
     mainEntityOfPage: articleUrl,
     author: { '@type': 'Organization', name: 'India Beyond' },
-    publisher: { '@type': 'Organization', name: 'India Beyond', url: 'https://india-beyond.vercel.app' }
+    publisher: { '@type': 'Organization', name: 'India Beyond', url: site }
   };
   return (
     <main className="blog-article-page">

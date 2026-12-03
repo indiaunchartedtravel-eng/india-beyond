@@ -4,11 +4,16 @@ import { notFound } from "next/navigation";
 import { tours } from "../../../lib/travel-data";
 import TourRouteMap from "../../components/tour-route-map";
 
-const site = "https://india-beyond.vercel.app";
+const site = (process.env.NEXT_PUBLIC_SITE_URL || "https://india-beyond-new.vercel.app").replace(/\/$/, "");
 const money = (n:number) => n > 0 ? "₹" + n.toLocaleString("en-IN") : "Price on request";
-export function generateStaticParams() { return tours.map((t) => ({ slug: t.slug })); }
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const t = tours.find((item) => item.slug === params.slug);
+
+export function generateStaticParams() {
+  return tours.map((t) => ({ slug: t.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const t = tours.find((item) => item.slug === slug);
   if (!t) return {};
   return {
     title: `${t.name} | ${t.days} Day Private India Tour – India Beyond`,
@@ -17,8 +22,10 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     openGraph: { title: `${t.name} | India Beyond`, description: t.summary, url: `${site}/tours/${t.slug}`, type: "article" },
   };
 }
-export default function TourPage({ params }: { params: { slug: string } }) {
-  const t = tours.find((item) => item.slug === params.slug);
+
+export default async function TourPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const t = tours.find((item) => item.slug === slug);
   if (!t) notFound();
   const jsonLd = { "@context":"https://schema.org", "@type":"TouristTrip", name:t.name, description:t.summary, touristType:t.bestFor, itinerary:t.itinerary.map(d=>({ "@type":"TouristAttraction", name:d.title, description:d.description })), url:`${site}/tours/${t.slug}` };
   return <main className="editorial-page">
