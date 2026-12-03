@@ -12,7 +12,7 @@ function json(data: unknown, init?: ResponseInit) {
   return response;
 }
 
-async function readLoginBody(request: Request): Promise<{ password?: unknown }> {
+async function readLoginBody(request: Request): Promise<{ loginId?: unknown; password?: unknown }> {
   const contentLength = request.headers.get("content-length");
   if (contentLength && Number(contentLength) > MAX_LOGIN_BODY_BYTES) {
     throw new Error("Login request is too large.");
@@ -42,30 +42,36 @@ async function readLoginBody(request: Request): Promise<{ password?: unknown }> 
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
     throw new Error("A valid login request is required.");
   }
-  return parsed as { password?: unknown };
+  return parsed as { loginId?: unknown; password?: unknown };
+}
+
+function digest(value: string) {
+  return createHash("sha256").update(value, "utf8").digest();
 }
 
 export async function POST(request: Request) {
   try {
-    const expected = process.env.ADMIN_PASSWORD || "";
+    const expectedLoginId = (process.env.ADMIN_LOGIN_ID || "").trim().toLowerCase();
+    const expectedPassword = process.env.ADMIN_PASSWORD || "";
     const sessionSecret = process.env.ADMIN_SESSION_SECRET || "";
-    if (!expected || Buffer.byteLength(sessionSecret, "utf8") < 32) {
+    if (!expectedLoginId || !expectedPassword || Buffer.byteLength(sessionSecret, "utf8") < 32) {
       return json(
-        { error: "Admin access is not configured. Set ADMIN_PASSWORD and an ADMIN_SESSION_SECRET of at least 32 bytes in the deployment environment." },
+        { error: "Admin access is not configured. Set ADMIN_LOGIN_ID, ADMIN_PASSWORD and an ADMIN_SESSION_SECRET of at least 32 bytes in the deployment environment." },
         { status: 503 },
       );
     }
 
-    const { password } = await readLoginBody(request);
-    if (typeof password !== "string" || password.length > 300) {
-      return json({ error: "Incorrect password." }, { status: 401 });
+    const { loginId, password } = await readLoginBody(request);
+    if (typeof loginId !== "string" || loginId.length > 254 || typeof password !== "string" || password.length > 300) {
+      return json({ error: "Incorrect login details." }, { status: 401 });
     }
 
-    // Hash both values to fixed-length digests before the constant-time comparison.
-    const suppliedDigest = createHash("sha256").update(password, "utf8").digest();
-    const expectedDigest = createHash("sha256").update(expected, "utf8").digest();
-    if (!timingSafeEqual(suppliedDigest, expectedDigest)) {
-      return json({ error: "Incorrect password." }, { status: 401 });
+    const suppliedId = digest(loginId.trim().toLowerCase());
+    const expectedId = digest(expectedLoginId);
+    const suppliedPassword = digest(password);
+    const expectedPasswordDigest = digest(expectedPassword);
+    if (!timingSafeEqual(suppliedId, expectedId) || !timingSafeEqual(suppliedPassword, expectedPasswordDigest)) {
+      return json({ error: "Incorrect login details." }, { status: 401 });
     }
 
     const response = json({ ok: true });
