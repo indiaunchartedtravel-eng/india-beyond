@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { destinations, tours } from "../../../lib/travel-data";
 
-const site = "https://india-beyond.vercel.app";
+const site = (process.env.NEXT_PUBLIC_SITE_URL || "https://india-beyond-new.vercel.app").replace(/\/$/, "");
 export function generateStaticParams() { return destinations.map((d) => ({ slug: d.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
