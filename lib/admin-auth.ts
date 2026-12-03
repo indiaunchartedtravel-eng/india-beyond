@@ -17,14 +17,29 @@ export function createAdminToken() {
 export function verifyAdminToken(token?: string) {
   const key = secret();
   if (!key || !token) return false;
-  const [payload, signature] = token.split(".");
-  if (!payload || !signature) return false;
+
+  // Accept exactly the two base64url segments created by createAdminToken.
+  // Reject extra segments and non-canonical characters before signature checks.
+  const parts = token.split(".");
+  if (parts.length !== 2) return false;
+  const [payload, signature] = parts;
+  if (!/^[A-Za-z0-9_-]+$/.test(payload) || !/^[A-Za-z0-9_-]{43}$/.test(signature)) {
+    return false;
+  }
+
   const expected = createHmac("sha256", key).update(payload).digest();
-  let actual: Buffer;
-  try { actual = Buffer.from(signature, "base64url"); } catch { return false; }
+  const actual = Buffer.from(signature, "base64url");
   if (actual.length !== expected.length || !timingSafeEqual(actual, expected)) return false;
+
   try {
-    const data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
-    return data.role === "owner" && typeof data.exp === "number" && data.exp > Date.now();
-  } catch { return false; }
+    const data: unknown = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
+    if (!data || typeof data !== "object" || Array.isArray(data)) return false;
+    const session = data as { role?: unknown; exp?: unknown };
+    return session.role === "owner"
+      && typeof session.exp === "number"
+      && Number.isFinite(session.exp)
+      && session.exp > Date.now();
+  } catch {
+    return false;
+  }
 }
