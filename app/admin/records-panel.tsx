@@ -11,7 +11,7 @@ const configs: Record<string, { title: string; fields: Field[]; columns: string[
   bookings: { title: "Bookings", fields: [{key:"booking_reference",label:"Booking reference"},{key:"customer_id",label:"Customer ID"},{key:"travel_start",label:"Travel start",kind:"date"},{key:"travel_end",label:"Travel end",kind:"date"},{key:"travellers",label:"Travellers",kind:"number"},{key:"total_amount",label:"Total amount",kind:"number"},{key:"currency",label:"Currency"},{key:"status",label:"Status"}], columns:["booking_reference","travel_start","travellers","status","total_amount"] },
   finance: { title: "Accounts", fields: [{key:"entry_type",label:"Entry type"},{key:"category",label:"Category"},{key:"description",label:"Description"},{key:"amount",label:"Amount",kind:"number"},{key:"currency",label:"Currency"},{key:"transaction_date",label:"Transaction date",kind:"date"},{key:"payment_method",label:"Payment method"},{key:"reference",label:"Reference"}], columns:["entry_type","category","amount","currency","transaction_date"] },
   tasks: { title: "Tasks", fields: [{key:"title",label:"Task title"},{key:"department",label:"Department"},{key:"description",label:"Description"},{key:"assigned_to",label:"Assigned to"},{key:"priority",label:"Priority"},{key:"status",label:"Status"},{key:"due_at",label:"Due date",kind:"date"}], columns:["title","department","priority","status","due_at"] },
-  approvals: { title: "Approval centre", fields: [{key:"action_type",label:"Action type"},{key:"title",label:"Approval title"},{key:"description",label:"Description"},{key:"status",label:"Status"},{key:"decision_note",label:"Decision note"}], columns:["title","action_type","status","created_at"] },
+  approvals: { title: "Approval centre", fields: [{key:"action_type",label:"Action type"},{key:"title",label:"Approval title"},{key:"description",label:"Description"}], columns:["title","action_type","status","created_at"] },
 };
 
 const tableFor: Record<string,string> = { enquiries:"ib_enquiries", customers:"ib_customers", tours:"ib_tours", quotes:"ib_quotes", bookings:"ib_bookings", finance:"ib_finance_entries", tasks:"ib_tasks", approvals:"ib_approvals" };
@@ -101,15 +101,18 @@ export default function RecordsPanel({ module }: { module: string }) {
   }
 
   if (!config) return null;
+  const readOnly = module === "finance";
+  const canEdit = !readOnly && module !== "approvals";
+  const canDelete = !["finance", "approvals", "bookings"].includes(module);
   const inputStyle = { width:"100%", padding:"11px 12px", border:"1px solid #d9dedb", borderRadius:8, background:"#fff", color:"#1d2924", fontSize:14 };
   return <section className="ib-module-view">
     <span className="ib-admin-eyebrow">PRIVATE CRM · LIVE DATABASE RECORDS</span>
     <h2>{config.title}</h2>
-    <p>Create and manage internal records. Only the signed-in owner workspace can call this API.</p>
+    <p>{readOnly ? "Financial entries are view-only in this release. New entries will be enabled through the verified finance approval workflow." : module === "approvals" ? "Create approval requests here. Decisions and sensitive changes are reserved for a dedicated owner-review workflow." : "Create and manage internal records. Only the signed-in owner workspace can call this API."}</p>
     {error && <div className="ib-alert error" role="alert">{error}</div>}
     {notice && <div className="ib-alert" role="status">{notice}</div>}
-    <form onSubmit={create} style={{background:"#fff",border:"1px solid #e2e8e4",borderRadius:14,padding:20,margin:"22px 0"}}>
-      <h3 style={{marginTop:0}}>{editingId ? "Edit record" : "Add a record"}</h3>
+    {!readOnly && <form onSubmit={create} style={{background:"#fff",border:"1px solid #e2e8e4",borderRadius:14,padding:20,margin:"22px 0"}}>
+      <h3 style={{marginTop:0}}>{editingId ? "Edit record" : module === "approvals" ? "Request an approval" : "Add a record"}</h3>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:14}}>
         {config.fields.map(field=><label key={field.key} style={{display:"grid",gap:6,fontSize:13,fontWeight:600,color:"#425149"}}>{field.label}
           {field.kind === "customer" || field.kind === "tour" || field.kind === "quote" ? <select style={inputStyle} value={values[field.key]||""} onChange={e=>setValues(v=>({...v,[field.key]:e.target.value}))}><option value="">Select {field.label.toLowerCase()}</option>{(relations[field.kind] || []).map(item=><option key={String(item.id)} value={String(item.id)}>{String(item.full_name || item.title || item.quote_number || item.id)}</option>)}</select> :
@@ -117,16 +120,16 @@ export default function RecordsPanel({ module }: { module: string }) {
         </label>)}
       </div>
       <div style={{display:"flex",gap:10,marginTop:16,flexWrap:"wrap"}}><button type="submit" disabled={saving} style={{padding:"11px 18px",border:0,borderRadius:8,background:"#173d32",color:"#fff",fontWeight:700,cursor:"pointer"}}>{saving?"Saving…":editingId?"Update record":"Save record"}</button>{editingId&&<button type="button" onClick={cancelEdit} style={{padding:"11px 18px",border:"1px solid #d9dedb",borderRadius:8,background:"#fff",color:"#24352d",cursor:"pointer"}}>Cancel edit</button>}</div>
-    </form>
+    </form>}
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,margin:"24px 0 12px"}}>
       <h3 style={{margin:0}}>Recent records <small style={{fontWeight:400,color:"#718078"}}>(latest 100)</small></h3>
       <button onClick={load} disabled={loading} style={{padding:"8px 12px",border:"1px solid #d9dedb",borderRadius:8,background:"#fff",cursor:"pointer"}}>{loading?"Loading…":"Refresh"}</button>
     </div>
     <div style={{overflowX:"auto",background:"#fff",border:"1px solid #e2e8e4",borderRadius:12}}>
       <table style={{width:"100%",borderCollapse:"collapse",fontSize:13}}>
-        <thead><tr>{config.columns.map(c=><th key={c} style={{textAlign:"left",padding:12,borderBottom:"1px solid #e8ece9",whiteSpace:"nowrap"}}>{c.replace(/_/g," ")}</th>)}<th style={{padding:12,borderBottom:"1px solid #e8ece9"}}>Action</th></tr></thead>
-        <tbody>{rows.map((row,i)=><tr key={String(row.id||i)}>{config.columns.map(c=><td key={c} style={{padding:12,borderBottom:"1px solid #f0f2f1",maxWidth:220,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{row[c]===null||row[c]===undefined?"—":typeof row[c]==="object"?JSON.stringify(row[c]):String(row[c])}</td>)}<td style={{padding:12,borderBottom:"1px solid #f0f2f1",whiteSpace:"nowrap"}}><button onClick={()=>startEdit(row)} style={{border:0,background:"transparent",color:"#17624b",cursor:"pointer",marginRight:10}}>Edit</button><button onClick={()=>remove(row.id)} style={{border:0,background:"transparent",color:"#a33",cursor:"pointer"}}>Delete</button></td></tr>)}
-        {!loading&&rows.length===0&&<tr><td colSpan={config.columns.length+1} style={{padding:20,textAlign:"center",color:"#718078"}}>No records yet.</td></tr>}
+        <thead><tr>{config.columns.map(c=><th key={c} style={{textAlign:"left",padding:12,borderBottom:"1px solid #e8ece9",whiteSpace:"nowrap"}}>{c.replace(/_/g," ")}</th>)}{(canEdit || canDelete) && <th style={{padding:12,borderBottom:"1px solid #e8ece9"}}>Action</th>}</tr></thead>
+        <tbody>{rows.map((row,i)=><tr key={String(row.id||i)}>{config.columns.map(c=><td key={c} style={{padding:12,borderBottom:"1px solid #f0f2f1",maxWidth:220,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{row[c]===null||row[c]===undefined?"—":typeof row[c]==="object"?JSON.stringify(row[c]):String(row[c])}</td>)}{(canEdit || canDelete) && <td style={{padding:12,borderBottom:"1px solid #f0f2f1",whiteSpace:"nowrap"}}>{canEdit && <button onClick={()=>startEdit(row)} style={{border:0,background:"transparent",color:"#17624b",cursor:"pointer",marginRight:10}}>Edit</button>}{canDelete && <button onClick={()=>remove(row.id)} style={{border:0,background:"transparent",color:"#a33",cursor:"pointer"}}>Delete</button>}</td>}</tr>)}
+        {!loading&&rows.length===0&&<tr><td colSpan={config.columns.length+(canEdit || canDelete ? 1 : 0)} style={{padding:20,textAlign:"center",color:"#718078"}}>No records yet.</td></tr>}
         {loading&&<tr><td colSpan={config.columns.length+1} style={{padding:20,textAlign:"center",color:"#718078"}}>Loading records…</td></tr>}
       </tbody></table>
     </div>
