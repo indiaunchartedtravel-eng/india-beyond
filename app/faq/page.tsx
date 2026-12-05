@@ -1,0 +1,16 @@
+import type { Metadata } from "next";
+import InfoPage from "../components/InfoPage";
+export const metadata:Metadata={title:"India Travel FAQs | India Uncharted",description:"Answers about India Uncharted tours, sightseeing, transfers, bike tours, wellness holidays, yoga teacher training and retreat hosting.",alternates:{canonical:"https://indiauncharted.com/faq"}};
+export default function FAQPage(){return <InfoPage eyebrow="TRAVEL SUPPORT" title="Frequently asked questions" intro="Helpful information about planning with India Uncharted. Exact services, prices and availability are confirmed for each enquiry." sections={[
+{title:"Are website prices final?",body:"Any displayed or sample price is indicative unless a written quotation says otherwise. Final pricing depends on travel dates, group size, room category, supplier availability, taxes and selected inclusions."},
+{title:"When is a booking confirmed?",body:"Submitting an enquiry does not create a booking. A service is confirmed only after you receive written confirmation of the itinerary or service, supplier, availability, total price, payment schedule and cancellation terms."},
+{title:"Do you provide local taxis everywhere in India?",body:"No. Our transport service is focused on pre-arranged airport pickup and drop-off, hotel transfers and selected intercity transfers in destinations where we or a confirmed partner operate. It is not an on-demand taxi service in every city."},
+{title:"Can I request a private tour?",body:"Yes. Share your destinations, dates, group size, interests, pace and budget range. We can review the request and propose an itinerary subject to local supplier availability."},
+{title:"Are sightseeing guides and local experiences guaranteed?",body:"No. Guide language, route, duration, host, entry tickets and operating times are checked for the requested date before an experience is confirmed."},
+{title:"Are wellness holidays accommodation-only stays?",body:"Our wellness offering is intended for complete programmes. Accommodation may be included as part of the programme, together with the specific sessions, meals or therapies listed in the written quotation. Standalone room bookings are not the focus of this wellness marketplace."},
+{title:"Does India Uncharted award yoga teacher certificates?",body:"No. Yoga teacher training is delivered by the school or training provider. Check the school's faculty, syllabus, teaching hours, assessment, certification status, fees and refund terms directly before applying."},
+{title:"How do airport transfers work?",body:"Share your flight or train details, arrival time, passenger count and luggage. We check whether the destination is supported and confirm the provider, vehicle, pickup instructions and price before the transfer is booked."},
+{title:"Can I host my own retreat in India?",body:"Yes, you can enquire about retreat hosting. We will discuss the destination, dates, group size, accommodation, practice space, meals and local coordination. Venue and service availability must be confirmed."},
+{title:"Do you support international travellers?",body:"We welcome enquiries from Indian and international travellers. Travellers should independently check passport, visa, travel insurance and entry requirements that apply to their circumstances."}
+]}/>;
+}
