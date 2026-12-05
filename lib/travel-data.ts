@@ -38,3 +38,121 @@ export const tours: Tour[] = [
  {slug:"golden-triangle-wildlife-tour-8-days",name:"Golden Triangle with Wildlife Tour",region:"Delhi · Agra · Ranthambore · Jaipur",days:8,priceFrom:0,category:"Culture & Wildlife",summary:"Combine Delhi, the Taj Mahal and Jaipur with time in Ranthambore for a wildlife-focused extension. The route balances India’s major heritage sights with a national-park visit.",bestFor:["First-time India visitors","Culture and wildlife enthusiasts","Couples and families","Private guided journeys"],highlights:["Explore Old and New Delhi with a local guide","Visit the Taj Mahal and Agra Fort","Travel to Ranthambore for scheduled safari opportunities","Discover Jaipur’s forts, palaces and markets"],itinerary:[{day:"Day 1",title:"Arrive in Delhi",description:"Arrive and transfer to your hotel if arranged. Keep the evening free to rest."},{day:"Day 2",title:"Delhi heritage",description:"Explore selected Old and New Delhi landmarks with a local guide."},{day:"Day 3",title:"Delhi to Agra",description:"Travel to Agra and visit Agra Fort. The Taj Mahal visit is planned around opening hours and ticket availability."},{day:"Day 4",title:"Taj Mahal and onward to Ranthambore",description:"Visit the Taj Mahal, then continue to the Ranthambore area. Allow for a full transfer day."},{day:"Day 5",title:"Ranthambore safari",description:"Join a scheduled safari if permits are available. The zone, vehicle and timing are subject to park allocation."},{day:"Day 6",title:"Ranthambore to Jaipur",description:"Travel to Jaipur and settle in. Enjoy a relaxed evening in the Pink City."},{day:"Day 7",title:"Jaipur forts and old city",description:"Explore Amber Fort, the City Palace area, Hawa Mahal viewpoints and local markets."},{day:"Day 8",title:"Departure from Jaipur",description:"Check out and depart by your confirmed onward connection. Transfer is included only if itemised."}],included:["Seven nights’ accommodation in the selected category","Meals as listed in the final quotation","Intercity transport and local guides only where itemised","Pre-trip coordination and a confirmed day-by-day itinerary"],excluded:["Flights, insurance, visa fees and personal expenses","Monument tickets, safari permits, camera fees and optional activities unless listed","Guaranteed tiger sightings or access to a specific safari zone"],notes:["The Taj Mahal is closed on Fridays; the route must be planned around the visiting day.","Ranthambore safari permits are limited and subject to park allocation.","Final hotel names, vehicle type, guides and price are confirmed in your written quotation."]},
  {slug:"golden-triangle-khajuraho-varanasi-10-days",name:"Golden Triangle with Khajuraho & Varanasi",region:"Delhi · Agra · Jaipur · Khajuraho · Varanasi",days:10,priceFrom:0,category:"Culture & Heritage",summary:"A ten-day North India journey linking Delhi, Agra and Jaipur with the temple heritage of Khajuraho and the riverfront traditions of Varanasi. Travel connections are planned around confirmed rail or flight schedules.",bestFor:["First-time India visitors with more time","History and architecture enthusiasts","Spiritual and cultural travellers","Private tailor-made journeys"],highlights:["Explore Delhi’s historic and modern landmarks","Visit the Taj Mahal and Agra Fort","Discover Jaipur’s Amber Fort and Pink City heritage","Explore Khajuraho’s celebrated temple architecture","Experience Varanasi’s riverfront and old-city lanes with a local guide"],itinerary:[{day:"Day 1",title:"Arrive in Delhi",description:"Arrive, transfer if arranged and settle into your hotel."},{day:"Day 2",title:"Explore Delhi",description:"Discover selected Old and New Delhi landmarks with a local guide."},{day:"Day 3",title:"Delhi to Agra",description:"Travel to Agra and explore Agra Fort. Plan the Taj Mahal visit for the following morning."},{day:"Day 4",title:"Taj Mahal and onward journey",description:"Visit the Taj Mahal, then continue to Jaipur or the next confirmed overnight stop according to the transport plan."},{day:"Day 5",title:"Jaipur heritage",description:"Explore Amber Fort, the City Palace area and historic markets."},{day:"Day 6",title:"Jaipur to Khajuraho",description:"Travel to Khajuraho using the confirmed rail or flight connection. The exact schedule and transfers are finalised before booking."},{day:"Day 7",title:"Khajuraho temples",description:"Explore the Western Group of Temples and other selected sites with a local guide, subject to opening hours."},{day:"Day 8",title:"Khajuraho to Varanasi",description:"Continue to Varanasi using the confirmed transport connection and settle into your hotel."},{day:"Day 9",title:"Varanasi and the Ganges",description:"Explore the old city and riverfront respectfully. A boat ride or evening ceremony visit is included only if specified and operating."},{day:"Day 10",title:"Departure from Varanasi",description:"Check out and depart by your confirmed onward connection."}],included:["Nine nights’ accommodation in the confirmed category","Meals only as stated in the final quote","Intercity transport, local guides and transfers where itemised","Pre-trip coordination and a written route plan"],excluded:["Flights and rail tickets unless specifically listed","Monument entry, boat rides, ceremonies, meals and activities unless itemised","Visa fees, insurance, tips and personal expenses"],notes:["Transport between Jaipur, Khajuraho and Varanasi depends on available rail or flight schedules.","Monument opening days and ticket arrangements should be checked before finalising the itinerary.","The final route may be adjusted to match transport availability and your preferred pace."]},
 ];
+
+
+// Commercial planning notes for India Uncharted. These are strategic priorities,
+// not guarantees of demand, revenue, supplier availability or operating coverage.
+export type DestinationBusinessInsight = {
+  priority: "Core" | "Growth" | "Selective";
+  opportunity: string;
+  products: string[];
+  customers: string;
+  operatingFocus: string;
+};
+export const destinationBusinessInsights: Record<string, DestinationBusinessInsight> = {
+  rajasthan: {
+    priority: "Core",
+    opportunity: "The strongest launch market for India Uncharted: a multi-city heritage circuit supports longer bookings, intercity transport, local sightseeing and desert or wildlife extensions. Official 2024 figures recorded about 23.01 million domestic and 2.07 million foreign visits to the state.",
+    products: ["7–12 day private Rajasthan circuit: Jaipur, Jodhpur, Jaisalmer and Udaipur", "Jaisalmer desert and cultural extension", "Ranthambore wildlife add-on, subject to permits", "Airport, railway station and intercity transfers"],
+    customers: "International first-time India visitors, couples, families and domestic private groups; test UK, USA, France, Germany and Italy alongside Indian metro markets.",
+    operatingFocus: "Build reliable city-to-city vehicle coverage, vetted guides and transparent desert/safari inclusions. Avoid promising wildlife sightings or unconfirmed camp standards."
+  },
+  goa: {
+    priority: "Core",
+    opportunity: "A strong fit for beach stays, short breaks, airport transfers, local experiences and complete wellness holidays. Goa recorded about 10.41 million tourist arrivals in 2024 and 10.80 million in 2025, according to state tourism reporting.",
+    products: ["3–7 day North and South Goa coast-and-culture trips", "Airport transfers from Manohar International Airport and Dabolim", "Food, heritage and village experiences", "Complete yoga and wellness holidays with accommodation included where specified", "Retreat hosting and group coordination"],
+    customers: "Domestic leisure travellers, international long-stay visitors, wellness guests and yoga teachers bringing groups; prioritise UK, Germany and other European markets for wellness partnerships.",
+    operatingFocus: "Use Alpa Viram as a real operating base only for services it can actually deliver. Confirm room inventory, programme dates, teachers, treatments and transfer arrangements before publishing availability."
+  },
+  kerala: {
+    priority: "Core",
+    opportunity: "A compelling longer-stay destination with backwaters, hill country, heritage and Ayurveda/wellness potential. Kerala recorded 22.25 million domestic visits and 738,374 foreign visits in 2024; the UK, USA and Germany were leading foreign source markets.",
+    products: ["6–10 day Kochi–Munnar–Thekkady–backwater journeys", "Private airport and intercity transfers", "Houseboat and village experiences with itemised inclusions", "Practitioner-led Ayurveda and wellness packages through verified centres"],
+    customers: "International couples, mature travellers, nature and culture travellers, and wellness seekers; UK, USA, Germany and France are useful initial market tests.",
+    operatingFocus: "Vet houseboat quality, Ayurveda credentials and treatment scope. Road times between hill, coast and backwater areas need realistic buffers."
+  },
+  kashmir: {
+    priority: "Growth",
+    opportunity: "High-value scenic holidays can support multi-day private tours and transfer revenue, especially around Srinagar, Gulmarg, Pahalgam and Sonamarg. Demand is seasonal and sensitive to changing travel conditions.",
+    products: ["5–7 day Kashmir valley private circuit", "Srinagar airport and local transfers", "Gulmarg and Pahalgam day excursions", "Houseboat and local cultural experiences where verified"],
+    customers: "Indian families, couples, small groups and international scenic-tour travellers.",
+    operatingFocus: "Use flexible cancellation and disruption terms. Recheck current advisories, road access, local permissions, weather and supplier status before taking payment."
+  },
+  ladakh: {
+    priority: "Growth",
+    opportunity: "A differentiated adventure product with longer itineraries and higher planning needs. It can attract road-trip, photography and active-travel customers, but the short operating season and altitude risks limit scale.",
+    products: ["7–12 day Leh and Ladakh acclimatisation-led journeys", "Nubra Valley and Pangong route packages", "Motorbike tours only with verified bikes, guides, permits and support", "Airport transfers and private support vehicles"],
+    customers: "Adventure travellers, experienced riders, photographers and small international groups.",
+    operatingFocus: "Never sell a high-altitude itinerary without acclimatisation, emergency planning, permit checks, suitable insurance guidance and current road-condition checks."
+  },
+  uttarakhand: {
+    priority: "Growth",
+    opportunity: "A broad product range across Rishikesh yoga, pilgrimage, nature and mountain journeys. This market can create both short breaks and longer circuit bookings.",
+    products: ["Rishikesh yoga and Ganges stays", "Haridwar–Rishikesh spiritual journeys", "Mussoorie and hill-station trips", "Guided nature and trekking packages with qualified local teams"],
+    customers: "Domestic families and pilgrimage groups, yoga travellers, international wellness visitors and soft-adventure guests.",
+    operatingFocus: "Separate spiritual, wellness and adventure products clearly. Confirm rafting season, trekking credentials, permits and mountain-road conditions."
+  },
+  "himachal-pradesh": {
+    priority: "Growth",
+    opportunity: "Strong fit for scenic road trips, family holidays, trekking and longer stays. Product differentiation should focus on slower routes and carefully chosen bases rather than generic multi-stop tours.",
+    products: ["5–9 day Shimla–Manali or Dharamshala journeys", "Private hill transfers", "Guided walks and treks with qualified teams", "Village and nature stays after property verification"],
+    customers: "Indian families, couples, young domestic travellers and international nature/adventure guests.",
+    operatingFocus: "Allow weather and traffic buffers; verify seasonal road access, trek difficulty, guide qualifications and accommodation standards."
+  },
+  "tamil-nadu": {
+    priority: "Selective",
+    opportunity: "A large domestic tourism state with strong heritage, temple, food and cultural routes. It is commercially attractive as a specialist itinerary or as part of a wider South India circuit.",
+    products: ["6–10 day Chennai–Mahabalipuram–Thanjavur–Madurai heritage circuit", "Temple and architecture guided visits", "Food and craft experiences", "Private intercity transport"],
+    customers: "Domestic cultural travellers, diaspora visitors and international visitors extending a South India trip.",
+    operatingFocus: "Build local guide coverage and culturally informed itineraries. Check temple access, dress codes, festival crowds and photography rules."
+  },
+  karnataka: {
+    priority: "Selective",
+    opportunity: "A versatile state for heritage, coffee country, food and nature. Mysuru, Hampi and Coorg can form distinct products, but distances favour separate regional itineraries.",
+    products: ["Mysuru and Hampi heritage circuit", "Coorg coffee-country escape", "Bengaluru arrival and departure transfers", "Guided architecture and food experiences"],
+    customers: "Domestic short-break travellers, international heritage visitors and nature-focused couples.",
+    operatingFocus: "Do not combine distant regions into rushed packages. Verify local transport, guide availability and authorised wildlife access."
+  },
+  "northeast-india": {
+    priority: "Selective",
+    opportunity: "High differentiation and growing interest in nature and community-led travel, but long transfers, permits and supplier depth make this a carefully curated rather than mass-market launch.",
+    products: ["7–12 day Meghalaya and Assam circuit", "Living-root bridge and waterfall guided trips", "Tea, river-island and community-hosted experiences", "Private transfers with realistic road-time allowances"],
+    customers: "Experienced domestic travellers, photographers, nature groups and international visitors seeking less-visited regions.",
+    operatingFocus: "Work with trusted local operators and community hosts. Check permits, access rules, weather, road conditions and conservation requirements route by route."
+  },
+  "andaman-islands": {
+    priority: "Selective",
+    opportunity: "An attractive island holiday with beach, diving and snorkelling potential, but ferry logistics and weather disruption make fulfilment more complex than mainland circuits.",
+    products: ["5–8 day Port Blair–Swaraj Dweep–Shaheed Dweep holiday", "Airport and port transfers", "Diving and snorkelling through certified providers", "Island stay packages with ferry segments clearly itemised"],
+    customers: "Domestic couples and families, honeymooners and international beach/nature travellers.",
+    operatingFocus: "Confirm ferry schedules, baggage rules, weather contingencies and water-activity certifications. Do not guarantee sea conditions or marine sightings."
+  },
+  varanasi: {
+    priority: "Growth",
+    opportunity: "A high-recognition cultural and spiritual city that works well as a 2–3 day standalone visit and as an extension to the Golden Triangle, Khajuraho or Buddhist circuits.",
+    products: ["2–3 day Varanasi heritage and riverfront experience", "Local guide and old-city walks", "Boat experience only when operating and safety-checked", "Varanasi–Agra–Jaipur or Buddhist-circuit extensions"],
+    customers: "International first-time visitors, cultural travellers, diaspora visitors and domestic spiritual groups.",
+    operatingFocus: "Use respectful, accurate cultural storytelling. Confirm boat operator safety, river conditions, access restrictions and ceremony schedules."
+  },
+  jaipur: {
+    priority: "Core",
+    opportunity: "A major gateway for Rajasthan and Golden Triangle itineraries, supporting sightseeing, guides, transfers and multi-night stays.",
+    products: ["1–3 day Jaipur city tours", "Amber Fort and heritage experiences", "Jaipur airport and railway station transfers", "Golden Triangle and Rajasthan circuit departures"],
+    customers: "International first-time India visitors, domestic weekend travellers, families and private groups.",
+    operatingFocus: "Offer clear half-day and full-day sightseeing options, realistic traffic allowances and verified guide/vehicle arrangements."
+  },
+  jodhpur: {
+    priority: "Core",
+    opportunity: "A strategic base for India Uncharted’s existing Rajasthan activity and a natural connector between Jaipur, Udaipur and Jaisalmer.",
+    products: ["Jodhpur heritage and blue-city sightseeing", "Mehrangarh and old-city guided visits", "Airport and railway station transfers", "Jodhpur–Jaisalmer and Jodhpur–Udaipur private journeys"],
+    customers: "International Rajasthan circuit travellers, domestic couples, families and small groups.",
+    operatingFocus: "Prioritise dependable local transport and guide quality; use Jodhpur as a service hub rather than only a one-night stop."
+  },
+  jaisalmer: {
+    priority: "Core",
+    opportunity: "A distinctive desert destination with strong potential for multi-night stays, heritage sightseeing and longer Rajasthan circuits.",
+    products: ["2–3 day Jaisalmer fort and heritage visit", "Desert experiences with clearly identified camp and activity providers", "Jaisalmer airport and railway station transfers", "Jodhpur–Jaisalmer private road journeys"],
+    customers: "International culture and photography travellers, domestic couples, families and groups.",
+    operatingFocus: "Verify camp standards, location, transport, activity inclusions and seasonal operating dates. Describe desert experiences accurately and avoid blanket claims."
+  }
+};
