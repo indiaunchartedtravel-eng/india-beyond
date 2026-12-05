@@ -466,3 +466,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
   .nav a { font-size: 14px; }
   .menu-btn { display: block; color: var(--green); }
 }
+
+@media (max-width: 650px) { .nav { top: 68px; } }
