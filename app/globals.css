@@ -385,3 +385,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .ib-login-security{display:flex;align-items:center;gap:8px;color:#7b897f;font-size:9px;border-top:1px solid #edf0eb;padding-top:17px;margin-top:24px}
 @media(max-width:1100px){.ib-kpi-grid{grid-template-columns:repeat(3,1fr)}.ib-department-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.ib-admin{grid-template-columns:1fr}.ib-sidebar{position:relative;height:auto;min-height:0;padding:15px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.ib-brand{grid-column:1/-1;padding-bottom:10px}.ib-side-label{grid-column:1/-1;padding:10px}.ib-sidebar-bottom{grid-column:1/-1;margin-top:5px}.ib-main{padding:0 15px 20px}.ib-topbar{align-items:flex-start;padding:17px 0;flex-direction:column}.ib-top-actions{flex-wrap:wrap}.ib-welcome{padding:22px}.ib-welcome h2{font-size:24px}.ib-kpi-grid{grid-template-columns:repeat(2,1fr)}.ib-department-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ib-bottom-grid{grid-template-columns:1fr}.ib-admin-footer{flex-direction:column}.ib-module-view{padding:22px;margin:20px auto}}
+
+/* AI-BOS portfolio overview */
+.ib-portfolio-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:22px 0 13px}
+.ib-portfolio-head>div>span{font-size:9px;letter-spacing:1.8px;font-weight:700;color:#9a7b4c}
+.ib-portfolio-head h2{font-family:'Playfair Display',serif;font-size:23px;font-weight:500;margin:5px 0}
+.ib-portfolio-head p{font-size:10px;line-height:1.6;color:#7b8980;margin:0;max-width:650px}
+.ib-pilot-tag{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;background:#eaf1e9;color:#315e52;border:1px solid #d8e5d8;border-radius:30px;padding:8px 11px;font-size:8px;font-weight:800;letter-spacing:.7px}
+.ib-portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.ib-business-card{min-width:0;display:grid;grid-template-columns:34px minmax(0,1fr);gap:9px;align-items:center;background:#fff;border:1px solid #e4e9e3;border-radius:9px;padding:13px}
+.ib-business-card.current{border-color:#a9c4ae;background:#f8fcf8}
+.ib-business-icon{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:#edf3ed;color:#315e52}
+.ib-business-copy{min-width:0}
+.ib-business-copy b,.ib-business-copy small{display:block}
+.ib-business-copy b{font-size:10px;line-height:1.4;color:#263d32}
+.ib-business-copy small{font-size:9px;line-height:1.4;color:#839087;margin-top:3px}
+.ib-business-status{grid-column:2;justify-self:start;font-size:8px;font-weight:800;letter-spacing:.5px;border-radius:20px;padding:4px 7px}
+.ib-business-status.live{background:#e5f2e7;color:#39734c}
+.ib-business-status.queued{background:#f1f2ef;color:#7b867e}
+@media(max-width:1100px){.ib-portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.ib-portfolio-head{align-items:flex-start;flex-direction:column}.ib-pilot-tag{white-space:normal}.ib-portfolio-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.ib-portfolio-grid{grid-template-columns:1fr}}
