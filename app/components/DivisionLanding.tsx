@@ -19,7 +19,7 @@ export default function DivisionLanding(props: DivisionLandingProps) {
       <div className="eyebrow">{props.eyebrow} · INDIA UNCHARTED</div>
       <h1>{props.title}</h1>
       <p>{props.intro}</p>
-      <div className="editorial-hero-meta"><span><MapPin size={14} style={{display:"inline",verticalAlign:"middle"}}/> Across India, where services are confirmed</span><span><Compass size={14} style={{display:"inline",verticalAlign:"middle"}}/> Tailored planning</span><span><ShieldCheck size={14} style={{display:"inline",verticalAlign:"middle"}}/> Enquiry first</span></div>
+      <div className="editorial-hero-meta"><span><MapPin size={14} style={{display:"inline",verticalAlign:"middle"}}/> India Uncharted · Travel operator</span><span><Compass size={14} style={{display:"inline",verticalAlign:"middle"}}/> Tailored planning</span><span><ShieldCheck size={14} style={{display:"inline",verticalAlign:"middle"}}/> Enquiry first</span></div>
       <Link className="search-btn editorial-cta" href={props.ctaHref}>{props.ctaLabel} <ArrowRight size={16}/></Link>
     </header>
     <section style={{...shell,paddingTop:56,paddingBottom:28}}>
@@ -58,9 +58,9 @@ export default function DivisionLanding(props: DivisionLandingProps) {
       </div>
     </section>
     <section className="editorial-final-cta" style={{maxWidth:930,margin:"0 auto 76px",padding:"42px 24px",textAlign:"center"}}>
-      <h2>Tell us what you have in mind.</h2><p>Share your dates, destination, group size and requirements. We will review the request and confirm what can be arranged before you make a payment.</p>
+      <h2>Tell us what you have in mind.</h2><p>Share your dates, destination, group size and requirements. India Uncharted reviews and coordinates your request, confirms the operating arrangements and shares the details before payment.</p>
       <Link className="search-btn" href={props.ctaHref}>{props.ctaLabel} <ArrowRight size={16}/></Link>
-      <p style={{fontSize:12,color:"#758078",marginTop:18}}>An enquiry is not a confirmed booking. Services, providers, prices and availability are confirmed in writing.</p>
+      <p style={{fontSize:12,color:"#758078",marginTop:18}}>An enquiry is not a confirmed booking. India Uncharted is your booking contact. Where a specialist local provider delivers a service, the provider and service details are disclosed and confirmed in writing.</p>
     </section>
   </main>;
 }
