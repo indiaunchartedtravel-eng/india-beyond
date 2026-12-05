@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "next/link";\nimport type { CSSProperties } from "react";
 import { ArrowRight, CheckCircle2, Compass, MapPin, ShieldCheck } from "lucide-react";
 
 type DivisionCard = { title: string; description: string; href: string; label?: string };
@@ -8,7 +8,7 @@ type DivisionLandingProps = {
   steps: { title: string; body: string }[];
 };
 
-const shell: React.CSSProperties = { maxWidth: 1180, margin: "0 auto", padding: "0 24px" };
+const shell: CSSProperties = { maxWidth: 1180, margin: "0 auto", padding: "0 24px" };
 const card: React.CSSProperties = { border: "1px solid #e3e8e3", borderRadius: 12, padding: 24, background: "#fff" };
 
 export default function DivisionLanding(props: DivisionLandingProps) {
