@@ -29,7 +29,22 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
     jaisalmer: [{title:"Rajasthan tours & holidays",description:"Include Jaisalmer and the Thar Desert in a private Rajasthan itinerary.",href:"/tours"},{title:"Pre-arranged transfers",description:"Ask about planned arrival and departure transfers in Jaisalmer.",href:"/transfers"}],
     goa: [{title:"Goa tours & holidays",description:"Explore coastal holidays and Goa as part of a wider India itinerary.",href:"/tours"},{title:"Wellness holidays in Goa",description:"Explore complete yoga and wellness programmes with accommodation included where specified.",href:"/wellness"},{title:"Host a retreat in Goa",description:"Discuss retreat venue and group arrangements in Goa.",href:"/wellness/host-a-retreat"}],
     kerala: [{title:"Kerala tours & holidays",description:"Explore backwaters, hill country, heritage and nature journeys.",href:"/tours"}],
-    kashmir: [{title:"Kashmir tours & holidays",description:"Plan a valley journey with dates and local arrangements checked in advance.",href:"/tours"},{title:"Pre-arranged transfers",description:"Ask about airport pickup and drop-off arrangements in Srinagar for a confirmed itinerary.",href:"/transfers"}]
+    kashmir: [{title:"Kashmir tours & holidays",description:"Plan a valley journey with dates and local arrangements checked in advance.",href:"/tours"},{title:"Pre-arranged transfers",description:"Ask about airport pickup and drop-off arrangements in Srinagar for a confirmed itinerary.",href:"/transfers"}],
+    delhi: [{title:"Golden Triangle and India tours",description:"Connect Delhi with Agra and Jaipur on a private North India route.",href:"/tours"},{title:"Airport and city transfers",description:"Ask about a pre-arranged Delhi airport pickup or city transfer.",href:"/transfers"}],
+    agra: [{title:"Golden Triangle and India tours",description:"Include Agra and the Taj Mahal in a Delhi–Agra–Jaipur journey.",href:"/tours"},{title:"Guided sightseeing",description:"Ask about a planned Taj Mahal and Agra Fort visit.",href:"/sightseeing"}],
+    hampi: [{title:"South India heritage tours",description:"Explore Hampi and consider a wider Karnataka heritage route.",href:"/tours"},{title:"Guided sightseeing",description:"Ask about local heritage guiding and transport arrangements.",href:"/sightseeing"}],
+    varanasi: [{title:"North India and spiritual tours",description:"Connect Varanasi with Agra, Khajuraho, Bodh Gaya or the Golden Triangle.",href:"/tours"},{title:"Guided city experiences",description:"Ask about a respectful old-city and riverfront visit.",href:"/sightseeing"}],
+    amritsar: [{title:"North India tours",description:"Add Amritsar to a Punjab and North India cultural itinerary.",href:"/tours"},{title:"Guided sightseeing",description:"Ask about heritage and food experiences.",href:"/sightseeing"}],
+    mumbai: [{title:"India tours",description:"Start or finish a western India itinerary in Mumbai.",href:"/tours"},{title:"Airport and city transfers",description:"Ask about pre-arranged airport and city transport.",href:"/transfers"}],
+    kolkata: [{title:"East India tours",description:"Connect Kolkata with Darjeeling and Northeast India.",href:"/tours"},{title:"Guided sightseeing",description:"Ask about city heritage and food experiences.",href:"/sightseeing"}],
+    ahmedabad: [{title:"Gujarat tours",description:"Plan Ahmedabad with Kutch and Gujarat heritage destinations.",href:"/tours"}],
+    khajuraho: [{title:"Central and North India tours",description:"Connect Khajuraho with Orchha and Varanasi where transport schedules allow.",href:"/tours"}],
+    "bodh-gaya": [{title:"Buddhist circuit tours",description:"Plan Bodh Gaya, Rajgir, Nalanda, Sarnath and Varanasi.",href:"/tours"}],
+    sanchi: [{title:"Central India heritage tours",description:"Add Sanchi to a Bhopal and Bhimbetka itinerary.",href:"/tours"}],
+    konark: [{title:"Odisha heritage tours",description:"Connect Konark with Puri and Bhubaneswar.",href:"/tours"}],
+    puri: [{title:"Odisha coastal and heritage tours",description:"Combine Puri, Konark and Bhubaneswar in one route.",href:"/tours"}],
+    darjeeling: [{title:"Eastern Himalayan tours",description:"Connect Darjeeling with Kalimpong and Sikkim.",href:"/tours"}],
+    sikkim: [{title:"Eastern Himalayan tours",description:"Plan a permit-aware Sikkim itinerary with realistic road and acclimatisation time.",href:"/tours"}]
   };
   const availableServices = serviceLinks[d.slug] || [];\n  const businessInsight = destinationBusinessInsights[d.slug];
   return <main className="editorial-page">
