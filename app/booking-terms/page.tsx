@@ -1,0 +1,13 @@
+import type { Metadata } from "next";
+import InfoPage from "../components/InfoPage";
+export const metadata:Metadata={title:"Booking Terms | India Uncharted",description:"Understand enquiry, quotation, confirmation, payment and supplier terms when arranging travel with India Uncharted.",alternates:{canonical:"https://indiauncharted.com/booking-terms"}};
+export default function BookingTermsPage(){return <InfoPage eyebrow="BEFORE YOU BOOK" title="Booking terms" intro="These general terms explain the enquiry-first process. The final terms for a trip or service are those stated in the written quotation and confirmation, together with the relevant supplier conditions." sections={[
+{title:"Enquiry and quotation",body:"A website enquiry is a request for information, not a reservation or contract. Quotations are prepared for the details supplied and may change if dates, group size, room category, route, inclusions, taxes or supplier availability change. A quote is valid only for the period stated in it."},
+{title:"Confirmation and payment",body:"A booking becomes confirmed only when India Uncharted sends written confirmation identifying the agreed services, dates, total price, payment schedule and applicable cancellation terms, and any required deposit or payment has been received as stated."},
+{title:"Suppliers and service delivery",body:"Accommodation, transport, guides, activities, wellness providers and other travel services may be delivered by independent suppliers. The written confirmation should identify the relevant provider and the services they are responsible for. Supplier availability and operating conditions can change."},
+{title:"Traveller responsibilities",body:"Travellers are responsible for providing accurate names and travel details, checking passport and visa requirements, arranging appropriate travel insurance, following local laws and safety instructions, and informing the team of relevant accessibility or dietary requirements before confirmation."},
+{title:"Changes and special requests",body:"Changes are subject to supplier approval, availability and any additional costs. Special requests are not guaranteed unless they are expressly confirmed in writing."},
+{title:"No guarantee of outcomes",body:"Wildlife sightings, weather, sea conditions, road access, festival schedules, activity conditions and wellness outcomes cannot be guaranteed. Where a service depends on permits or seasonal operation, this will be stated in the quotation."},
+{title:"Contact",body:"For questions about a quotation or booking, contact indiaunchartedtravel@gmail.com and refer to the enquiry or booking details supplied to you."}
+]}/>;
+}
