@@ -432,3 +432,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 /* Wellness navigation, footer and package photography refinements */
 .wellness-header nav a:hover,.wellness-footer a:hover{color:#e8d6b6}.wellness-header-cta:hover{background:#f4f5f0;border-color:#9aab9e}.wellness-package-image{background-color:#e8eee8}.wellness-detail-hero{min-height:390px;background-size:cover;background-position:center}.wellness-detail-back:focus-visible,.wellness-header a:focus-visible,.wellness-footer a:focus-visible{outline:2px solid #c6a879;outline-offset:4px}
 @media(max-width:560px){.wellness-header nav{display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;padding:8px 0 5px}.wellness-header nav a{flex:0 0 auto}.wellness-header-cta{white-space:nowrap}.wellness-footer{gap:24px 16px}}
+
+/* India Uncharted seven-division homepage */
+.divisions-section{padding-top:72px;padding-bottom:78px;background:#f8f7f2}
+.division-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.division-card{display:flex;flex-direction:column;min-height:218px;padding:25px;border:1px solid #e2e6df;border-radius:12px;background:#fff;color:var(--ink);text-decoration:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.division-card:hover{transform:translateY(-3px);border-color:#9cad9e;box-shadow:0 12px 28px rgba(25,45,43,.07)}
+.division-card span{font-size:10px;letter-spacing:1.25px;font-weight:700;color:#738176}
+.division-card h3{font-family:'Playfair Display',serif;font-size:25px;font-weight:600;margin:16px 0 9px}
+.division-card p{font-size:14px;line-height:1.7;color:#68766f;margin:0 0 20px}
+.division-card b{margin-top:auto;color:var(--green);font-size:13px}
+@media(max-width:900px){.division-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.division-grid{grid-template-columns:1fr}.division-card{min-height:185px}.divisions-section{padding-top:52px;padding-bottom:56px}}
