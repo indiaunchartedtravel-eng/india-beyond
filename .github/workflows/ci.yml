@@ -3,10 +3,12 @@ name: India Uncharted build check
 on:
   push:
     branches:
-      - india-beyond-core-work-20261201\n      - india-uncharted-brand-cleanup
+      - india-beyond-core-work-20261201
+      - india-uncharted-brand-cleanup
   pull_request:
     branches:
       - india-beyond-core-work-20261201
+      - india-uncharted-brand-cleanup
 
 jobs:
   build:
