@@ -1,4 +1,5 @@
-import Link from "next/link";\nimport type { CSSProperties } from "react";
+import Link from "next/link";
+import type { CSSProperties } from "react";
 import { ArrowRight, CheckCircle2, Compass, MapPin, ShieldCheck } from "lucide-react";
 
 type DivisionCard = { title: string; description: string; href: string; label?: string };
