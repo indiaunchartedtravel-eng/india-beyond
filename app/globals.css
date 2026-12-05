@@ -451,3 +451,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .editorial-faq-list summary{cursor:pointer;font-weight:650;color:#203a31;line-height:1.5}
 .editorial-faq-list details p{margin:12px 0 0;color:#64736b;font-size:14px;line-height:1.8}
 .editorial-faq-list summary:focus-visible{outline:2px solid #315e52;outline-offset:4px}
+
+
+/* Keep the seven-division navigation readable on laptop and tablet widths. */
+@media (max-width: 1180px) {
+  .header { padding-left: 3.5%; padding-right: 3.5%; }
+  .nav { gap: 13px; }
+  .nav a { font-size: 10.5px; }
+}
+@media (max-width: 1080px) {
+  .header { position: sticky; }
+  .nav { display: none; position: absolute; top: 82px; left: 0; right: 0; background: #fff; padding: 20px 5%; box-shadow: 0 10px 20px #0001; flex-direction: column; gap: 16px; }
+  .nav.open { display: flex; }
+  .nav a { font-size: 14px; }
+  .menu-btn { display: block; color: var(--green); }
+}
