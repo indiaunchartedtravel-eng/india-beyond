@@ -46,7 +46,8 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
     darjeeling: [{title:"Eastern Himalayan tours",description:"Connect Darjeeling with Kalimpong and Sikkim.",href:"/tours"}],
     sikkim: [{title:"Eastern Himalayan tours",description:"Plan a permit-aware Sikkim itinerary with realistic road and acclimatisation time.",href:"/tours"}]
   };
-  const availableServices = serviceLinks[d.slug] || [];\n  const businessInsight = destinationBusinessInsights[d.slug];
+  const availableServices = serviceLinks[d.slug] || [];
+  const businessInsight = destinationBusinessInsights[d.slug];
   return <main className="editorial-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/#destinations">Destinations</Link><span>/</span><span>{d.name}</span></nav>
