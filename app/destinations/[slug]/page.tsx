@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { destinations, tours } from "../../../lib/travel-data";
+import { destinations, destinationBusinessInsights, tours } from "../../../lib/travel-data";
 
 const site = "https://indiauncharted.com";
 export function generateStaticParams() { return destinations.map((d) => ({ slug: d.slug })); }
@@ -31,7 +31,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
     kerala: [{title:"Kerala tours & holidays",description:"Explore backwaters, hill country, heritage and nature journeys.",href:"/tours"}],
     kashmir: [{title:"Kashmir tours & holidays",description:"Plan a valley journey with dates and local arrangements checked in advance.",href:"/tours"},{title:"Pre-arranged transfers",description:"Ask about airport pickup and drop-off arrangements in Srinagar for a confirmed itinerary.",href:"/transfers"}]
   };
-  const availableServices = serviceLinks[d.slug] || [];
+  const availableServices = serviceLinks[d.slug] || [];\n  const businessInsight = destinationBusinessInsights[d.slug];
   return <main className="editorial-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/#destinations">Destinations</Link><span>/</span><span>{d.name}</span></nav>
@@ -41,6 +41,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
       <section><div className="eyebrow dark">EXPERIENCES TO LOOK FOR</div><h2>Highlights of {d.name}</h2><ul className="editorial-check-list">{d.highlights.map(x=><li key={x}>{x}</li>)}</ul></section>
       <section><div className="eyebrow dark">PLACES TO EXPLORE</div><h2>Where to go in {d.name}</h2><div className="editorial-place-grid">{d.places.map(p=><div key={p.name}><h3>{p.name}</h3><p>{p.detail}</p></div>)}</div></section>
       {availableServices.length>0&&<section><div className="eyebrow dark">SERVICES IN THIS DESTINATION</div><h2>Ways to explore {d.name} with India Uncharted</h2><p>These are the service areas currently associated with this destination. Exact operating arrangements, providers, prices and dates are confirmed individually before booking.</p><div className="editorial-tour-grid">{availableServices.map(service=><Link className="editorial-tour-card" href={service.href} key={service.title}><span>AVAILABLE SERVICE AREA</span><h3>{service.title}</h3><p>{service.description}</p><b>Explore service →</b></Link>)}</div></section>}
+      {businessInsight&&<section><div className="eyebrow dark">INDIA UNCHARTED · TRIP IDEAS</div><h2>How we can arrange a {d.name} holiday</h2><p>{businessInsight.opportunity}</p><h3>Trip ideas to enquire about</h3><ul className="editorial-check-list">{businessInsight.products.map(x=><li key={x}>{x}</li>)}</ul><h3>Who this destination suits</h3><p>{businessInsight.customers}</p><h3>What we check before confirming</h3><p>{businessInsight.operatingFocus}</p><p>India Uncharted plans and coordinates the booking. The exact itinerary, local delivery partners where used, inclusions, operating dates and price are confirmed in writing before booking.</p></section>}
       <section><div className="eyebrow dark">WHEN TO TRAVEL</div><h2>Best time to visit</h2><p>{d.bestTime}</p></section>
       <section><div className="eyebrow dark">TRAVEL SMART</div><h2>Practical notes before you go</h2><ul className="editorial-check-list">{d.travelNotes.map(x=><li key={x}>{x}</li>)}</ul></section>
       {related.length>0&&<section><div className="eyebrow dark">SUGGESTED ITINERARIES</div><h2>Explore {d.name} tours</h2><div className="editorial-tour-grid">{related.map(t=><Link className="editorial-tour-card" href={`/tours/${t.slug}`} key={t.slug}><span>{t.days} days · {t.category}</span><h3>{t.name}</h3><p>{t.summary}</p><b>View itinerary →</b></Link>)}</div></section>}
