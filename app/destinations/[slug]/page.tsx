@@ -20,9 +20,49 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
   const { slug } = await params;
   const d = destinations.find((item) => item.slug === slug);
   if (!d) notFound();
-  const related = tours.filter((t) => (["rajasthan","jaipur","jaisalmer","jodhpur"].includes(d.slug) && ["royal-rajasthan-discovery","golden-triangle-tour"].includes(t.slug)) || (d.slug === "kerala" && t.slug === "kerala-backwater-and-hills") || (d.slug === "goa" && t.slug === "goa-coast-and-culture") || (d.slug === "kashmir" && t.slug === "kashmir-valley-escape") || (d.slug === "ladakh" && t.slug === "ladakh-high-pass-adventure") || (d.slug === "uttarakhand" && t.slug === "rishikesh-yoga-and-ganges") || (d.slug === "varanasi" && t.slug === "varanasi-spiritual-experience") || (d.slug === "hampi" && t.slug === "hampi-heritage-trail-5-days") || (d.slug === "kollam" && t.slug === "kollam-backwaters-birding-4-days") || (d.slug === "varkala" && t.slug === "varkala-surf-yoga-coast-5-days"));
+  const relatedTourSlugs: Record<string, string[]> = {
+    rajasthan: ["royal-rajasthan-discovery","jaisalmer-desert-discovery-3-days","rajasthan-wildlife-trail-6-days","ranthambore-wildlife-escape","golden-triangle-wildlife-tour-8-days","golden-triangle-tour"],
+    jaipur: ["royal-rajasthan-discovery","golden-triangle-tour","golden-triangle-wildlife-tour-8-days","rajasthan-wildlife-trail-6-days"],
+    jodhpur: ["royal-rajasthan-discovery"],
+    jaisalmer: ["royal-rajasthan-discovery","jaisalmer-desert-discovery-3-days"],
+    kerala: ["kerala-backwater-and-hills","kollam-backwaters-birding-4-days","varkala-surf-yoga-coast-5-days"],
+    goa: ["goa-coast-and-culture"],
+    kashmir: ["kashmir-valley-escape"],
+    ladakh: ["ladakh-high-pass-adventure"],
+    uttarakhand: ["rishikesh-yoga-and-ganges"],
+    "himachal-pradesh": [],
+    "tamil-nadu": [],
+    karnataka: ["hampi-heritage-trail-5-days"],
+    "northeast-india": [],
+    "andaman-islands": [],
+    delhi: ["golden-triangle-tour","golden-triangle-wildlife-tour-8-days","golden-triangle-khajuraho-varanasi-10-days"],
+    agra: ["golden-triangle-tour","golden-triangle-wildlife-tour-8-days","golden-triangle-khajuraho-varanasi-10-days"],
+    hampi: ["hampi-heritage-trail-5-days"],
+    varanasi: ["varanasi-spiritual-experience","golden-triangle-khajuraho-varanasi-10-days"],
+    "khajuraho": ["golden-triangle-khajuraho-varanasi-10-days"],
+    "bodh-gaya": [],
+    sanchi: [],
+    konark: [],
+    puri: [],
+    amritsar: [],
+    mumbai: [],
+    kolkata: [],
+    ahmedabad: [],
+    darjeeling: [],
+    sikkim: [],
+    kollam: ["kollam-backwaters-birding-4-days"],
+    varkala: ["varkala-surf-yoga-coast-5-days","kollam-backwaters-birding-4-days"]
+  };
+  const related = tours.filter((t) => (relatedTourSlugs[d.slug] || []).includes(t.slug));
   const jsonLd = { "@context": "https://schema.org", "@type": "TouristDestination", name: d.name, description: d.intro, touristType: d.idealFor, url: `${site}/destinations/${d.slug}` };
   const serviceLinks: Record<string, { title: string; description: string; href: string }[]> = {
+    ladakh: [{title:"India tours & holidays",description:"Plan a high-altitude Ladakh route with acclimatisation and permits checked before confirmation.",href:"/tours"},{title:"Bike Tours India",description:"Ask about a supported Ladakh motorcycle journey with verified vehicles, permits and road support.",href:"/bike-tours"},{title:"Airport Transfers & Transport",description:"Enquire about pre-arranged Leh airport and local transport for your confirmed route.",href:"/transfers"}],
+    uttarakhand: [{title:"India tours & holidays",description:"Explore Rishikesh, Haridwar and Himalayan routes with a practical travel plan.",href:"/tours"},{title:"Yoga & wellness holidays",description:"Explore yoga-led stays and complete wellness programmes with schedules confirmed in writing.",href:"/wellness"},{title:"Sightseeing & Local Experiences",description:"Ask about guided heritage, riverfront and nature experiences with local arrangements checked in advance.",href:"/sightseeing"}],
+    "himachal-pradesh": [{title:"India tours & holidays",description:"Plan a Himachal road journey with realistic hill-road travel times and seasonal checks.",href:"/tours"},{title:"Bike Tours India",description:"Enquire about motorcycle routes only after vehicle, guide, support and road conditions are verified.",href:"/bike-tours"},{title:"Airport Transfers & Transport",description:"Ask about pre-arranged transfers from practical regional gateways.",href:"/transfers"}],
+    "tamil-nadu": [{title:"India tours & holidays",description:"Connect Chennai, Mahabalipuram, Thanjavur and Madurai in a heritage-focused itinerary.",href:"/tours"},{title:"Sightseeing & Local Experiences",description:"Ask about temple, architecture, food and cultural visits with local providers checked before confirmation.",href:"/sightseeing"},{title:"Airport Transfers & Transport",description:"Enquire about pre-arranged airport, station and intercity transport.",href:"/transfers"}],
+    karnataka: [{title:"India tours & holidays",description:"Explore Karnataka heritage routes including Hampi, Badami, Aihole and Pattadakal.",href:"/tours"},{title:"Sightseeing & Local Experiences",description:"Ask about local heritage guiding and cultural experiences.",href:"/sightseeing"},{title:"Airport Transfers & Transport",description:"Enquire about pre-arranged transfers from regional gateways.",href:"/transfers"}],
+    "northeast-india": [{title:"India tours & holidays",description:"Plan a slower Northeast India circuit with permits, road times and local partners checked route by route.",href:"/tours"},{title:"Sightseeing & Local Experiences",description:"Enquire about community-hosted, nature and cultural experiences with local permissions confirmed.",href:"/sightseeing"},{title:"Airport Transfers & Transport",description:"Ask about pre-arranged regional airport and road transfers.",href:"/transfers"}],
+    "andaman-islands": [{title:"India tours & holidays",description:"Plan an island stay with ferry segments and weather contingencies clearly confirmed.",href:"/tours"},{title:"Sightseeing & Local Experiences",description:"Ask about certified marine and island experiences, subject to operator and sea conditions.",href:"/sightseeing"},{title:"Airport Transfers & Transport",description:"Enquire about pre-arranged airport, port and hotel transfers.",href:"/transfers"}],
     rajasthan: [{title:"Rajasthan tours & holidays",description:"Explore private Rajasthan routes linking historic cities and desert landscapes.",href:"/tours"}],
     jaipur: [{title:"Rajasthan tours & holidays",description:"Include Jaipur in a wider Rajasthan or Golden Triangle itinerary.",href:"/tours"},{title:"Sightseeing & local experiences",description:"Explore Amber Fort, Hawa Mahal, City Palace and Jaipur’s historic markets. Local guide arrangements are confirmed on enquiry.",href:"/sightseeing"}],
     jodhpur: [{title:"Rajasthan tours & holidays",description:"Add Jodhpur to a private Rajasthan route.",href:"/tours"},{title:"Airport Transfers & Transport",description:"Ask about airport, railway station and hotel pickup or drop-off in Jodhpur.",href:"/transfers"}],
