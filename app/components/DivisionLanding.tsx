@@ -47,6 +47,16 @@ export default function DivisionLanding(props: DivisionLandingProps) {
         {props.steps.map((step,i)=><article key={step.title} style={card}><div className="eyebrow dark">0{i+1}</div><h3 style={{fontSize:19,margin:"10px 0"}}>{step.title}</h3><p style={{fontSize:14,lineHeight:1.75,color:"#64736b"}}>{step.body}</p></article>)}
       </div>
     </section>
+    <section style={{...shell,paddingTop:12,paddingBottom:54}}>
+      <div className="eyebrow dark">COMMON QUESTIONS</div>
+      <h2 style={{fontSize:"clamp(27px,4vw,40px)",margin:"12px 0 24px"}}>Before you send an enquiry</h2>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:18}}>
+        <article style={card}><h3 style={{fontSize:18,marginTop:0}}>Are dates and services guaranteed?</h3><p style={{fontSize:14,lineHeight:1.75,color:"#64736b"}}>No. An enquiry helps us check the request. Dates, operating partners, services and availability are confirmed in writing before a booking is accepted.</p></article>
+        <article style={card}><h3 style={{fontSize:18,marginTop:0}}>How is the price calculated?</h3><p style={{fontSize:14,lineHeight:1.75,color:"#64736b"}}>The quote depends on your dates, group size, requested service, inclusions and provider costs. We share the total and what it covers before you decide.</p></article>
+        <article style={card}><h3 style={{fontSize:18,marginTop:0}}>What should I include in my enquiry?</h3><p style={{fontSize:14,lineHeight:1.75,color:"#64736b"}}>Share your preferred dates, destination, number of people, budget range and any important requirements. More detail helps us check suitable options.</p></article>
+        <article style={card}><h3 style={{fontSize:18,marginTop:0}}>When is my booking confirmed?</h3><p style={{fontSize:14,lineHeight:1.75,color:"#64736b"}}>Only after the service details, provider, availability, price, payment schedule and cancellation terms have been agreed and confirmation has been issued.</p></article>
+      </div>
+    </section>
     <section className="editorial-final-cta" style={{maxWidth:930,margin:"0 auto 76px",padding:"42px 24px",textAlign:"center"}}>
       <h2>Tell us what you have in mind.</h2><p>Share your dates, destination, group size and requirements. We will review the request and confirm what can be arranged before you make a payment.</p>
       <Link className="search-btn" href={props.ctaHref}>{props.ctaLabel} <ArrowRight size={16}/></Link>
