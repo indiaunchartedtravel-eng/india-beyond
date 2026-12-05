@@ -1,0 +1,12 @@
+import type { Metadata } from "next";
+import InfoPage from "../components/InfoPage";
+export const metadata:Metadata={title:"Cancellation & Changes Policy | India Uncharted",description:"Understand how cancellation, amendments and refunds are handled for travel services arranged through India Uncharted.",alternates:{canonical:"https://indiauncharted.com/cancellation-policy"}};
+export default function CancellationPolicyPage(){return <InfoPage eyebrow="CHANGES & CANCELLATIONS" title="Cancellation policy" intro="Cancellation and amendment charges vary by hotel, transport operator, guide, activity provider, retreat centre and travel date. The exact policy for your booking will be provided in writing before confirmation." sections={[
+{title:"The confirmed booking policy applies",body:"The cancellation and amendment conditions stated in your written quotation or booking confirmation take priority for the services included in that booking. Please read them carefully before making payment."},
+{title:"Requesting a cancellation",body:"Send a written cancellation request to indiaunchartedtravel@gmail.com, quoting your booking reference and traveller name. The effective cancellation date is determined by the terms in your confirmation and the supplier's applicable rules."},
+{title:"Amendments",body:"Date, passenger, room, route and service changes are subject to availability and supplier approval. Changes may result in additional charges, fare differences or cancellation penalties."},
+{title:"Refunds",body:"Any refund due is calculated under the confirmed booking terms and the supplier's applicable policy. Processing time may depend on the supplier and payment provider. Non-refundable services, deposits or charges will be identified in the written terms where applicable."},
+{title:"Supplier or operational changes",body:"Weather, road closures, permit restrictions, safety concerns and other events may affect a service. India Uncharted will communicate material changes and discuss reasonable alternatives where available, subject to the supplier terms."},
+{title:"Before you pay",body:"Ask for the cancellation deadlines, refund conditions, amendment charges and any non-refundable components to be stated clearly in your written quotation before making payment."}
+]}/>;
+}
