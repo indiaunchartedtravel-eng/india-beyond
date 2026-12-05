@@ -25,8 +25,15 @@ function config() {
   if (!url || !key) throw new Error("Database connection is not configured on the server.");
   return { url, key };
 }
+function privateJson(body: unknown, init: ResponseInit = {}) {
+  return NextResponse.json(body, {
+    ...init,
+    headers: { ...init.headers, "Cache-Control": "no-store, max-age=0" },
+  });
+}
+
 function responseError(message: string, status = 400) {
-  return NextResponse.json({ error: message }, { status });
+  return privateJson({ error: message }, { status });
 }
 
 const MAX_BODY_BYTES = 64 * 1024;
@@ -183,7 +190,7 @@ export async function GET(request: Request) {
     const table = new URL(request.url).searchParams.get("table") || "";
     if (!fields[table]) return responseError("Unknown CRM module.");
     const rows = await supabase(table + "?select=*&order=created_at.desc&limit=100");
-    return NextResponse.json({ rows });
+    return privateJson({ rows });
   } catch {
     return responseError("Unable to load records. Check the database connection and try again.", 503);
   }
@@ -212,7 +219,7 @@ export async function POST(request: Request) {
       headers: { Prefer: "return=representation" },
       body: JSON.stringify(record),
     });
-    return NextResponse.json({ row: rows?.[0] ?? null }, { status: 201 });
+    return privateJson({ row: rows?.[0] ?? null }, { status: 201 });
   } catch (error) {
     return responseError(error instanceof RequestBodyError ? error.message : "Unable to create record. Check the submitted fields and database connection.", error instanceof RequestBodyError ? error.status : 400);
   }
@@ -238,7 +245,7 @@ export async function PATCH(request: Request) {
       body: JSON.stringify(record),
     });
     if (!rows?.length) return responseError("Record not found.", 404);
-    return NextResponse.json({ row: rows[0] });
+    return privateJson({ row: rows[0] });
   } catch (error) {
     return responseError(error instanceof RequestBodyError ? error.message : "Unable to update record. Check the submitted fields and database connection.", error instanceof RequestBodyError ? error.status : 400);
   }
@@ -259,7 +266,7 @@ export async function DELETE(request: Request) {
       headers: { Prefer: "return=representation" },
     });
     if (!rows?.length) return responseError("Record not found.", 404);
-    return NextResponse.json({ deleted: true });
+    return privateJson({ deleted: true });
   } catch (error) {
     return responseError(error instanceof RequestBodyError ? error.message : "Unable to delete record. Check the database connection and try again.", error instanceof RequestBodyError ? error.status : 400);
   }
