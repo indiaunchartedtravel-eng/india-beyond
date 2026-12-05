@@ -45,7 +45,7 @@ const detailedDays=(p:Package)=>Array.from({length:p.days},(_,i)=>{
 });
 const packageFaqs=(p:Package)=>[
   {q:'Can I customise this package?',a:'Yes. Tell us your preferred dates, pace, accommodation level and interests. We will confirm what can be adjusted and provide a revised quote.'},
-  {q:'Is the displayed price final?',a:'No. This is an indicative starting price per person for planning. The final quote depends on travel dates, group size, accommodation, availability, taxes and confirmed inclusions.'},
+  {q:'Is the displayed price final?',a:'No. Package prices are currently provided on request. We confirm the total price in a written quotation after checking your travel dates, group size, accommodation, supplier availability, taxes and inclusions.'},
   {q:'Are flights included?',a:'International and domestic flights are not included unless they are specifically listed in your written quotation.'},
   {q:'When is this trip available?',a:'Travel dates are request-based at this stage. We confirm supplier availability, seasonal conditions and any required permits before accepting a booking.'},
   {q:'Can I book as a solo traveller?',a:'You can enquire as a solo traveller. A single-room supplement or minimum group charge may apply and will be shown in the quotation.'},
