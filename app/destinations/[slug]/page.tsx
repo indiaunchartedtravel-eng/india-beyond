@@ -44,7 +44,9 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
     konark: [{title:"Odisha heritage tours",description:"Connect Konark with Puri and Bhubaneswar.",href:"/tours"}],
     puri: [{title:"Odisha coastal and heritage tours",description:"Combine Puri, Konark and Bhubaneswar in one route.",href:"/tours"}],
     darjeeling: [{title:"Eastern Himalayan tours",description:"Connect Darjeeling with Kalimpong and Sikkim.",href:"/tours"}],
-    sikkim: [{title:"Eastern Himalayan tours",description:"Plan a permit-aware Sikkim itinerary with realistic road and acclimatisation time.",href:"/tours"}]
+    sikkim: [{title:"Eastern Himalayan tours",description:"Plan a permit-aware Sikkim itinerary with realistic road and acclimatisation time.",href:"/tours"}],
+    kollam: [{title:"Kollam nature and backwater holidays",description:"Ask India Uncharted to arrange birdwatching, Munroe Island canoeing, Ashtamudi cruises and local nature experiences.",href:"/tours"},{title:"Mangrove kayaking and water experiences",description:"Explore guided paddling and backwater activities with a confirmed local provider.",href:"/experiences"},{title:"Kerala transfers",description:"Arrange a private transfer for a Kollam and South Kerala itinerary.",href:"/transfers"}],
+    varkala: [{title:"Varkala beach and surf holidays",description:"Plan a coastal break with surf lessons arranged through a vetted, accredited surf provider.",href:"/tours"},{title:"Yoga and wellness holidays",description:"Explore complete wellness stays and retreat arrangements in Kerala.",href:"/wellness"},{title:"Kollam backwater extensions",description:"Add Munroe Island, birdwatching and mangrove kayaking to a Varkala stay.",href:"/destinations/kollam"}]
   };
   const availableServices = serviceLinks[d.slug] || [];
   const businessInsight = destinationBusinessInsights[d.slug];
