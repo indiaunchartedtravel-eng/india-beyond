@@ -332,3 +332,29 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .wellness-photo-gallery{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:12px;padding:28px 7%;background:#f7f6f1}
 .wellness-photo-gallery img{display:block;width:100%;height:230px;object-fit:cover;border-radius:6px}
 @media(max-width:600px){.wellness-photo-gallery{grid-template-columns:1fr 1fr;padding:18px 6%;gap:9px}.wellness-photo-gallery img{height:150px}.wellness-photo-gallery img:first-child{grid-column:1/-1;height:190px}}
+
+
+/* One consistent navigation and footer across every India Beyond route */
+.site-header{min-height:78px;padding:0 6.5%;display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fff;position:sticky;top:0;z-index:100;border-bottom:1px solid #e8ece7;box-shadow:0 3px 16px rgba(20,45,36,.045)}
+.site-brand{display:flex;align-items:center;gap:10px;color:#244c43;text-decoration:none;font-size:16px;font-weight:700;letter-spacing:1.25px;white-space:nowrap;line-height:1}
+.site-brand b{font-weight:400}.site-brand small{display:block;font-size:8px;letter-spacing:2px;color:#89958e;margin-top:6px}
+.site-brand-icon{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:#e9eee8;color:#244c43}
+.site-nav{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.45vw,24px)}
+.site-nav a,.site-contact{color:#52635b;text-decoration:none;font-size:11px;font-weight:600;white-space:nowrap}
+.site-nav a:hover,.site-contact:hover{color:#a47c42}
+.site-header-actions{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.site-host-cta{display:inline-flex;align-items:center;gap:7px;padding:11px 13px;border:1px solid #c8d1ca;border-radius:4px;color:#244c43;text-decoration:none;font-size:11px;font-weight:700}
+.site-mobile-host,.site-menu-toggle{display:none}
+.site-footer{background:#172e29;color:#eef3ee;padding:48px 8% 20px}
+.site-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:38px;padding-bottom:35px}
+.site-footer-grid>div{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.site-footer-grid>div>b{font-size:11px;color:#e8d6b6;margin-bottom:3px}
+.site-footer-grid a{font-size:11px;color:#c6d2ca;text-decoration:none}
+.site-footer-grid a:hover{color:#fff}
+.site-footer-about p{max-width:280px;color:#bdc9c1;font-size:11px;line-height:1.8;margin:4px 0}
+.site-footer-brand{display:flex;align-items:center;gap:8px;color:#fff!important;font-size:15px!important;font-weight:700;letter-spacing:1px}
+.site-footer-brand b{font-weight:400}
+.site-footer-bottom{border-top:1px solid #ffffff24;padding-top:16px;display:flex;justify-content:space-between;gap:16px;color:#aebdb4;font-size:9px}
+.editorial-hero{background-position:center;background-size:cover;background-repeat:no-repeat}
+@media(max-width:1050px){.site-header{padding:0 4%;gap:14px}.site-nav{gap:11px}.site-nav a{font-size:10px}.site-header-actions{gap:8px}.site-host-cta{font-size:10px;padding:9px}}
+@media(max-width:760px){.site-header{min-height:68px;padding:0 5%;gap:10px}.site-brand{font-size:14px}.site-brand-icon{width:35px;height:35px}.site-nav{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;padding:18px 6% 22px;box-shadow:0 12px 22px rgba(0,0,0,.1);align-items:stretch;flex-direction:column;gap:0}.site-nav.is-open{display:flex}.site-nav a{font-size:14px;padding:12px 0;border-bottom:1px solid #edf0eb}.site-mobile-host{display:flex!important;align-items:center;gap:8px;color:#244c43!important;font-weight:700!important}.site-contact,.site-host-cta{display:none}.site-menu-toggle{display:grid;place-items:center;width:40px;height:40px;border:0;background:transparent;color:#244c43}.site-footer{padding:38px 6% 18px}.site-footer-grid{grid-template-columns:1fr 1fr;gap:28px 18px}.site-footer-about{grid-column:1/-1}.site-footer-bottom{flex-direction:column;line-height:1.6}}
