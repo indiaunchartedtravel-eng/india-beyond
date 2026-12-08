@@ -3,7 +3,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { destinations, tours } from "../../../lib/travel-data";
 
-const site = "https://india-beyond.vercel.app";
+const destinationImages: Record<string, string> = {
+  rajasthan: "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1800&q=88",
+  kerala: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1800&q=88",
+  goa: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1800&q=88",
+  kashmir: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1800&q=88",
+  ladakh: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=88",
+  uttarakhand: "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1800&q=88",
+  "himachal-pradesh": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=88",
+  "tamil-nadu": "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1800&q=88",
+  karnataka: "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1800&q=88",
+};
+const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://india-beyond-new.vercel.app').replace(/\/$/, '');
 export function generateStaticParams() { return destinations.map((d) => ({ slug: d.slug })); }
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const d = destinations.find((item) => item.slug === params.slug);
@@ -23,7 +34,7 @@ export default function DestinationPage({ params }: { params: { slug: string } }
   return <main className="editorial-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/#destinations">Destinations</Link><span>/</span><span>{d.name}</span></nav>
-    <header className="editorial-hero"><div className="eyebrow">DESTINATION GUIDE · {d.region.toUpperCase()}</div><h1>Discover {d.name}</h1><p>{d.intro}</p><div className="editorial-hero-meta"><span>Suggested time: {d.suggestedDays}</span><span>Best time: {d.bestTime}</span></div><a className="search-btn editorial-cta" href={`/?destination=${encodeURIComponent(d.name)}#enquiry`}>Plan a {d.name} trip <span>→</span></a></header>
+    <header className="editorial-hero" style={{backgroundImage: "linear-gradient(90deg,rgba(15,39,33,.88),rgba(15,39,33,.38)),url(" + (destinationImages[d.slug] || destinationImages.rajasthan) + ")"}}><div className="eyebrow">DESTINATION GUIDE · {d.region.toUpperCase()}</div><h1>Discover {d.name}</h1><p>{d.intro}</p><div className="editorial-hero-meta"><span>Suggested time: {d.suggestedDays}</span><span>Best time: {d.bestTime}</span></div><a className="search-btn editorial-cta" href={`/?destination=${encodeURIComponent(d.name)}#enquiry`}>Plan a {d.name} trip <span>→</span></a></header>
     <div className="editorial-layout"><article className="editorial-content">
       <section><div className="eyebrow dark">WHY VISIT</div><h2>A region with many ways to travel</h2><p>{d.intro}</p><div className="editorial-chip-list">{d.idealFor.map(x=><span key={x}>{x}</span>)}</div></section>
       <section><div className="eyebrow dark">EXPERIENCES TO LOOK FOR</div><h2>Highlights of {d.name}</h2><ul className="editorial-check-list">{d.highlights.map(x=><li key={x}>{x}</li>)}</ul></section>

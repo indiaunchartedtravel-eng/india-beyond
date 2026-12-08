@@ -4,7 +4,14 @@ import { notFound } from "next/navigation";
 import { tours } from "../../../lib/travel-data";
 import TourRouteMap from "../../components/tour-route-map";
 
-const site = "https://india-beyond.vercel.app";
+const tourImages: Record<string, string> = {
+  "Culture & Heritage": "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1800&q=88",
+  "Nature & Relaxation": "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1800&q=88",
+  "Beach & Culture": "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1800&q=88",
+  Adventure: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=88",
+  Wildlife: "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=1800&q=88",
+};
+const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://india-beyond-new.vercel.app').replace(/\/$/, '');
 const money = (n:number) => n > 0 ? "₹" + n.toLocaleString("en-IN") : "Price on request";
 export function generateStaticParams() { return tours.map((t) => ({ slug: t.slug })); }
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
@@ -24,7 +31,7 @@ export default function TourPage({ params }: { params: { slug: string } }) {
   return <main className="editorial-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/>
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/#packages">Tours</Link><span>/</span><span>{t.name}</span></nav>
-    <header className="editorial-hero tour-editorial-hero"><div className="eyebrow">INDIA BEYOND · {t.category.toUpperCase()}</div><h1>{t.name}</h1><p>{t.summary}</p><div className="editorial-hero-meta"><span>{t.days} days / {t.days-1} nights</span><span>{t.region}</span><span>Private or small group, subject to confirmation</span></div><div className="tour-hero-price"><small>PRICE ON REQUEST</small><strong>{money(t.priceFrom)}</strong><span>Planning guide only · request a date-specific quote</span></div><a className="search-btn editorial-cta" href={`/?destination=${encodeURIComponent(t.region)}&package=${encodeURIComponent(t.name)}#enquiry`}>Request this tour <span>→</span></a></header>
+    <header className="editorial-hero tour-editorial-hero" style={{backgroundImage: "linear-gradient(90deg,rgba(15,39,33,.9),rgba(15,39,33,.42)),url(" + (tourImages[t.category] || tourImages["Culture & Heritage"]) + ")"}}><div className="eyebrow">INDIA BEYOND · {t.category.toUpperCase()}</div><h1>{t.name}</h1><p>{t.summary}</p><div className="editorial-hero-meta"><span>{t.days} days / {t.days-1} nights</span><span>{t.region}</span><span>Private or small group, subject to confirmation</span></div><div className="tour-hero-price"><small>PRICE ON REQUEST</small><strong>{money(t.priceFrom)}</strong><span>Planning guide only · request a date-specific quote</span></div><a className="search-btn editorial-cta" href={`/?destination=${encodeURIComponent(t.region)}&package=${encodeURIComponent(t.name)}#enquiry`}>Request this tour <span>→</span></a></header>
     <div className="editorial-layout"><article className="editorial-content">
       <section><div className="eyebrow dark">AT A GLANCE</div><h2>Who this journey is for</h2><div className="editorial-chip-list">{t.bestFor.map(x=><span key={x}>{x}</span>)}</div><h2>Trip highlights</h2><ul className="editorial-check-list">{t.highlights.map(x=><li key={x}>{x}</li>)}</ul></section>
       <section><div className="eyebrow dark">EXPLORE THE ROUTE</div><h2>Your journey on the map</h2><TourRouteMap stops={t.region.split("·").map((stop) => stop.trim()).filter(Boolean)} /><p className="route-map-note">Route overview is indicative. Final stop order, overnight stays and road connections are confirmed in your personalised itinerary.</p></section>

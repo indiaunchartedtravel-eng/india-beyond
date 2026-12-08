@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Clock3 } from 'lucide-react';
 import { blogPosts, getBlogPost } from '../blog-data';
 
+const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://india-beyond-new.vercel.app').replace(/\/$/, '');
+
 type Props = { params: { slug: string } };
 
 export function generateStaticParams() {
@@ -22,7 +24,7 @@ export function generateMetadata({ params }: Props): Metadata {
       title: post.title,
       description: post.excerpt,
       type: 'article',
-      url: `https://india-beyond.vercel.app/blog/${post.slug}`,
+      url: `${site}/blog/${post.slug}`,
       images: [{ url: post.image, alt: post.title }]
     }
   };
@@ -32,7 +34,7 @@ export default function BlogArticle({ params }: Props) {
   const post = getBlogPost(params.slug);
   if (!post) notFound();
   const related = blogPosts.filter((item) => item.slug !== post.slug && item.category !== post.category).slice(0, 3);
-  const articleUrl = `https://india-beyond.vercel.app/blog/${post.slug}`;
+  const articleUrl = `${site}/blog/${post.slug}`;
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -40,10 +42,9 @@ export default function BlogArticle({ params }: Props) {
     description: post.excerpt,
     image: post.image,
     datePublished: post.published,
-    dateModified: post.published,
     mainEntityOfPage: articleUrl,
     author: { '@type': 'Organization', name: 'India Beyond' },
-    publisher: { '@type': 'Organization', name: 'India Beyond', url: 'https://india-beyond.vercel.app' }
+    publisher: { '@type': 'Organization', name: 'India Beyond', url: 'https://india-beyond-new.vercel.app' }
   };
   return (
     <main className="blog-article-page">
@@ -78,7 +79,7 @@ export default function BlogArticle({ params }: Props) {
           <div className="article-related"><b>More from the journal</b>{related.map((item) => <Link key={item.slug} href={`/blog/${item.slug}`}>{item.title}<ArrowRight size={13}/></Link>)}</div>
         </aside>
       </div>
-      <footer className="blog-footer"><Link href="/">India Beyond</Link><Link href="/blog">More travel guides</Link></footer>
+      
     </main>
   );
 }

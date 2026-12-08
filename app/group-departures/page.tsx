@@ -5,11 +5,11 @@ import { ArrowRight, CalendarDays, CheckCircle2, Clock3, MapPin, Users } from "l
 export const metadata: Metadata = {
   title: "India Group Tours & Fixed Departures 2027 | India Beyond",
   description: "Explore planned small-group India tours for 2027, including Rajasthan, the Golden Triangle, Kerala, Kashmir and wildlife journeys. Register your interest for dates and prices.",
-  alternates: { canonical: "https://india-beyond.vercel.app/group-departures" },
+  alternates: { canonical: "/group-departures" },
   openGraph: {
     title: "India Group Tours & Fixed Departures 2027 | India Beyond",
     description: "Join a small-group journey through India in 2027. Register your interest in upcoming fixed departures.",
-    url: "https://india-beyond.vercel.app/group-departures",
+    url: "/group-departures",
     type: "website",
   },
 };
@@ -25,7 +25,7 @@ const journeys = [
 
 export default function GroupDeparturesPage() {
   return <main className="group-page">
-    <section className="group-hero">
+    <section className="group-hero" style={{backgroundImage: "linear-gradient(90deg,rgba(13,35,30,.88),rgba(13,35,30,.38)),url(https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=2000&q=88)", backgroundPosition:"center", backgroundSize:"cover"}}>
       <div className="group-hero-inner">
         <div className="eyebrow">TRAVEL TOGETHER · INDIA 2027</div>
         <h1>Group journeys through India, made meaningful.</h1>
