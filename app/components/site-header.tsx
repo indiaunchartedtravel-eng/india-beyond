@@ -5,7 +5,7 @@ import { useState } from "react";
 import { ArrowRight, Compass, Menu, X } from "lucide-react";
 
 const links = [
-  { href: "/#destinations", label: "Destinations" },
+  { href: "/destinations/india", label: "Destinations" },
   { href: "/#packages", label: "Tours & retreats" },
   { href: "/experiences", label: "Experiences" },
   { href: "/group-departures", label: "Group tours" },
