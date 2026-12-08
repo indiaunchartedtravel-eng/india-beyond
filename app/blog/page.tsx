@@ -44,7 +44,7 @@ export default function BlogIndex() {
         </div>
       </section>
       <section className="blog-bottom-cta"><div><span className="eyebrow dark">READY TO START PLANNING?</span><h2>Turn inspiration into your India itinerary.</h2><p>Tell us where you would like to go, when you plan to travel and what you want to experience.</p></div><Link href="/#enquiry">Plan your trip <ArrowRight size={16}/></Link></section>
-      <footer className="blog-footer"><Link href="/">India Beyond</Link><span>Private tours · Local experiences · Wellness journeys</span></footer>
+      
     </main>
   );
 }
