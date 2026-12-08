@@ -104,6 +104,12 @@ export async function POST(request: Request) {
   // Honeypot submissions receive a neutral success response without being stored.
   if (clean(body.website)) return NextResponse.json({ ok: true });
 
+  const additionalDetails = [
+    clean(body.message, 3000),
+    body.children ? "Children: " + clean(body.children, 20) : "",
+    body.hotel ? "Accommodation preference: " + clean(body.hotel, 80) : "",
+  ].filter(Boolean).join("\n\n");
+
   const enquiry = {
     contact_name: clean(body.name, 120),
     email: clean(body.email, 180).toLowerCase() || null,
@@ -117,7 +123,7 @@ export async function POST(request: Request) {
     travellers: clean(body.travellers, 30) || null,
     budget: clean(body.budget, 80) || null,
     interest: clean(body.interests, 500) || null,
-    message: clean(body.message, 3000) || null,
+    message: clean(additionalDetails, 3000) || null,
     source: "website",
     status: "new",
   };
