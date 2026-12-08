@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import WellnessFooter from "./WellnessFooter";
-import WellnessHeader from "./WellnessHeader";
 
 export const metadata: Metadata = {
   title: "Yoga, Ayurveda & Wellness Retreats Across India",
@@ -18,5 +16,5 @@ export const metadata: Metadata = {
 };
 
 export default function WellnessLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <><WellnessHeader />{children}<WellnessFooter /></>;
+  return <>{children}</>;
 }
