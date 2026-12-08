@@ -56,10 +56,7 @@ export default function HostARetreatPage() {
   }
 
   return <main style={{ background: "#f8f7f2", color: "#1b332d", minHeight: "100vh" }}>
-    <header style={{ background: "#fff", borderBottom: "1px solid #e6e8e1", padding: "18px 6%", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
-      <Link href="/" style={{ color: "#244c43", textDecoration: "none", fontWeight: 700, letterSpacing: 1.2 }}>INDIA BEYOND <span style={{ fontWeight: 400 }}>· WELLNESS</span></Link>
-      <Link href="/" style={{ color: "#52635b", textDecoration: "none", fontSize: 13 }}> <ArrowLeft size={14} style={{ verticalAlign: "middle" }}/> Back to India Beyond</Link>
-    </header>
+    
     <section style={{ background: "linear-gradient(110deg,rgba(16,43,36,.91),rgba(22,56,46,.72)),url('https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=2000&q=85') center/cover", color: "#fff", padding: "90px 7% 84px" }}>
       <div style={{ maxWidth: 850, margin: "0 auto" }}>
         <div style={{ color: "#e5c99b", letterSpacing: 2.2, fontSize: 11, fontWeight: 700 }}>WELLNESS & RETREAT EXPERIENCES · INDIA</div>
@@ -67,6 +64,10 @@ export default function HostARetreatPage() {
         <p style={{ maxWidth: 650, color: "#e7eee9", fontSize: 17, lineHeight: 1.8 }}>A welcoming India-wide planning service for yoga teachers, meditation guides and wellness organisers who want to bring their own group together. Share your preferred destination and we’ll help you explore the stay and arrangements for your retreat.</p>
         <a href="#retreat-enquiry" style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "#e5c99b", color: "#1c392f", padding: "14px 20px", borderRadius: 5, textDecoration: "none", fontWeight: 700, marginTop: 14 }}>Discuss your retreat <ArrowRight size={17}/></a>
       </div>
+    </section><section className="wellness-photo-gallery" aria-label="Retreat experiences in India">
+      <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=85" alt="Yoga and meditation in a peaceful retreat setting" />
+      <img src="https://images.unsplash.com/photo-1540555700478-4be289fbeeef?auto=format&fit=crop&w=900&q=85" alt="Calm wellness spa and treatment setting" />
+      <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=85" alt="Coastal retreat landscape in India" />
     </section>
     <section style={{ maxWidth: 1100, margin: "0 auto", padding: "64px 24px" }}>
       <div style={{ textAlign: "center", maxWidth: 760, margin: "0 auto 36px" }}>
