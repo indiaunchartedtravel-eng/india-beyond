@@ -12,7 +12,7 @@ const destinationImages: Record<string, string> = {
   uttarakhand: "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1800&q=88",
   "himachal-pradesh": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=88",
   "tamil-nadu": "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1800&q=88",
-  karnataka: "https://images.unsplash.com/photo-1606293926075-69a00dbbade85?auto=format&fit=crop&w=1800&q=88",
+  karnataka: "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1800&q=88",
 };
 const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://india-beyond-new.vercel.app').replace(/\/$/, '');
 export function generateStaticParams() { return destinations.map((d) => ({ slug: d.slug })); }
