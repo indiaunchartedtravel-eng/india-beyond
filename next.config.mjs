@@ -12,6 +12,7 @@ const nextConfig = {
       { source: "/contact-us", destination: "/contact", permanent: true },
       { source: "/activity", destination: "/experiences", permanent: true },
       { source: "/blogs", destination: "/blog", permanent: true },
+      { source: "/blogs/:slug", destination: "/blog/:slug", permanent: true },
       // Legacy package URLs mapped to their closest current equivalents.
       { source: "/2-nights-3-days-golden-city-jaisalmer-tour-package", destination: "/tours/jaisalmer-desert-discovery-3-days", permanent: true },
       { source: "/rajasthan-wildlife-tour-package-6-days-5-nights", destination: "/tours/rajasthan-wildlife-trail-6-days", permanent: true },
