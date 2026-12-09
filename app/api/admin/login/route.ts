@@ -11,6 +11,13 @@ const MAX_ATTEMPTS = 5;
 // limit across serverless instances; this still slows repeated attempts locally.
 const attempts = new Map<string, { count: number; resetAt: number }>();
 
+function privateJson(body: unknown, init: ResponseInit = {}) {
+  return NextResponse.json(body, {
+    ...init,
+    headers: { ...init.headers, "Cache-Control": "no-store, max-age=0" },
+  });
+}
+
 function clientKey(request: Request) {
   const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
   return request.headers.get("x-real-ip") || forwarded || "unknown";
@@ -75,9 +82,9 @@ export async function POST(request: Request) {
   if (isRateLimited(key)) {
     const current = attempts.get(key);
     const retryAfter = Math.max(1, Math.ceil(((current?.resetAt || Date.now()) - Date.now()) / 1000));
-    return NextResponse.json({ error: "Too many sign-in attempts. Please try again later." }, {
+    return privateJson({ error: "Too many sign-in attempts. Please try again later." }, {
       status: 429,
-      headers: { "Retry-After": String(retryAfter), "Cache-Control": "no-store, max-age=0" },
+      headers: { "Retry-After": String(retryAfter) },
     });
   }
 
@@ -86,16 +93,16 @@ export async function POST(request: Request) {
     const expectedPassword = process.env.ADMIN_PASSWORD || "";
     const sessionSecret = process.env.ADMIN_SESSION_SECRET || "";
     if (!expectedLoginId || !expectedPassword || Buffer.byteLength(sessionSecret, "utf8") < 32) {
-      return NextResponse.json(
+      return privateJson(
         { error: "Admin access is not configured. Contact the site administrator." },
-        { status: 503, headers: { "Cache-Control": "no-store, max-age=0" } },
+        { status: 503 },
       );
     }
 
     const { loginId, password } = await readLoginBody(request);
     if (typeof loginId !== "string" || loginId.length > 254 || typeof password !== "string" || password.length > 300) {
       recordFailure(key);
-      return NextResponse.json({ error: "Incorrect login details." }, { status: 401 });
+      return privateJson({ error: "Incorrect login details." }, { status: 401 });
     }
 
     const suppliedId = digest(loginId.trim().toLowerCase());
@@ -104,11 +111,11 @@ export async function POST(request: Request) {
     const expectedPasswordDigest = digest(expectedPassword);
     if (!timingSafeEqual(suppliedId, expectedId) || !timingSafeEqual(suppliedPassword, expectedPasswordDigest)) {
       recordFailure(key);
-      return NextResponse.json({ error: "Incorrect login details." }, { status: 401 });
+      return privateJson({ error: "Incorrect login details." }, { status: 401 });
     }
 
     attempts.delete(key);
-    const response = NextResponse.json({ ok: true });
+    const response = privateJson({ ok: true });
     response.cookies.set(ADMIN_COOKIE, createAdminToken(), {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
@@ -116,11 +123,10 @@ export async function POST(request: Request) {
       path: "/",
       maxAge: 8 * 60 * 60,
     });
-    response.headers.set("Cache-Control", "no-store, max-age=0");
     return response;
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
     const status = message === "Login request is too large." ? 413 : 400;
-    return NextResponse.json({ error: status === 413 ? message : "Unable to sign in." }, { status });
+    return privateJson({ error: status === 413 ? message : "Unable to sign in." }, { status });
   }
 }
