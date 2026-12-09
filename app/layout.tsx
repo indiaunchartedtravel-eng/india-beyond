@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
 
-const siteUrl = 'https://www.indiauncharted.com';
+const siteUrl = 'https://indiauncharted.com';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
