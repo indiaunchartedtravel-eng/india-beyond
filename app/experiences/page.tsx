@@ -5,7 +5,8 @@ import SiteChrome from "../components/SiteChrome";
 import { experienceCategories, experiences } from "../../lib/experience-data";
 
 export const metadata: Metadata = {
-  title: "India Experiences | Local Activities, Culture & Adventure | India Uncharted",
+  title: "India Experiences | Local Activities, Culture & Adventure",
+  keywords: ["India travel experiences", "local experiences in India", "Rajasthan cultural experiences", "Goa activities", "India food and heritage tours"],
   description: "Discover individual travel experiences across India, from Rajasthan desert and heritage outings to Goa food and yoga experiences. Enquire individually or add an experience to a tour.",
   alternates: { canonical: "https://indiauncharted.com/experiences" },
   openGraph: { title: "Experiences Across India | India Uncharted", description: "Book an individual local experience or add meaningful activities to your India tour. Availability is confirmed before booking.", url: "https://indiauncharted.com/experiences", type: "website" },
