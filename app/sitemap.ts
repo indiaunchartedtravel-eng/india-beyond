@@ -30,7 +30,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: site + '/tours', changeFrequency: 'weekly', priority: 0.95 },
     { url: site + '/destinations', changeFrequency: 'weekly', priority: 0.95 },
     { url: site + '/about', changeFrequency: 'monthly', priority: 0.6 },
-    { url: site + '/about-us', changeFrequency: 'monthly', priority: 0.6 },
     { url: site + '/why-india-uncharted', changeFrequency: 'monthly', priority: 0.6 },
     { url: site + '/custom-travel', changeFrequency: 'monthly', priority: 0.85 },
     { url: site + '/private-india-tours', changeFrequency: 'monthly', priority: 0.85 },
