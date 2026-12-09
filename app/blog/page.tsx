@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     title: 'India Travel Blog | India Uncharted',
     description: 'Ideas, practical advice and destination inspiration for planning your India holiday.',
     type: 'website',
-    url: 'https://indiauncharted.com/blog'
+    url: 'https://www.indiauncharted.com/blog'
   }
 };
 
