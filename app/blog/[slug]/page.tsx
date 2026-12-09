@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.title,
       description: post.excerpt,
       type: 'article',
-      url: `https://www.indiauncharted.com/blog/${post.slug}`,
+      url: `https://indiauncharted.com/blog/${post.slug}`,
       images: [{ url: post.image, alt: post.title }]
     }
   };
@@ -34,7 +34,7 @@ export default async function BlogArticle({ params }: Props) {
   const post = getBlogPost(slug);
   if (!post) notFound();
   const related = blogPosts.filter((item) => item.slug !== post.slug && item.category !== post.category).slice(0, 3);
-  const articleUrl = `https://www.indiauncharted.com/blog/${post.slug}`;
+  const articleUrl = `https://indiauncharted.com/blog/${post.slug}`;
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -45,7 +45,7 @@ export default async function BlogArticle({ params }: Props) {
     dateModified: post.published,
     mainEntityOfPage: articleUrl,
     author: { '@type': 'Organization', name: 'India Uncharted' },
-    publisher: { '@type': 'Organization', name: 'India Uncharted', url: 'https://www.indiauncharted.com' }
+    publisher: { '@type': 'Organization', name: 'India Uncharted', url: 'https://indiauncharted.com' }
   };
   return (
     <main className="blog-article-page">
@@ -61,7 +61,7 @@ export default async function BlogArticle({ params }: Props) {
       </header>
       <div className="article-layout">
         <article className="article-content">
-          <p className="article-intro">{post.intro}</p>
+          <section className="article-quick-answer" aria-label="Quick answer"><h2>Quick answer</h2><p>{post.intro}</p></section>
           {post.sections.map((section) => (
             <section key={section.heading}>
               <h2>{section.heading}</h2>
@@ -77,7 +77,7 @@ export default async function BlogArticle({ params }: Props) {
           <h3>Make this journey your own.</h3>
           <p>Our team can help shape a private route around your dates, interests and preferred pace.</p>
           <Link href="/#enquiry">Talk to our team <ArrowRight size={14}/></Link>
-          <div className="article-related"><b>More from the journal</b>{related.map((item) => <Link key={item.slug} href={`/blog/${item.slug}`}>{item.title}<ArrowRight size={13}/></Link>)}</div>
+          <div className="article-related"><b>Explore with India Uncharted</b><Link href="/destinations">Explore destinations <ArrowRight size={13}/></Link><Link href="/tours">Browse tours and holidays <ArrowRight size={13}/></Link><Link href="/wellness">Discover wellness holidays <ArrowRight size={13}/></Link><Link href="/taxi-services">Explore taxi services <ArrowRight size={13}/></Link><Link href="/contact">Plan a journey with our team <ArrowRight size={13}/></Link><b>More from the journal</b>{related.map((item) => <Link key={item.slug} href={`/blog/${item.slug}`}>{item.title}<ArrowRight size={13}/></Link>)}</div>
         </aside>
       </div>
       <footer className="blog-footer"><Link href="/">India Uncharted</Link><Link href="/blog">More travel guides</Link></footer>
