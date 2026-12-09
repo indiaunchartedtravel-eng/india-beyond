@@ -6,11 +6,11 @@ import SiteChrome from "../components/SiteChrome";
 export const metadata: Metadata = {
   title: "Unique Experiences in India | Solo, Hidden India, Food & Short Breaks",
   description: "Explore experience-led India holidays: solo travel, hidden villages, weekend breaks, food trails, creative workshops and slower journeys. Request a tailored itinerary.",
-  alternates: { canonical: "https://indiauncharted.com/experiences" },
+  alternates: { canonical: "https://www.indiauncharted.com/experiences" },
   openGraph: {
     title: "Local Experiences Across India | India Uncharted",
     description: "Find a different way to experience India through local culture, food, nature, short breaks and tailor-made journeys.",
-    url: "https://indiauncharted.com/experiences",
+    url: "https://www.indiauncharted.com/experiences",
     type: "website",
   },
 };
