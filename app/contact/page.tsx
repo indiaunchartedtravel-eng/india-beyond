@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 
+import SiteChrome from "../components/SiteChrome";
 export const metadata: Metadata = {
   title: "Contact India Uncharted | Plan Your India Trip",
   description: "Contact India Uncharted in Jodhpur to discuss private India tours, group departures, local experiences and wellness retreat enquiries.",
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  return <main className="editorial-page">
+  return <SiteChrome><main className="editorial-page">
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><span>Contact</span></nav>
     <header className="editorial-hero">
       <div className="eyebrow">LET’S PLAN YOUR INDIA JOURNEY</div>
@@ -23,5 +24,5 @@ export default function ContactPage() {
       <article style={{border:"1px solid #e3e8e3",borderRadius:10,padding:24}}><MapPin/><h2>Office</h2><p>Killi Khana, Jodhpur, Rajasthan, India.</p><p>Contact us before visiting so we can confirm availability.</p></article>
     </section>
     <section className="editorial-final-cta" style={{maxWidth:900,margin:"0 auto 70px",padding:"38px 24px",textAlign:"center"}}><h2>Ready to share your travel idea?</h2><p>Use the website enquiry form to tell us about your destination, dates and group size.</p><Link className="search-btn" href="/#enquiry">Send a trip enquiry <ArrowRight size={16}/></Link></section>
-  </main>;
+  </main></SiteChrome>;
 }
