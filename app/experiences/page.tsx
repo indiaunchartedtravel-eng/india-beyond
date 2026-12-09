@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Compass, Heart, MapPin, Sparkles, Users, Utensils, Footprints, Clock3 } from "lucide-react";
 
+import SiteChrome from "../components/SiteChrome";
 export const metadata: Metadata = {
   title: "Unique Experiences in India | Solo, Hidden India, Food & Short Breaks",
   description: "Explore experience-led India holidays: solo travel, hidden villages, weekend breaks, food trails, creative workshops and slower journeys. Request a tailored itinerary.",
@@ -32,7 +33,7 @@ const steps = [
 
 export default function ExperiencesPage() {
   return (
-    <main className="experience-page">
+    <SiteChrome><main className="experience-page">
       <section className="experience-hero">
         <div className="experience-hero-image" />
         <div className="experience-hero-content">
@@ -103,6 +104,6 @@ export default function ExperiencesPage() {
       </section>
 
       <p className="experience-disclaimer">Important: The experiences on this page are inspiration and enquiry categories, not confirmed tours or fixed departures. Availability, local hosts, accommodation, transport, permits, safety arrangements, inclusions and prices are confirmed individually in writing before booking.</p>
-    </main>
+    </main></SiteChrome>
   );
 }
