@@ -560,3 +560,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .tour-directory-image{height:215px}
   .tour-directory-card-body{padding:20px}
 }
+
+
+.destination-directory-card{overflow:hidden;border:1px solid #e8e0d2;border-radius:2px;background:#fff;box-shadow:0 12px 34px rgba(27,48,39,.055);transition:transform .25s ease,box-shadow .25s ease}
+.destination-directory-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.destination-directory-image{display:block;width:100%;height:205px;object-fit:cover;background:#e8eee9}
+.destination-directory-body{padding:22px}
+.destination-directory-body h2{font-family:'Playfair Display',serif;font-weight:500}
+@media(max-width:650px){.destination-directory-image{height:190px}.destination-directory-body{padding:19px}}
