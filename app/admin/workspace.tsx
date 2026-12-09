@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import RecordsPanel from "./records-panel";
-import { Activity, Bot, CalendarCheck, ChartNoAxesCombined, CheckCircle2, ChevronRight, CircleDollarSign, ClipboardList, Compass, Headset, LayoutDashboard, LogOut, Mail, Megaphone, MessageSquare, Package, Plus, ShieldCheck, Sparkles, Users, Wallet, Workflow } from "lucide-react";
+import { Activity, Bot, Building2, CalendarCheck, CheckCircle2, ChevronRight, CircleDollarSign, ClipboardList, Compass, Headset, LayoutDashboard, LockKeyhole, LogOut, Mail, Megaphone, Package, ShieldCheck, Sparkles, Users, Wallet, Workflow } from "lucide-react";
 
 const departments = [
   {name:"AI Manager",desc:"Daily priorities, approvals and company overview",icon:Bot},
@@ -24,6 +24,14 @@ const modules = [
   {key:"approvals",label:"Approval centre",icon:ShieldCheck,desc:"Actions waiting for owner approval"},
 ];
 type Overview={connected:boolean;counts:Record<string,number|null>;message:string};
+const businesses = [
+ {name:"India Beyond",kind:"Travel marketplace & private trips",status:"Active pilot",active:true},
+ {name:"Nalanda / Alpa Viram Retreat",kind:"Goa · Retreats, yoga & Ayurveda",status:"Planned",active:false},
+ {name:"India Uncharted",kind:"Travel, tours & ground transport",status:"Planned",active:false},
+ {name:"Lazy Camel Jaisalmer",kind:"Desert stays & experiences",status:"Planned",active:false},
+ {name:"Yogine India",kind:"Classes, sessions & retreats",status:"Planned",active:false},
+ {name:"Host a Retreat",kind:"Retreat hosting & group logistics",status:"Planned",active:false},
+];
 export default function AdminWorkspace(){
  const [active,setActive]=useState("overview");
  const [overview,setOverview]=useState<Overview>({connected:false,counts:{},message:"Checking database setup…"});
@@ -44,6 +52,8 @@ export default function AdminWorkspace(){
    {active==="overview"?<>
     <div className="ib-welcome"><div><span>YOUR COMPANY CONTROL CENTRE</span><h2>Good day. Let’s grow India Beyond.</h2><p>One place to manage customers, products, bookings, finances and the work of your AI team.</p></div><div className="ib-welcome-icon"><Sparkles size={34}/></div></div>
     <div className={"ib-connection "+(overview.connected?"ok":"pending")}><span className="ib-connection-dot"/><div><b>{loading?"Checking database…":overview.connected?"Business database connected":"Workspace foundation ready · Database not connected"}</b><small>{overview.message}</small></div><span className="ib-connection-note">{overview.connected?"LIVE DATA":"SETUP REQUIRED"}</span></div>
+    <div className="ib-portfolio-head"><div><span>BUSINESS PORTFOLIO</span><h2>Your businesses, one control centre</h2><p>India Beyond is the first live pilot. Other businesses are listed for rollout planning and are not yet connected to separate records.</p></div><span className="ib-pilot-tag"><LockKeyhole size={13}/> PILOT SCOPE: INDIA BEYOND</span></div>
+    <div className="ib-portfolio-grid">{businesses.map(b=><article className={"ib-business-card "+(b.active?"current":"planned")} key={b.name}><span className="ib-business-icon"><Building2 size={18}/></span><div className="ib-business-copy"><b>{b.name}</b><small>{b.kind}</small></div><span className={"ib-business-status "+(b.active?"live":"queued")}>{b.status}</span></article>)}</div>
     <div className="ib-kpi-grid">{[{label:"New enquiries",value:total("ib_enquiries"),icon:Mail},{label:"Customers",value:total("ib_customers"),icon:Users},{label:"Tour products",value:total("ib_tours"),icon:Package},{label:"Quotations",value:total("ib_quotes"),icon:Mail},{label:"Bookings",value:total("ib_bookings"),icon:CalendarCheck},{label:"Finance entries",value:total("ib_finance_entries"),icon:Wallet},{label:"Pending approvals",value:total("ib_approvals"),icon:ShieldCheck}].map(k=><article className="ib-kpi" key={k.label}><span><k.icon size={18}/></span><small>{k.label}</small><strong>{loading?"…":k.value}</strong></article>)}</div>
     <div className="ib-section-heading"><div><span>YOUR AI TEAM</span><h2>Eight specialist departments</h2></div><span className="ib-demo-label">ROLE DESIGN · PHASE 1</span></div>
     <div className="ib-department-grid">{departments.map(d=><button key={d.name} className="ib-department" onClick={()=>setActive(d.name)}><span><d.icon size={20}/></span><b>{d.name}</b><small>{d.desc}</small><i>Open department <ChevronRight size={14}/></i></button>)}</div>
