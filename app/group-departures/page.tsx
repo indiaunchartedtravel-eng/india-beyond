@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, CheckCircle2, Clock3, MapPin, Users } from "lucide-react";
 
+import SiteChrome from "../components/SiteChrome";
 export const metadata: Metadata = {
   title: "India Group Tours & Fixed Departures 2027 | India Uncharted",
   description: "Explore planned small-group India tours for 2027, including Rajasthan, the Golden Triangle, Kerala, Kashmir and wildlife journeys. Register your interest for dates and prices.",
@@ -24,7 +25,7 @@ const journeys = [
 ];
 
 export default function GroupDeparturesPage() {
-  return <main className="group-page">
+  return <SiteChrome><main className="group-page">
     <section className="group-hero">
       <div className="group-hero-inner">
         <div className="eyebrow">TRAVEL TOGETHER · INDIA 2027</div>
