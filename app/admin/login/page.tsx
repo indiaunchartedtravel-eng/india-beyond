@@ -22,8 +22,8 @@ export default function AdminLoginPage() {
   return <main className="ib-login-shell"><section className="ib-login-card">
     <div className="ib-login-mark"><LockKeyhole size={25}/></div>
     <span className="ib-admin-eyebrow">PRIVATE BUSINESS WORKSPACE</span>
-    <h1>India Beyond <em>Owner CRM</em></h1>
-    <p>Sign in to your company operating system.</p>
+    <h1>India Uncharted <em>Owner CRM</em></h1>
+    <p>Sign in to manage your travel business.</p>
     <form onSubmit={submit}>
       <label htmlFor="admin-login-id">Owner email</label>
       <input id="admin-login-id" type="email" autoComplete="username" required value={loginId} onChange={e=>setLoginId(e.target.value)} placeholder="Enter your owner email"/>
