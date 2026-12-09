@@ -55,5 +55,5 @@ export default function GroupDeparturesPage() {
     </section>
     <section className="group-cta"><div><div className="eyebrow">YOUR INDIA, SHARED</div><h2>Prefer to travel on your own dates?</h2><p>We also arrange private journeys for couples, families, friends and special-interest groups.</p></div><Link href="/#enquiry" className="light-btn">Plan a private India trip <ArrowRight size={16}/></Link></section>
     <p className="group-disclaimer">Important: The journeys on this page are planned 2027 group-tour concepts, not confirmed departures. No seats are currently being sold through this page. Final dates, minimum group size, price, hotels, transport, guides, permits and inclusions will be shared in a written quotation before any booking is accepted.</p>
-  </main>;
+  </main></SiteChrome>;
 }
