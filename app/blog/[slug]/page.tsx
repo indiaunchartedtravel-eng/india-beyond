@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.title,
       description: post.excerpt,
       type: 'article',
-      url: `https://indiauncharted.com/blog/${post.slug}`,
+      url: `https://www.indiauncharted.com/blog/${post.slug}`,
       images: [{ url: post.image, alt: post.title }]
     }
   };
@@ -34,7 +34,7 @@ export default async function BlogArticle({ params }: Props) {
   const post = getBlogPost(slug);
   if (!post) notFound();
   const related = blogPosts.filter((item) => item.slug !== post.slug && item.category !== post.category).slice(0, 3);
-  const articleUrl = `https://indiauncharted.com/blog/${post.slug}`;
+  const articleUrl = `https://www.indiauncharted.com/blog/${post.slug}`;
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -45,7 +45,7 @@ export default async function BlogArticle({ params }: Props) {
     dateModified: post.published,
     mainEntityOfPage: articleUrl,
     author: { '@type': 'Organization', name: 'India Uncharted' },
-    publisher: { '@type': 'Organization', name: 'India Uncharted', url: 'https://indiauncharted.com' }
+    publisher: { '@type': 'Organization', name: 'India Uncharted', url: 'https://www.indiauncharted.com' }
   };
   return (
     <main className="blog-article-page">
