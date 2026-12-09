@@ -3,8 +3,6 @@ const nextConfig = {
   images: { unoptimized: true },
   async redirects() {
     return [
-      // Consolidate the legacy apex hostname without changing paths or query strings.
-      { source: "/:path*", has: [{ type: "host", value: "indiauncharted.com" }], destination: "https://www.indiauncharted.com/:path*", permanent: true },
       // Legacy information architecture and page aliases.
       { source: "/regions/rajasthan", destination: "/destinations/rajasthan", permanent: true },
       { source: "/journeys", destination: "/tours", permanent: true },
