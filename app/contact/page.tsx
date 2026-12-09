@@ -6,8 +6,8 @@ import SiteChrome from "../components/SiteChrome";
 export const metadata: Metadata = {
   title: "Contact India Uncharted | Plan Your India Trip",
   description: "Contact India Uncharted in Jodhpur to discuss private India tours, group departures, local experiences and wellness retreat enquiries.",
-  alternates: { canonical: "https://indiauncharted.com/contact" },
-  openGraph: { title: "Contact India Uncharted", description: "Tell us what kind of India journey you have in mind.", url: "https://indiauncharted.com/contact", type: "website" }
+  alternates: { canonical: "https://www.indiauncharted.com/contact" },
+  openGraph: { title: "Contact India Uncharted", description: "Tell us what kind of India journey you have in mind.", url: "https://www.indiauncharted.com/contact", type: "website" }
 };
 
 export default function ContactPage() {
