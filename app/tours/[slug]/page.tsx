@@ -7,7 +7,7 @@ import { experiences } from "../../../lib/experience-data";
 import TourRouteMap from "../../components/tour-route-map";
 
 import SiteChrome from "../../components/SiteChrome";
-const site = "https://www.indiauncharted.com";
+const site = "https://indiauncharted.com";
 const money = (n:number) => n > 0 ? "₹" + n.toLocaleString("en-IN") : "Price on request";
 export function generateStaticParams() { return tours.map((t) => ({ slug: t.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
