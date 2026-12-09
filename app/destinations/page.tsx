@@ -11,6 +11,16 @@ export const metadata: Metadata = {
   openGraph: { title: "Explore India Destinations | India Uncharted", description: "Browse destination guides and plan a thoughtful India holiday.", url: "https://indiauncharted.com/destinations", type: "website" }
 };
 
+const destinationPhotos: Record<string,string> = {
+  rajasthan:"https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=85",
+  kerala:"https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=85",
+  goa:"https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=85",
+  kashmir:"https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=85",
+  himachal:"https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=85",
+  ladakh:"https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=85",
+  default:"https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=85"
+};
+
 export default function DestinationsDirectoryPage() {
   return <SiteChrome><main className="editorial-page">
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><span>Destinations</span></nav>
