@@ -6,12 +6,12 @@ import { blogPosts } from './blog-data';
 export const metadata: Metadata = {
   title: 'India Travel Blog & Holiday Guides',
   description: 'Read practical India travel guides, Rajasthan itineraries, Goa yoga and wellness advice, Kerala holiday ideas and Golden Triangle planning tips from India Uncharted.',
-  alternates: { canonical: '/blog' },
+  alternates: { canonical: 'https://indiauncharted.com/blog' },
   openGraph: {
     title: 'India Travel Blog | India Uncharted',
     description: 'Ideas, practical advice and destination inspiration for planning your India holiday.',
     type: 'website',
-    url: 'https://www.indiauncharted.com/blog'
+    url: 'https://indiauncharted.com/blog'
   }
 };
 
