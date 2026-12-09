@@ -4,7 +4,7 @@ import { blogPosts } from './blog/blog-data';
 import { wellnessPackages } from '../lib/wellness-data';
 import { retreatDestinations } from '../lib/retreat-directory';
 
-const site = 'https://www.indiauncharted.com';
+const site = 'https://indiauncharted.com';
 
 type CmsPage = { slug?: string; updated_at?: string | null };
 
