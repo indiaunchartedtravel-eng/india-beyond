@@ -14,7 +14,7 @@ India Uncharted is a Next.js 15.5 application for India tour discovery, private 
 
 - `SUPABASE_URL` and `SUPABASE_ANON_KEY`: public website enquiry submissions and published CMS page reads.
 - `SUPABASE_SERVICE_ROLE_KEY`: required by the server-only owner CRM/CMS APIs. Store as a sensitive Vercel variable; never add it to client-side code or commit it.
-- `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET`: owner login and signed session cookie. Keep both as sensitive server-side variables.
+- `ADMIN_LOGIN_ID`, `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET`: owner email/login, password and signed session cookie. The login ID and password must match the values configured for the owner workspace. Keep all three as sensitive server-side variables; the password must be at least 16 characters and the session secret at least 32 bytes.
 - `ENQUIRY_TO_EMAIL`: inbox for new enquiry notifications.
 - `RESEND_API_KEY` and `ENQUIRY_FROM_EMAIL`: optional Resend email delivery. The sender address must be verified with the email provider.
 - `NEXT_PUBLIC_SITE_URL`: public canonical site URL, currently `https://indiauncharted.com`.
