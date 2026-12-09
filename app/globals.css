@@ -482,3 +482,81 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .tour-directory-image{display:block;width:100%;height:205px;object-fit:cover;background:#e8eee9}
 .tour-directory-card-body{padding:22px}
 @media(max-width:650px){.tour-directory-image{height:220px}.tour-directory-card-body{padding:20px}}
+
+
+/* INDIA UNCHARTED — luxury editorial system */
+:root{
+  --ink:#172b27;--muted:#68766f;--green:#173f35;--green2:#28594b;
+  --sand:#c7a978;--cream:#f7f4ed;--line:#e8e2d7;--paper:#fffdf8;
+  --gold:#b89561;--shadow:0 22px 60px rgba(24,43,36,.10)
+}
+body{background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
+::selection{background:#d9c29c;color:#17352c}
+a{transition:color .2s ease,background .2s ease,border-color .2s ease}
+.header{height:86px;padding:0 clamp(20px,5vw,76px);background:rgba(255,253,248,.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(196,177,145,.28);box-shadow:0 5px 25px rgba(20,40,32,.035)}
+.brand{letter-spacing:1.5px;font-size:16px}
+.brand-icon{width:43px;height:43px;background:#e9eee7;color:#234e41;border:1px solid #dce4da}
+.nav{gap:clamp(12px,1.7vw,25px);align-items:center}
+.nav a{font-size:11px;letter-spacing:.15px;color:#52635b;white-space:nowrap}
+.nav a:hover{color:#a17b48}
+.outline-btn{border-radius:2px;border-color:#bca77f;padding:11px 20px;letter-spacing:.35px}
+.menu-btn{color:var(--green)}
+.footer{background:#142d27;padding:66px clamp(22px,7vw,104px) 24px}
+.footer-top{gap:42px}
+.footer-brand p{max-width:330px;color:#c0c9c1;font-size:13px;line-height:1.9}
+.footer-top>div:not(.footer-brand){display:flex;flex-direction:column;gap:12px}
+.footer-top b{font-family:'Playfair Display',serif;font-size:18px;font-weight:500;color:#e7d5b6;margin-bottom:6px}
+.footer a,.footer-top span{font-size:12px;color:#c5cec7;line-height:1.65}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.13);padding-top:20px;color:#aebbb2;font-size:10px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero{min-height:660px;background-position:center 46%}
+.hero-shade{background:linear-gradient(90deg,rgba(10,29,24,.82),rgba(10,29,24,.48) 53%,rgba(10,29,24,.10))}
+.hero h1,.private-copy h2,.section-head h2,.why h2,.partner-cta h2{font-family:'Playfair Display',serif}
+.hero h1{font-size:clamp(54px,6.5vw,88px);letter-spacing:-1.9px}
+.hero-content>p{font-size:16px;max-width:530px}
+.search-panel{border:1px solid rgba(190,170,136,.28);border-radius:3px;box-shadow:0 25px 70px rgba(13,34,27,.18)}
+.search-btn{border-radius:2px;background:#173f35;letter-spacing:.2px}
+.search-btn:hover{background:#9b794b}
+.section{padding:clamp(64px,7vw,104px) clamp(22px,7vw,104px)}
+.section-head h2,.why h2{font-size:clamp(34px,4vw,49px);letter-spacing:-.8px}
+.destination-card,.tour-card{border-radius:2px}
+.destination-card{box-shadow:0 8px 28px rgba(14,35,28,.08)}
+.tour-card{border-color:#e8e1d5}
+.tour-card:hover{box-shadow:var(--shadow)}
+.tour-info{padding:22px}
+.private-section{background:#173f35}
+.private-copy h2{font-size:clamp(38px,4vw,54px)}
+.partner-cta{background:#eee6d7;padding:60px clamp(22px,8vw,120px)}
+.editorial-page{max-width:1280px;padding:34px clamp(16px,3vw,36px) 96px;color:var(--ink)}
+.editorial-breadcrumb{font-size:11px;letter-spacing:.3px;margin:4px 0 24px;color:#8a8d80}
+.editorial-hero{padding:clamp(46px,7vw,84px) clamp(25px,7vw,88px);border-radius:2px;min-height:340px;display:flex;flex-direction:column;justify-content:center;background-image:linear-gradient(90deg,rgba(13,39,31,.91),rgba(20,56,44,.76) 58%,rgba(20,56,44,.42)),url('https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=2200&q=88');background-size:cover;background-position:center 48%;box-shadow:var(--shadow)}
+.editorial-hero h1{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(38px,5.2vw,66px);line-height:1.08;letter-spacing:-.9px;max-width:850px}
+.editorial-hero>p{font-size:15px;line-height:1.9;max-width:760px;color:rgba(255,255,255,.85)}
+.editorial-hero-meta span{border-radius:2px;background:rgba(255,255,255,.07);backdrop-filter:blur(6px);padding:10px 14px}
+.editorial-content h2,.editorial-page h2{font-family:'Playfair Display',serif;font-weight:500}
+.editorial-page article,.editorial-page .editorial-layout aside{border-color:var(--line)}
+.editorial-page a:not(.search-btn){text-decoration-thickness:1px;text-underline-offset:4px}
+.editorial-final-cta{background:#f1ecdf;border:1px solid #e4d8c3;padding:44px 28px!important;border-radius:2px}
+.tour-directory-card{box-shadow:0 12px 34px rgba(27,48,39,.06);border-color:#e8e0d2;border-radius:2px;transition:transform .25s ease,box-shadow .25s ease}
+.tour-directory-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.tour-directory-image{height:235px;object-fit:cover}
+.tour-directory-card-body h2{font-family:'Playfair Display',serif;font-weight:500}
+.division-card{border-radius:2px!important;border-color:#e5ddcf!important;box-shadow:0 8px 28px rgba(27,48,39,.035);transition:transform .2s,box-shadow .2s}
+.division-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #b89561;outline-offset:3px}
+@media(max-width:1100px){.nav{gap:12px}.nav a{font-size:10px}.header{padding:0 22px}}
+@media(max-width:900px){.header{padding:0 4%;height:76px}.nav{gap:12px}.footer-top{grid-template-columns:1.5fr 1fr 1fr;}.footer-top>div:last-child{grid-column:2/4}}
+@media(max-width:650px){
+  .header{height:68px;padding:0 18px}.brand{font-size:14px}.brand-icon{width:36px;height:36px}
+  .nav{display:none;position:absolute;top:68px;left:0;right:0;background:#fffdf8;padding:18px 22px 24px;box-shadow:0 18px 30px rgba(16,37,29,.13);flex-direction:column;align-items:stretch;gap:0;border-top:1px solid #eee7da}
+  .nav.open{display:flex}.nav a{font-size:13px;padding:13px 2px;border-bottom:1px solid #eee9df}
+  .header-actions{gap:8px}.outline-btn{padding:9px 12px}
+  .footer{padding:48px 22px 20px}.footer-top{grid-template-columns:1fr 1fr;gap:30px 22px}.footer-brand{grid-column:1/3}.footer-top>div:last-child{grid-column:1/3}
+  .footer-bottom{flex-direction:column;gap:12px}
+  .editorial-page{padding:20px 14px 62px}
+  .editorial-hero{min-height:0;padding:38px 24px;border-radius:2px}
+  .editorial-hero h1{font-size:clamp(36px,10vw,48px)}
+  .editorial-hero>p{font-size:14px;line-height:1.75}
+  .editorial-hero-meta{gap:8px}.editorial-hero-meta span{font-size:10px}
+  .tour-directory-image{height:215px}
+  .tour-directory-card-body{padding:20px}
+}
