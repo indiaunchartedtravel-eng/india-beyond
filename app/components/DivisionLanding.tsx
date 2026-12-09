@@ -63,5 +63,5 @@ export default function DivisionLanding(props: DivisionLandingProps) {
       <Link className="search-btn" href={props.ctaHref}>{props.ctaLabel} <ArrowRight size={16}/></Link>
       <p style={{fontSize:12,color:"#758078",marginTop:18}}>An enquiry is not a confirmed booking. India Uncharted is your booking contact. Where a specialist local provider delivers a service, the provider and service details are disclosed and confirmed in writing.</p>
     </section>
-  </main>;
+  </main></SiteChrome>;
 }
