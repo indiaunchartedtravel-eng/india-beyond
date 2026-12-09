@@ -20,8 +20,11 @@ async function countRows(base: string, key: string, table: string, filter = "") 
   });
   if (!response.ok) return { count: null, connected: false };
   const range = response.headers.get("content-range");
-  const count = range?.split("/")[1];
-  return { count: count && count !== "*" ? Number(count) : 0, connected: true };
+  const rawCount = range?.split("/")[1];
+  if (!rawCount || rawCount === "*") return { count: null, connected: false };
+  const count = Number(rawCount);
+  if (!Number.isSafeInteger(count) || count < 0) return { count: null, connected: false };
+  return { count, connected: true };
 }
 
 export async function GET() {
