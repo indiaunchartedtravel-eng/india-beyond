@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import InfoPage from "../components/InfoPage";
-export const metadata:Metadata={title:"India Travel FAQs | India Uncharted",description:"Answers about India Uncharted tours, sightseeing, transfers, bike tours, wellness holidays, yoga teacher training and retreat hosting.",alternates:{canonical:"https://www.indiauncharted.com/faq"}};
+export const metadata:Metadata={title:"India Travel FAQs | India Uncharted",description:"Answers about India Uncharted tours, sightseeing, transfers, bike tours, wellness holidays, yoga teacher training and retreat hosting.",keywords:["India travel FAQs", "India tour booking questions", "private India tours", "India taxi transfers", "Goa wellness holidays"],alternates:{canonical:"https://indiauncharted.com/faq"}};
 export default function FAQPage(){return <InfoPage eyebrow="TRAVEL SUPPORT" title="Frequently asked questions" intro="Helpful information about planning with India Uncharted. Exact services, prices and availability are confirmed for each enquiry." sections={[
 {title:"Are website prices final?",body:"Any displayed or sample price is indicative unless a written quotation says otherwise. Final pricing depends on travel dates, group size, room category, supplier availability, taxes and selected inclusions."},
 {title:"When is a booking confirmed?",body:"Submitting an enquiry does not create a booking. A service is confirmed only after you receive written confirmation of the itinerary or service, supplier, availability, total price, payment schedule and cancellation terms."},
