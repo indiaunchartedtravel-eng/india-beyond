@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { tours } from "../../../lib/travel-data";
+import { experiences } from "../../../lib/experience-data";
 import TourRouteMap from "../../components/tour-route-map";
 
 import SiteChrome from "../../components/SiteChrome";
@@ -23,6 +24,10 @@ export default async function TourPage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const t = tours.find((item) => item.slug === slug);
   if (!t) notFound();
+  const relatedExperiences = experiences.filter((item) =>
+    t.region.toLowerCase().includes(item.region.toLowerCase()) ||
+    item.region.toLowerCase().includes(t.region.toLowerCase())
+  ).slice(0, 3);
   const jsonLd = { "@context":"https://schema.org", "@type":"TouristTrip", name:t.name, description:t.summary, touristType:t.bestFor, itinerary:t.itinerary.map(d=>({ "@type":"TouristAttraction", name:d.title, description:d.description })), url:`${site}/tours/${t.slug}` };
   return <SiteChrome><main className="editorial-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/>
@@ -33,6 +38,7 @@ export default async function TourPage({ params }: { params: Promise<{ slug: str
       <section><div className="eyebrow dark">EXPLORE THE ROUTE</div><h2>Your journey on the map</h2><TourRouteMap stops={t.region.split("·").map((stop) => stop.trim()).filter(Boolean)} /><p className="route-map-note">Route overview is indicative. Final stop order, overnight stays and road connections are confirmed in your personalised itinerary.</p></section>
       <section><div className="eyebrow dark">YOUR ROUTE</div><h2>Day-by-day itinerary</h2><p>The following is a suggested programme. Sightseeing order, hotel names, timings, guides and transport are finalised in your written quotation.</p><div className="editorial-itinerary">{t.itinerary.map((d,i)=><article key={d.day}><span>{String(i+1).padStart(2,"0")}</span><div><small>{d.day}</small><h3>{d.title}</h3><p>{d.description}</p></div></article>)}</div></section>
       <section><div className="eyebrow dark">CLEAR BEFORE YOU BOOK</div><h2>What’s included</h2><ul className="editorial-check-list">{t.included.map(x=><li key={x}>{x}</li>)}</ul><h2>What’s not included</h2><ul className="editorial-minus-list">{t.excluded.map(x=><li key={x}>{x}</li>)}</ul></section>
+      {relatedExperiences.length>0&&<section className="tour-related-experiences"><div className="eyebrow dark">MAKE MORE OF YOUR JOURNEY</div><h2>Local experiences you can add</h2><p>Ask us to check these activities for your dates and include suitable options in your itinerary.</p><div>{relatedExperiences.map(item=><article key={item.slug}><img src={item.image} alt={item.title}/><span><b>{item.title}</b><small>{item.destination} · {item.duration}</small><Link href={`/experiences/${item.slug}`}>View experience →</Link></span></article>)}</div><Link className="experience-inline-link" href="/experiences">Explore all experiences <ArrowRight size={16}/></Link></section>}
       <section><div className="eyebrow dark">IMPORTANT TRIP NOTES</div><h2>Good to know</h2><ul className="editorial-check-list">{t.notes.map(x=><li key={x}>{x}</li>)}</ul></section>
       <section className="editorial-final-cta"><h2>Make this journey your own</h2><p>Share your travel dates, number of travellers, hotel preference and any places you would like to add or skip. We’ll review the route and return with a tailored proposal.</p><a className="search-btn" href={`/?destination=${encodeURIComponent(t.region)}&package=${encodeURIComponent(t.name)}#enquiry`}>Get a personalised quote <span>→</span></a></section>
     </article><aside className="editorial-sidebar"><div><small>TRIP OVERVIEW</small><strong>{t.days} days / {t.days-1} nights</strong><p>{t.region}</p><small>PRICE ON REQUEST</small><strong>{money(t.priceFrom)}</strong><p>Per person, subject to group size, dates, accommodation and confirmed services.</p><a href={`/?destination=${encodeURIComponent(t.region)}&package=${encodeURIComponent(t.name)}#enquiry`}>Request availability →</a></div><div><small>PRICE & BOOKING CLARITY</small><p>No live inventory or instant booking is connected yet. An enquiry is not a reservation. Your trip is confirmed only after written supplier, price and payment confirmation.</p></div></aside></div>
