@@ -6,8 +6,8 @@ import SiteChrome from "../components/SiteChrome";
 export const metadata: Metadata = {
   title: "About India Uncharted | Travel Differently",
   description: "Learn about India Uncharted, an India-focused travel company creating private journeys, regional experiences and wellness holiday enquiries.",
-  alternates: { canonical: "https://indiauncharted.com/about" },
-  openGraph: { title: "About India Uncharted", description: "Thoughtful journeys shaped around India's regions, people and culture.", url: "https://indiauncharted.com/about", type: "website" }
+  alternates: { canonical: "https://www.indiauncharted.com/about" },
+  openGraph: { title: "About India Uncharted", description: "Thoughtful journeys shaped around India's regions, people and culture.", url: "https://www.indiauncharted.com/about", type: "website" }
 };
 
 export default function AboutPage() {
