@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowRight, CheckCircle2, Compass, MapPin, ShieldCheck } from "lucide-react";
 
+import SiteChrome from "./SiteChrome";
 type DivisionCard = { title: string; description: string; href: string; label?: string };
 type DivisionLandingProps = {
   eyebrow: string; title: string; intro: string; note: string;
@@ -13,7 +14,7 @@ const shell: CSSProperties = { maxWidth: 1180, margin: "0 auto", padding: "0 24p
 const card: React.CSSProperties = { border: "1px solid #e3e8e3", borderRadius: 12, padding: 24, background: "#fff" };
 
 export default function DivisionLanding(props: DivisionLandingProps) {
-  return <main className="editorial-page">
+  return <SiteChrome><main className="editorial-page">
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><span>{props.eyebrow}</span></nav>
     <header className="editorial-hero">
       <div className="eyebrow">{props.eyebrow} · INDIA UNCHARTED</div>
