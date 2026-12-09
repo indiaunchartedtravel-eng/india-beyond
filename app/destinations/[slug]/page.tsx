@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { destinations, destinationBusinessInsights, tours } from "../../../lib/travel-data";
 
 import SiteChrome from "../../components/SiteChrome";
-const site = "https://indiauncharted.com";
+const site = "https://www.indiauncharted.com";
 export function generateStaticParams() { return destinations.map((d) => ({ slug: d.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
