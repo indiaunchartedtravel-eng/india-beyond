@@ -7,8 +7,8 @@ import { experienceCategories, experiences } from "../../lib/experience-data";
 export const metadata: Metadata = {
   title: "India Experiences | Local Activities, Culture & Adventure | India Uncharted",
   description: "Discover individual travel experiences across India, from Rajasthan desert and heritage outings to Goa food and yoga experiences. Enquire individually or add an experience to a tour.",
-  alternates: { canonical: "https://www.indiauncharted.com/experiences" },
-  openGraph: { title: "Experiences Across India | India Uncharted", description: "Book an individual local experience or add meaningful activities to your India tour. Availability is confirmed before booking.", url: "https://www.indiauncharted.com/experiences", type: "website" },
+  alternates: { canonical: "https://indiauncharted.com/experiences" },
+  openGraph: { title: "Experiences Across India | India Uncharted", description: "Book an individual local experience or add meaningful activities to your India tour. Availability is confirmed before booking.", url: "https://indiauncharted.com/experiences", type: "website" },
 };
 
 export default function ExperiencesPage() {
