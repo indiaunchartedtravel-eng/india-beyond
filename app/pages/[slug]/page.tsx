@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import SiteChrome from "../../components/SiteChrome";
 export const revalidate = 60;
 
 type CmsPage = {
