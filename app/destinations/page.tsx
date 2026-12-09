@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { destinations, destinationBusinessInsights } from "../../lib/travel-data";
 
+import SiteChrome from "../components/SiteChrome";
 export const metadata: Metadata = {
   title: "India Destinations & Travel Guides",
   description: "Explore India destination guides from Delhi, Agra and Rajasthan to Hampi, Varanasi, Kerala, Himachal Pradesh, Sikkim and more. Find highlights, seasons and trip ideas.",
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function DestinationsDirectoryPage() {
-  return <main className="editorial-page">
+  return <SiteChrome><main className="editorial-page">
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><span>Destinations</span></nav>
     <header className="editorial-hero">
       <div className="eyebrow">INDIA UNCHARTED · DESTINATION GUIDES</div>
@@ -27,5 +28,5 @@ export default function DestinationsDirectoryPage() {
         <Link className="deals-view-all" href={"/destinations/"+d.slug}>Explore {d.name} <ArrowRight size={15}/></Link>
       </article>)}
     </section>
-  </main>;
+  </main></SiteChrome>;
 }
