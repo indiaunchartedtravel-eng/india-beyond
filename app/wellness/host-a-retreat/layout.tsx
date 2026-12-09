@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     description:
       "Planning a group retreat? Enquire about a Goa stay for your yoga, meditation or wellness community.",
     type: "website",
-    url: "https://indiauncharted.com/wellness/host-a-retreat",
+    url: "https://www.indiauncharted.com/wellness/host-a-retreat",
     siteName: "India Uncharted",
   },
   robots: {
