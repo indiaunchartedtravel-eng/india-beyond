@@ -9,7 +9,7 @@ const site = 'https://www.indiauncharted.com';
 type CmsPage = { slug?: string; updated_at?: string | null };
 
 async function getPublishedCmsPages(): Promise<CmsPage[]> {
-  const base = process.env.SUPABASE_URL?.replace(/\\/+$/, '');
+  const base = process.env.SUPABASE_URL?.replace(/\/+$/, '');
   const key = process.env.SUPABASE_ANON_KEY;
   if (!base || !key) return [];
   try {
