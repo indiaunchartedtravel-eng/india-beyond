@@ -4,10 +4,7 @@ import Link from "next/link";
 import { Compass, Menu, X } from "lucide-react";
 
 const links = [
-  ["Tours & Holidays","/tours"],["Sightseeing & Local Experiences","/sightseeing"],
-  ["Airport Transfers & Transport","/transfers"],["Bike Tours India","/bike-tours"],
-  ["Wellness Holidays","/wellness"],["Yoga Teacher Training","/yoga-teacher-training"],
-  ["Host a Retreat","/wellness/host-a-retreat"],["Destinations","/destinations"],["Travel guides","/blog"]
+  ["Tours","/tours"],["Destinations","/destinations"],["Experiences","/experiences"],["Wellness","/wellness"],["Travel guides","/blog"]
 ];
 
 export default function SiteChrome({children}:{children:React.ReactNode}) {
