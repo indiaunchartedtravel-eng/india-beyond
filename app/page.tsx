@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { HomePageClient } from './home-client';
 
-const site = 'https://www.indiauncharted.com';
+const site = 'https://indiauncharted.com';
 
 export const metadata: Metadata = {
   title: 'Private India Tours & Tailor-Made Holidays | India Uncharted',
