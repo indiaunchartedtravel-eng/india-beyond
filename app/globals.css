@@ -468,3 +468,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 }
 
 @media (max-width: 650px) { .nav { top: 68px; } }
+
+/* Mobile homepage search panel: keep it in document flow so it never covers the next section. */
+@media(max-width:650px){
+  .hero{height:auto;min-height:0;display:block;padding:1px 0 24px;overflow:visible}
+  .hero-content{margin:76px 7% 0}
+  .search-panel{position:relative;left:auto;bottom:auto;transform:none;width:92%;margin:28px auto 0;padding:18px}
+  .search-fields{grid-template-columns:1fr;gap:12px}
+  .search-fields label:nth-child(3){grid-column:auto}
+  .search-btn{width:100%}
+}
+.tour-directory-card{border:1px solid #e3e8e3;border-radius:12px;background:#fff;overflow:hidden;min-width:0}
+.tour-directory-image{display:block;width:100%;height:205px;object-fit:cover;background:#e8eee9}
+.tour-directory-card-body{padding:22px}
+@media(max-width:650px){.tour-directory-image{height:220px}.tour-directory-card-body{padding:20px}}
