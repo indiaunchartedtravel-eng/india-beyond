@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Compass, Heart, MapPin, ShieldCheck } from "lucide-react";
 
+import SiteChrome from "../components/SiteChrome";
 export const metadata: Metadata = {
   title: "About India Uncharted | Travel Differently",
   description: "Learn about India Uncharted, an India-focused travel company creating private journeys, regional experiences and wellness holiday enquiries.",
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  return <main className="editorial-page">
+  return <SiteChrome><main className="editorial-page">
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><span>About India Uncharted</span></nav>
     <header className="editorial-hero">
       <div className="eyebrow">TRAVEL DIFFERENTLY · INDIA UNCHARTED</div>
@@ -28,5 +29,5 @@ export default function AboutPage() {
       <div><div className="eyebrow dark">HOW IT WORKS</div><h2>From first idea to confirmed plan.</h2><ol><li>Share your dates, group size, budget range and interests.</li><li>We plan the route and coordinate the services required, using specialist local providers where needed.</li><li>You receive a written proposal with the services, price, inclusions and conditions stated.</li><li>Your booking is confirmed only after service availability, operating arrangements and payment terms are agreed in writing.</li></ol></div>
       <div style={{background:"#f6f5ef",padding:28,borderRadius:10}}><div className="eyebrow dark">FIND US</div><h2>India Uncharted</h2><p><MapPin size={15} style={{display:"inline",verticalAlign:"middle"}}/> Killi Khana, Jodhpur, Rajasthan, India</p><p><a href="mailto:indiaunchartedtravel@gmail.com">indiaunchartedtravel@gmail.com</a> · <a href="tel:+918005967178">+91 8005967178</a></p><Link className="search-btn" href="/contact">Contact our team <ArrowRight size={16}/></Link></div>
     </section>
-  </main>;
+  </main></SiteChrome>;
 }
