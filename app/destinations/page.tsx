@@ -7,8 +7,8 @@ import SiteChrome from "../components/SiteChrome";
 export const metadata: Metadata = {
   title: "India Destinations & Travel Guides",
   description: "Explore India destination guides from Delhi, Agra and Rajasthan to Hampi, Varanasi, Kerala, Himachal Pradesh, Sikkim and more. Find highlights, seasons and trip ideas.",
-  alternates: { canonical: "https://indiauncharted.com/destinations" },
-  openGraph: { title: "Explore India Destinations | India Uncharted", description: "Browse destination guides and plan a thoughtful India holiday.", url: "https://indiauncharted.com/destinations", type: "website" }
+  alternates: { canonical: "https://www.indiauncharted.com/destinations" },
+  openGraph: { title: "Explore India Destinations | India Uncharted", description: "Browse destination guides and plan a thoughtful India holiday.", url: "https://www.indiauncharted.com/destinations", type: "website" }
 };
 
 const destinationPhotos: Record<string,string> = {
