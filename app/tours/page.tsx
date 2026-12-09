@@ -15,8 +15,8 @@ const fallbackTourImage = "https://images.unsplash.com/photo-1524492412937-b2807
 export const metadata: Metadata = {
   title: "India Tour Packages & Private Journeys",
   description: "Explore Rajasthan, Golden Triangle, wildlife, heritage and regional India tour itineraries. Request a personalised quote with confirmed dates, hotels and services.",
-  alternates: { canonical: "https://indiauncharted.com/tours" },
-  openGraph: { title: "India Tours & Private Journeys | India Uncharted", description: "Browse thoughtfully planned India tours and request a personalised itinerary.", url: "https://indiauncharted.com/tours", type: "website" }
+  alternates: { canonical: "https://www.indiauncharted.com/tours" },
+  openGraph: { title: "India Tours & Private Journeys | India Uncharted", description: "Browse thoughtfully planned India tours and request a personalised itinerary.", url: "https://www.indiauncharted.com/tours", type: "website" }
 };
 
 export default function ToursDirectoryPage() {
