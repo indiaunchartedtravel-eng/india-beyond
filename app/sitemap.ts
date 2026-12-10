@@ -80,7 +80,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...wellnessPackages.map((programme) => ({ url: site + '/wellness/programmes/' + programme.slug, changeFrequency: 'monthly' as const, priority: 0.8 })),
     { url: site + '/blog', changeFrequency: 'weekly', priority: 0.8 },
     ...cmsPages.map((page) => ({
-      url: site + '/pages/' + page.slug,
+      url: site + '/' + page.slug,
       ...(page.updated_at && !Number.isNaN(Date.parse(page.updated_at)) ? { lastModified: new Date(page.updated_at) } : {}),
       changeFrequency: 'monthly' as const,
       priority: 0.65,
