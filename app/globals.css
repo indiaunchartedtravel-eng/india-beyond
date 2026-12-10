@@ -652,3 +652,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .editorial-place-card img{height:125px}
   .editorial-place-card>div{padding:14px}
 }
+
+/* Tour-detail hero photography */
+.tour-visual-hero{background-size:cover;background-position:center 48%;isolation:isolate;min-height:490px;display:flex;align-items:center}
+.tour-visual-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,31,27,.9) 0%,rgba(13,31,27,.72) 52%,rgba(13,31,27,.24) 100%);z-index:-1}
+.tour-visual-hero:after{z-index:-1}
+.tour-hero-copy{position:relative;max-width:850px}
+.tour-hero-copy .tour-hero-price{margin-top:24px}
+@media(max-width:650px){
+  .tour-visual-hero{min-height:540px;padding:38px 7%;background-position:center}
+  .tour-visual-hero:before{background:linear-gradient(90deg,rgba(13,31,27,.9),rgba(13,31,27,.62))}
+}
