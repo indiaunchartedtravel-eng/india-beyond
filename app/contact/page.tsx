@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 
 import SiteChrome from "../components/SiteChrome";
+import ContactEnquiryForm from "./ContactEnquiryForm";
 export const metadata: Metadata = {
   title: "Contact India Uncharted | Plan Your India Trip",
   description: "Contact India Uncharted in Jodhpur to discuss private India tours, group departures, local experiences and wellness retreat enquiries.",
@@ -29,6 +30,6 @@ export default function ContactPage() {
       </a>
       <article style={{border:"1px solid #d8e4dc",borderRadius:10,padding:24}}><h2 style={{marginTop:0}}>What to share</h2><p>Tell us your arrival and departure dates, number of travellers, destinations, interests and approximate budget. We will review the request before preparing a proposal.</p></article>
     </section>
-    <section className="editorial-final-cta" style={{maxWidth:900,margin:"0 auto 70px",padding:"38px 24px",textAlign:"center"}}><h2>Ready to share your travel idea?</h2><p>Send your trip details through our enquiry form. Your request is not a confirmed booking; we will check availability and reply with the next steps.</p><Link className="search-btn" href="/#enquiry">Send a trip enquiry <ArrowRight size={16}/></Link></section>
+    <section style={{maxWidth:900,margin:"0 auto 80px",padding:"0 24px"}}><div className="eyebrow dark">TRAVEL ENQUIRY</div><h2 style={{fontSize:"clamp(28px,4vw,42px)",margin:"12px 0"}}>Tell us about the journey you have in mind.</h2><p style={{maxWidth:650,lineHeight:1.7,marginBottom:24}}>Share your dates, destination and group details. We will review your request and contact you with the next steps.</p><ContactEnquiryForm /></section>
   </main></SiteChrome>;
 }
