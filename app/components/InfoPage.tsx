@@ -1,12 +1,17 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import SiteChrome from "./SiteChrome";
 type InfoPageProps = { eyebrow: string; title: string; intro: string; sections: { title: string; body: string }[] };
 export default function InfoPage({eyebrow,title,intro,sections}:InfoPageProps){
- return <SiteChrome><main className="editorial-page"><nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><span>{title}</span></nav>
- <header className="editorial-hero"><div className="eyebrow">{eyebrow} · INDIA UNCHARTED</div><h1>{title}</h1><p>{intro}</p></header>
- <article style={{maxWidth:920,margin:"0 auto",padding:"52px 24px 90px"}}>
- {sections.map((s,i)=><section key={s.title} style={{padding:"0 0 26px",marginBottom:26,borderBottom:"1px solid #e6e9e3"}}><div className="eyebrow dark">SECTION 0{i+1}</div><h2 style={{fontSize:25,margin:"10px 0"}}>{s.title}</h2><p style={{fontSize:15,lineHeight:1.9,color:"#5f6d66",whiteSpace:"pre-line"}}>{s.body}</p></section>)}
- <div className="editorial-final-cta"><h2>Need clarification?</h2><p>Contact India Uncharted before submitting personal information or making a booking decision.</p><Link className="search-btn" href="/contact">Contact our team <ArrowRight size={16}/></Link></div>
- </article></main></SiteChrome>;
+ return <SiteChrome><main className="editorial-page info-page">
+  <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><span>{title}</span></nav>
+  <header className="editorial-hero"><div className="eyebrow">{eyebrow} · INDIA UNCHARTED</div><h1>{title}</h1><p>{intro}</p><div className="editorial-hero-meta"><span><CheckCircle2 size={14}/> Clear information before you decide</span><span>India Uncharted customer support</span></div></header>
+  <div className="info-page-layout">
+   <aside className="info-page-aside"><span className="eyebrow dark">HERE TO HELP</span><h2>Good decisions start with clear details.</h2><p>Read the information below and contact our team if anything about your proposed trip or booking is unclear.</p><Link href="/contact">Contact India Uncharted <ArrowRight size={15}/></Link></aside>
+   <article className="info-page-sections">
+    {sections.map((s,i)=><section className="info-page-section" key={s.title}><span className="info-page-number">{String(i+1).padStart(2,"0")}</span><div><h2>{s.title}</h2><p>{s.body}</p></div></section>)}
+    <div className="info-page-final"><span className="eyebrow">NEED A PERSON TO HELP?</span><h2>Talk through the details with us.</h2><p>We can clarify your enquiry, quotation or the conditions that apply to a proposed service.</p><Link className="search-btn" href="/contact">Contact our team <ArrowRight size={16}/></Link></div>
+   </article>
+  </div>
+ </main></SiteChrome>;
 }
