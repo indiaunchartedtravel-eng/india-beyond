@@ -1,0 +1,53 @@
+'use client';
+
+import { useState, type FormEvent } from 'react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
+
+export default function ContactEnquiryForm() {
+  const [form, setForm] = useState({ name: '', email: '', phone: '', country: '', destination: '', date: '', departure: '', travellers: '2', budget: '', message: '' });
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
+  const update = (key: keyof typeof form, value: string) => setForm(current => ({ ...current, [key]: value }));
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    setError('');
+    try {
+      const response = await fetch('/api/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'We could not submit your enquiry. Please try again.');
+      setSent(true);
+      setForm({ name: '', email: '', phone: '', country: '', destination: '', date: '', departure: '', travellers: '2', budget: '', message: '' });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const fieldStyle = { width: '100%', padding: 13, border: '1px solid #dce3dd', borderRadius: 6, font: 'inherit', color: '#19332d', background: '#fff' } as const;
+
+  if (sent) return <div role="status" className="wellness-detail-note"><CheckCircle2 /><div><b>Thank you. Your enquiry has been received.</b><p>Our team will review your travel details and get back to you. This is an enquiry, not a confirmed booking.</p></div></div>;
+
+  return <form onSubmit={submit} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(230px,1fr))', gap: 16, border: '1px solid #e3e8e3', borderRadius: 10, padding: 24, background: '#fff' }}>
+    <label>Full name *<input required autoComplete="name" value={form.name} onChange={e => update('name', e.target.value)} style={fieldStyle} /></label>
+    <label>Email address *<input required type="email" autoComplete="email" value={form.email} onChange={e => update('email', e.target.value)} style={fieldStyle} /></label>
+    <label>WhatsApp / phone *<input required type="tel" autoComplete="tel" value={form.phone} onChange={e => update('phone', e.target.value)} style={fieldStyle} /></label>
+    <label>Country of residence<input autoComplete="country-name" value={form.country} onChange={e => update('country', e.target.value)} style={fieldStyle} /></label>
+    <label>Where would you like to travel? *<input required placeholder="e.g. Rajasthan, Kerala, Goa" value={form.destination} onChange={e => update('destination', e.target.value)} style={fieldStyle} /></label>
+    <label>Arrival date *<input required type="date" min={new Date().toISOString().slice(0, 10)} value={form.date} onChange={e => update('date', e.target.value)} style={fieldStyle} /></label>
+    <label>Departure date<input type="date" min={form.date || new Date().toISOString().slice(0, 10)} value={form.departure} onChange={e => update('departure', e.target.value)} style={fieldStyle} /></label>
+    <label>Travellers<select value={form.travellers} onChange={e => update('travellers', e.target.value)} style={fieldStyle}>{['1','2','3','4','5','6+'].map(value => <option key={value} value={value}>{value} {value === '1' ? 'traveller' : 'travellers'}</option>)}</select></label>
+    <label>Approximate budget per person<select value={form.budget} onChange={e => update('budget', e.target.value)} style={fieldStyle}><option value="">Please select</option><option>Under ₹25,000</option><option>₹25,000–₹50,000</option><option>₹50,000–₹1,00,000</option><option>₹1,00,000–₹2,00,000</option><option>Above ₹2,00,000</option><option>Flexible / need advice</option></select></label>
+    <label style={{ gridColumn: '1 / -1' }}>Tell us about your trip<textarea rows={5} value={form.message} onChange={e => update('message', e.target.value)} placeholder="Interests, preferred pace, destinations or special requests…" style={fieldStyle} /></label>
+    <button type="submit" disabled={busy} className="search-btn" style={{ border: 0, cursor: busy ? 'wait' : 'pointer', justifySelf: 'start' }}>{busy ? 'Sending enquiry…' : <>Send travel enquiry <ArrowRight size={16} /></>}</button>
+    {error && <p role="alert" style={{ color: '#a32626', gridColumn: '1 / -1' }}>{error}</p>}
+    <small style={{ gridColumn: '1 / -1', color: '#64736c' }}>Your details will be used to respond to this request. Sending this form does not confirm a reservation. Prices and availability are confirmed in writing.</small>
+  </form>;
+}
