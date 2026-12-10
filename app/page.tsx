@@ -2,14 +2,16 @@ import type { Metadata } from 'next';
 import { HomePageClient } from './home-client';
 
 const site = 'https://indiauncharted.com';
+const pageTitle = 'India Tours & Tailor-Made Holidays | India Uncharted';
+const pageDescription = 'Discover India through tailor-made tours, Rajasthan holidays, Golden Triangle routes, Goa wellness escapes and private journeys planned around you.';
 
 export const metadata: Metadata = {
-  title: 'Private India Tours & Tailor-Made Holidays | India Uncharted',
-  description: 'Plan a private, tailor-made India holiday with local insight. Explore Rajasthan, the Golden Triangle, Goa, Kashmir, wildlife, heritage and wellness journeys with India Uncharted.',
+  title: pageTitle,
+  description: pageDescription,
   alternates: { canonical: site },
   openGraph: {
-    title: 'Private India Tours & Tailor-Made Holidays | India Uncharted',
-    description: 'Discover India through private, tailor-made journeys across Rajasthan, the Golden Triangle, Goa, Kashmir, wildlife and heritage destinations.',
+    title: pageTitle,
+    description: pageDescription,
     url: site,
     siteName: 'India Uncharted',
     type: 'website',
@@ -17,8 +19,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Private India Tours & Tailor-Made Holidays | India Uncharted',
-    description: 'Discover private, tailor-made journeys across India with India Uncharted.'
+    title: pageTitle,
+    description: pageDescription
   },
   robots: { index: true, follow: true }
 };
