@@ -118,7 +118,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
     <header
       className={heroImage ? "editorial-hero destination-visual-hero" : "editorial-hero"}
       style={heroImage ? { backgroundImage: `url("${heroImage}")` } : undefined}
-      role={heroImage ? "img" : undefined}
+      role={heroImage ? "group" : undefined}
       aria-label={heroImage ? `${d.name} destination photography` : undefined}
     >
       <div className="destination-hero-copy">
