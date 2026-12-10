@@ -107,14 +107,32 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
   };
   const availableServices = serviceLinks[d.slug] || [];
   const businessInsight = destinationBusinessInsights[d.slug];
+  const heroImage = destinationImages[d.slug];
+  const getPlaceImage = (name: string) => {
+    const key = name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return destinationImages[key];
+  };
   return <SiteChrome><main className="editorial-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/#destinations">Destinations</Link><span>/</span><span>{d.name}</span></nav>
-    <header className="editorial-hero"><div className="eyebrow">DESTINATION GUIDE · {d.region.toUpperCase()}</div><h1>Discover {d.name}</h1><p>{d.intro}</p><div className="editorial-hero-meta"><span>Suggested time: {d.suggestedDays}</span><span>Best time: {d.bestTime}</span></div><a className="search-btn editorial-cta" href={`/?destination=${encodeURIComponent(d.name)}#enquiry`}>Plan a {d.name} trip <span>→</span></a></header>
+    <header
+      className={heroImage ? "editorial-hero destination-visual-hero" : "editorial-hero"}
+      style={heroImage ? { backgroundImage: `url("${heroImage}")` } : undefined}
+      role={heroImage ? "img" : undefined}
+      aria-label={heroImage ? `${d.name} destination photography` : undefined}
+    >
+      <div className="destination-hero-copy">
+        <div className="eyebrow">DESTINATION GUIDE · {d.region.toUpperCase()}</div>
+        <h1>Discover {d.name}</h1>
+        <p>{d.intro}</p>
+        <div className="editorial-hero-meta"><span>Suggested time: {d.suggestedDays}</span><span>Best time: {d.bestTime}</span></div>
+        <a className="search-btn editorial-cta" href={`/?destination=${encodeURIComponent(d.name)}#enquiry`}>Plan a {d.name} trip <span>→</span></a>
+      </div>
+    </header>
     <div className="editorial-layout"><article className="editorial-content">
       <section><div className="eyebrow dark">WHY VISIT</div><h2>A region with many ways to travel</h2><p>{d.intro}</p><div className="editorial-chip-list">{d.idealFor.map(x=><span key={x}>{x}</span>)}</div></section>
       <section><div className="eyebrow dark">EXPERIENCES TO LOOK FOR</div><h2>Highlights of {d.name}</h2><ul className="editorial-check-list">{d.highlights.map(x=><li key={x}>{x}</li>)}</ul></section>
-      <section><div className="eyebrow dark">PLACES TO EXPLORE</div><h2>Where to go in {d.name}</h2><div className="editorial-place-grid">{d.places.map(p=><div key={p.name}><h3>{p.name}</h3><p>{p.detail}</p></div>)}</div></section>
+      <section><div className="eyebrow dark">PLACES TO EXPLORE</div><h2>Where to go in {d.name}</h2><div className="editorial-place-grid">{d.places.map(p=>{const image=getPlaceImage(p.name);return <div className={image ? "editorial-place-card has-image" : "editorial-place-card"} key={p.name}>{image&&<img src={image} alt={`${p.name}, ${d.name}`} loading="lazy"/>}<div><h3>{p.name}</h3><p>{p.detail}</p></div></div>;})}</div></section>
       {availableServices.length>0&&<section><div className="eyebrow dark">SERVICES IN THIS DESTINATION</div><h2>Ways to explore {d.name} with India Uncharted</h2><p>These are the service areas currently associated with this destination. Exact operating arrangements, providers, prices and dates are confirmed individually before booking.</p><div className="editorial-tour-grid">{availableServices.map(service=><Link className="editorial-tour-card" href={service.href} key={service.title}><span>AVAILABLE SERVICE AREA</span><h3>{service.title}</h3><p>{service.description}</p><b>Explore service →</b></Link>)}</div></section>}
       {businessInsight&&<section><div className="eyebrow dark">INDIA UNCHARTED · TRIP IDEAS</div><h2>How we can arrange a {d.name} holiday</h2><p>{businessInsight.opportunity}</p><h3>Trip ideas to enquire about</h3><ul className="editorial-check-list">{businessInsight.products.map(x=><li key={x}>{x}</li>)}</ul><h3>Who this destination suits</h3><p>{businessInsight.customers}</p><h3>What we check before confirming</h3><p>{businessInsight.operatingFocus}</p><p>India Uncharted plans and coordinates the booking. The exact itinerary, local delivery partners where used, inclusions, operating dates and price are confirmed in writing before booking.</p></section>}
       <section><div className="eyebrow dark">WHEN TO TRAVEL</div><h2>Best time to visit</h2><p>{d.bestTime}</p></section>
