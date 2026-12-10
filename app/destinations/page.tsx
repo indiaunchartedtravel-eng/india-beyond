@@ -6,8 +6,8 @@ import SiteChrome from "../components/SiteChrome";
 import { uniqueTravelPhoto } from "../../lib/visual-assets";
 
 export const metadata: Metadata = {
-  title: "Explore India Destinations | Rajasthan, Kerala, Goa & More",
-  description: "Choose where to travel in India. Explore destination guides, suggested trip lengths and ideas for Rajasthan, Goa, Kerala, Kashmir, the Himalayas and more.",
+  title: "Rajasthan & India Travel Destinations | India Uncharted",
+  description: "Explore Rajasthan first, from Jaipur and Jodhpur to Jaisalmer and Udaipur, then discover destination guides for private holidays across India.",
   alternates: { canonical: "https://indiauncharted.com/destinations" },
   openGraph: { title: "Explore India Destinations | India Uncharted", description: "Find the region that fits your interests, then shape a journey around your dates and pace.", url: "https://indiauncharted.com/destinations", type: "website" }
 };
@@ -18,7 +18,7 @@ export default function DestinationsDirectoryPage() {
     <header className="editorial-hero">
       <div className="eyebrow">INDIA UNCHARTED · DESTINATION GUIDE</div>
       <h1>Every region has its own story. Find yours.</h1>
-      <p>From Rajasthan’s forts and desert towns to Kerala’s backwaters, Goa’s coastline and the Himalayan landscapes, start with the places that interest you. We can help shape the route, pace and practical arrangements.</p>
+      <p>Begin with Rajasthan’s forts, desert towns and heritage cities, or explore other regions of India. We help shape private journeys around your dates, interests and pace.</p>
       <div className="editorial-hero-meta"><span><MapPin size={14}/> {destinations.length} destination guides</span><span><Compass size={14}/> Ideas across India</span><span>Private trip enquiries</span></div>
       <Link className="search-btn editorial-cta" href="/#enquiry">Plan a trip around my interests <ArrowRight size={16}/></Link>
     </header>
@@ -27,7 +27,7 @@ export default function DestinationsDirectoryPage() {
       <p>Browse a destination for inspiration, then open its guide for highlights, suggested time and related journey ideas. Travel dates, routes and local services are checked individually before a quotation is confirmed.</p>
     </section>
     <section className="destination-directory-grid">
-      {destinations.map((d,index)=><article className="destination-directory-card" key={d.slug}>
+      {[...destinations].sort((a,b)=>{const priority=["rajasthan","jaipur","jodhpur","jaisalmer","udaipur","ranthambore"];const ai=priority.indexOf(a.slug);const bi=priority.indexOf(b.slug);return (ai<0?999:ai)-(bi<0?999:bi);}).map((d,index)=><article className="destination-directory-card" key={d.slug}>
         <Link href={"/destinations/"+d.slug} className="destination-directory-image-link" aria-label={`Explore ${d.name}`}>
           <img src={uniqueTravelPhoto(index+16)} alt={`${d.name} travel destination in India`} loading="lazy"/>
           <span className="destination-directory-image-label">{d.region}</span>
