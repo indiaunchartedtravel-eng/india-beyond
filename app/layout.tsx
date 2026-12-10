@@ -12,8 +12,6 @@ export const metadata: Metadata = {
   description: defaultDescription,
   keywords: ['India tours', 'tailor-made India holidays', 'private India tours', 'Rajasthan tour packages', 'Golden Triangle tours', 'Goa wellness holidays', 'India travel planner'],
   alternates: { canonical: '/' },
-  openGraph: { title: defaultTitle, description: defaultDescription, type: 'website', url: siteUrl, siteName: 'India Uncharted', locale: 'en_IN' },
-  twitter: { card: 'summary_large_image', title: defaultTitle, description: defaultDescription },
   robots: { index: true, follow: true },
   openGraph: { title: defaultTitle, description: defaultDescription, type: 'website', url: siteUrl, siteName: 'India Uncharted', locale: 'en_IN', images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'India Uncharted tailor-made India journeys' }] },
   twitter: { card: 'summary_large_image', title: defaultTitle, description: defaultDescription, images: ['/og-image.jpg'] }
