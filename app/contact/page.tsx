@@ -23,6 +23,12 @@ export default function ContactPage() {
       <article style={{border:"1px solid #e3e8e3",borderRadius:10,padding:24}}><Phone/><h2>Call</h2><p>Speak with the India Uncharted team.</p><a href="tel:+918005967178">+91 8005967178</a></article>
       <article style={{border:"1px solid #e3e8e3",borderRadius:10,padding:24}}><MapPin/><h2>Office</h2><p>Killi Khana, Jodhpur, Rajasthan, India.</p><p>Contact us before visiting so we can confirm availability.</p></article>
     </section>
-    <section className="editorial-final-cta" style={{maxWidth:900,margin:"0 auto 70px",padding:"38px 24px",textAlign:"center"}}><h2>Ready to share your travel idea?</h2><p>Use the website enquiry form to tell us about your destination, dates and group size.</p><Link className="search-btn" href="/#enquiry">Send a trip enquiry <ArrowRight size={16}/></Link></section>
+    <section style={{maxWidth:900,margin:"0 auto 28px",padding:"0 24px",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:16}}>
+      <a href="https://wa.me/918005967178?text=Hello%20India%20Uncharted%2C%20I%20would%20like%20to%20plan%20a%20trip%20in%20India." target="_blank" rel="noopener noreferrer" style={{border:"1px solid #d8e4dc",borderRadius:10,padding:24,textDecoration:"none",color:"inherit"}}>
+        <h2 style={{marginTop:0}}>WhatsApp</h2><p>Message us with your travel dates, destinations and group size.</p><b>Start a WhatsApp conversation →</b>
+      </a>
+      <article style={{border:"1px solid #d8e4dc",borderRadius:10,padding:24}}><h2 style={{marginTop:0}}>What to share</h2><p>Tell us your arrival and departure dates, number of travellers, destinations, interests and approximate budget. We will review the request before preparing a proposal.</p></article>
+    </section>
+    <section className="editorial-final-cta" style={{maxWidth:900,margin:"0 auto 70px",padding:"38px 24px",textAlign:"center"}}><h2>Ready to share your travel idea?</h2><p>Send your trip details through our enquiry form. Your request is not a confirmed booking; we will check availability and reply with the next steps.</p><Link className="search-btn" href="/#enquiry">Send a trip enquiry <ArrowRight size={16}/></Link></section>
   </main></SiteChrome>;
 }
