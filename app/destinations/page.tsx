@@ -1,44 +1,48 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
-import { destinations, destinationBusinessInsights } from "../../lib/travel-data";
-
+import { ArrowRight, MapPin, Compass } from "lucide-react";
+import { destinations } from "../../lib/travel-data";
 import SiteChrome from "../components/SiteChrome";
 import { uniqueTravelPhoto } from "../../lib/visual-assets";
-export const metadata: Metadata = {
-  title: "India Destinations & Travel Guides",
-  description: "Explore India destination guides from Delhi, Agra and Rajasthan to Hampi, Varanasi, Kerala, Himachal Pradesh, Sikkim and more. Find highlights, seasons and trip ideas.",
-  alternates: { canonical: "https://indiauncharted.com/destinations" },
-  openGraph: { title: "Explore India Destinations | India Uncharted", description: "Browse destination guides and plan a thoughtful India holiday.", url: "https://indiauncharted.com/destinations", type: "website" }
-};
 
-const destinationPhotos: Record<string,string> = {
-  rajasthan:"https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=85",
-  kerala:"https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=85",
-  goa:"https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=85",
-  kashmir:"https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=85",
-  himachal:"https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=85",
-  ladakh:"https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=85",
-  default:"https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=85"
+export const metadata: Metadata = {
+  title: "Explore India Destinations | Rajasthan, Kerala, Goa & More",
+  description: "Choose where to travel in India. Explore destination guides, suggested trip lengths and ideas for Rajasthan, Goa, Kerala, Kashmir, the Himalayas and more.",
+  alternates: { canonical: "https://indiauncharted.com/destinations" },
+  openGraph: { title: "Explore India Destinations | India Uncharted", description: "Find the region that fits your interests, then shape a journey around your dates and pace.", url: "https://indiauncharted.com/destinations", type: "website" }
 };
 
 export default function DestinationsDirectoryPage() {
-  return <SiteChrome><main className="editorial-page">
+  return <SiteChrome><main className="editorial-page destination-directory">
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><span>Destinations</span></nav>
     <header className="editorial-hero">
-      <div className="eyebrow">INDIA UNCHARTED · DESTINATION GUIDES</div>
-      <h1>Find the India that speaks to you.</h1>
-      <p>From the Golden Triangle and Rajasthan to Hampi, Odisha, the Himalayas and Kerala, explore India’s major regions and cultural destinations. Plan your route, season and pace with India Uncharted.</p>
-      <div className="editorial-hero-meta"><span>{destinations.length} destination guides</span><span>Across India</span><span>Private trips and group ideas</span></div>
+      <div className="eyebrow">INDIA UNCHARTED · DESTINATION GUIDE</div>
+      <h1>Every region has its own story. Find yours.</h1>
+      <p>From Rajasthan’s forts and desert towns to Kerala’s backwaters, Goa’s coastline and the Himalayan landscapes, start with the places that interest you. We can help shape the route, pace and practical arrangements.</p>
+      <div className="editorial-hero-meta"><span><MapPin size={14}/> {destinations.length} destination guides</span><span><Compass size={14}/> Ideas across India</span><span>Private trip enquiries</span></div>
+      <Link className="search-btn editorial-cta" href="/#enquiry">Plan a trip around my interests <ArrowRight size={16}/></Link>
     </header>
-    <section style={{maxWidth:1180,margin:"0 auto",padding:"56px 22px 90px",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(270px,1fr))",gap:20}}>
-      {destinations.map((d,index)=><article key={d.slug} style={{border:"1px solid #e3e8e3",borderRadius:12,padding:24,background:"#fff"}}>
-        <img src={uniqueTravelPhoto(index+16)} alt={`${d.name} destination in India`} loading="lazy" style={{width:"100%",height:190,objectFit:"cover",borderRadius:8,marginBottom:18}}/>
-        <div className="eyebrow dark">{d.region}</div>{destinationBusinessInsights[d.slug]&&<div style={{fontSize:11,fontWeight:700,letterSpacing:".08em",textTransform:"uppercase",color:"#54715f",marginTop:8}}>BUSINESS PRIORITY · {destinationBusinessInsights[d.slug].priority}</div>}<h2 style={{fontSize:25,margin:"12px 0"}}>{d.name}</h2>
-        <p style={{fontSize:14,lineHeight:1.8,color:"#64736b"}}>{d.intro}</p>{destinationBusinessInsights[d.slug]&&<p style={{fontSize:13,lineHeight:1.7,color:"#52665a"}}>{destinationBusinessInsights[d.slug].opportunity.split(". ")[0]}.</p>}
-        <p style={{fontSize:12,color:"#64736b",margin:"16px 0"}}><MapPin size={14} style={{display:"inline",verticalAlign:"middle"}}/> Suggested time: {d.suggestedDays}</p>
-        <Link className="deals-view-all" href={"/destinations/"+d.slug}>Explore {d.name} <ArrowRight size={15}/></Link>
+    <section className="destination-directory-intro">
+      <div><span className="eyebrow dark">CHOOSE YOUR REGION</span><h2>Where would you like to go?</h2></div>
+      <p>Browse a destination for inspiration, then open its guide for highlights, suggested time and related journey ideas. Travel dates, routes and local services are checked individually before a quotation is confirmed.</p>
+    </section>
+    <section className="destination-directory-grid">
+      {destinations.map((d,index)=><article className="destination-directory-card" key={d.slug}>
+        <Link href={"/destinations/"+d.slug} className="destination-directory-image-link" aria-label={`Explore ${d.name}`}>
+          <img src={uniqueTravelPhoto(index+16)} alt={`${d.name} travel destination in India`} loading="lazy"/>
+          <span className="destination-directory-image-label">{d.region}</span>
+        </Link>
+        <div className="destination-directory-copy">
+          <div className="destination-directory-meta"><span>DESTINATION GUIDE</span><span><MapPin size={13}/> {d.suggestedDays}</span></div>
+          <h2><Link href={"/destinations/"+d.slug}>{d.name}</Link></h2>
+          <p>{d.intro}</p>
+          <Link className="destination-directory-link" href={"/destinations/"+d.slug}>Explore destination <ArrowRight size={15}/></Link>
+        </div>
       </article>)}
+    </section>
+    <section className="destination-directory-cta">
+      <div><span className="eyebrow">NOT SURE WHERE TO START?</span><h2>Tell us what you want from your India trip.</h2><p>Share your dates, interests, group size and preferred pace. We can suggest a practical route for you to consider.</p></div>
+      <Link className="search-btn" href="/#enquiry">Help me choose a destination <ArrowRight size={16}/></Link>
     </section>
   </main></SiteChrome>;
 }
