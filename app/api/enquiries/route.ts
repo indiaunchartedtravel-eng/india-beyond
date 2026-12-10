@@ -217,5 +217,29 @@ export async function POST(request: Request) {
     }
   }
 
-  return NextResponse.json({ ok: true, emailNotificationSent });
+  // Telegram is optional. A missing token/chat ID must never prevent an enquiry being saved.
+  let telegramNotificationSent = false;
+  const telegramToken = process.env.TELEGRAM_BOT_TOKEN;
+  const telegramChatId = process.env.TELEGRAM_CHAT_ID;
+  if (telegramToken && telegramChatId) {
+    const telegramText = [
+      "<b>New India Uncharted enquiry</b>",
+      ...Object.entries(enquiry)
+        .filter(([, value]) => value)
+        .map(([key, value]) => "<b>" + escapeHtml(key.replaceAll("_", " ")) + ":</b> " + escapeHtml(value)),
+    ].join("\\n");
+    try {
+      const telegramResponse = await fetch("https://api.telegram.org/bot" + telegramToken + "/sendMessage", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: telegramChatId, text: telegramText, parse_mode: "HTML", disable_web_page_preview: true }),
+        cache: "no-store",
+      });
+      telegramNotificationSent = telegramResponse.ok;
+    } catch {
+      telegramNotificationSent = false;
+    }
+  }
+
+  return NextResponse.json({ ok: true, emailNotificationSent, telegramNotificationSent });
 }
