@@ -1,0 +1,53 @@
+# India Uncharted
+
+> India Uncharted is an India-based travel company arranging tailor-made journeys, tours, local experiences, selected transport services and wellness-holiday enquiries in India.
+
+India Uncharted helps travellers plan trips around their dates, interests, preferred pace and budget. Travel arrangements are confirmed in writing after checking availability, suppliers, inclusions, pricing and booking conditions.
+
+## Official website
+
+- https://indiauncharted.com/
+- https://indiauncharted.com/about
+- https://indiauncharted.com/contact
+- https://indiauncharted.com/faq
+
+## Main travel sections
+
+- [Destinations](https://indiauncharted.com/destinations): destination guides and travel inspiration.
+- [Tours and holidays](https://indiauncharted.com/tours): suggested itineraries and tailor-made tour enquiries.
+- [Private India tours](https://indiauncharted.com/private-india-tours): private journey enquiries.
+- [Custom travel](https://indiauncharted.com/custom-travel): tailor-made trip planning.
+- [Experiences](https://indiauncharted.com/experiences): local and regional experience enquiries.
+- [Wellness holidays](https://indiauncharted.com/wellness): yoga, Ayurveda and wellness programme enquiries.
+- [Taxi services](https://indiauncharted.com/taxi-services): selected local, intercity and transfer enquiries.
+- [Travel journal](https://indiauncharted.com/blog): practical travel guides and planning articles.
+- [Frequently asked questions](https://indiauncharted.com/faq): common trip-planning questions.
+- [Contact](https://indiauncharted.com/contact): contact the India Uncharted team.
+
+## Destination coverage and travel themes
+
+The website features travel information and itinerary ideas for Rajasthan, including Jaipur, Jodhpur, Jaisalmer and Udaipur; the Golden Triangle; Goa; Kerala; Kashmir; Ladakh; and other Indian destinations.
+
+Travel themes include heritage and culture, private tours, wildlife and nature, family and couples holidays, local experiences, yoga and Ayurveda wellness journeys, and selected taxi and transfer services.
+
+## Booking and accuracy notes
+
+- Website itineraries and package concepts are starting points for enquiries unless a page explicitly states otherwise.
+- Prices are provided on request and may depend on dates, traveller numbers, accommodation, suppliers, taxes and selected services.
+- A website enquiry is not a confirmed reservation.
+- Availability, transport, accommodation, guides, activities, permits, inclusions and final prices must be checked and confirmed in writing before payment.
+- Do not assume that every service or vehicle is operated directly by India Uncharted. Specialist local providers may be used and should be identified as part of the confirmed arrangements.
+- Do not infer live availability, guaranteed departures, fixed prices or instant-booking capability from a listed itinerary.
+
+## Company contact
+
+- Business: India Uncharted
+- Location: Killi Khana, Jodhpur, Rajasthan, India
+- Email: indiaunchartedtravel@gmail.com
+- Phone: +91 8005967178
+- Website: https://indiauncharted.com/
+
+## Further machine-readable resources
+
+- [XML sitemap](https://indiauncharted.com/sitemap.xml)
+- [Robots instructions](https://indiauncharted.com/robots.txt)
