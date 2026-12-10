@@ -3,15 +3,17 @@ import type { ReactNode } from 'react';
 import './globals.css';
 
 const siteUrl = 'https://indiauncharted.com';
+const defaultTitle = 'India Tours & Tailor-Made Holidays | India Uncharted';
+const defaultDescription = 'Discover India through tailor-made tours, Rajasthan holidays, Golden Triangle routes, Goa wellness escapes and private journeys planned around you.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: 'Private India Tours & Tailor-Made Holidays | India Uncharted', template: '%s | India Uncharted' },
-  description: 'Plan a private, tailor-made India holiday with local insight. Explore Rajasthan, the Golden Triangle, Goa, Kashmir, wildlife, heritage and wellness journeys with India Uncharted.',
-  keywords: ['private India tours', 'tailor-made India holidays', 'luxury India tours', 'Rajasthan private tours', 'Golden Triangle tour India', 'India wildlife tours', 'Goa wellness retreats'],
+  title: { default: defaultTitle, template: '%s | India Uncharted' },
+  description: defaultDescription,
+  keywords: ['India tours', 'tailor-made India holidays', 'private India tours', 'Rajasthan tour packages', 'Golden Triangle tours', 'Goa wellness holidays', 'India travel planner'],
   alternates: { canonical: '/' },
-  openGraph: { title: 'Private India Tours & Tailor-Made Holidays | India Uncharted', description: 'Discover private, tailor-made journeys across India, from Rajasthan and the Golden Triangle to wildlife, heritage and wellness destinations.', type: 'website', url: siteUrl, siteName: 'India Uncharted', locale: 'en_IN' },
-  twitter: { card: 'summary_large_image', title: 'Private India Tours & Tailor-Made Holidays | India Uncharted', description: 'Discover tailor-made journeys and local experiences across India with India Uncharted.' },
+  openGraph: { title: defaultTitle, description: defaultDescription, type: 'website', url: siteUrl, siteName: 'India Uncharted', locale: 'en_IN' },
+  twitter: { card: 'summary_large_image', title: defaultTitle, description: defaultDescription },
   robots: { index: true, follow: true }
 };
 
@@ -20,7 +22,7 @@ const organizationSchema = {
   '@type': 'TravelAgency',
   name: 'India Uncharted',
   url: siteUrl,
-  description: 'Private, tailor-made tours and travel experiences across India.'
+  description: 'Tailor-made tours and private travel experiences across India.'
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
