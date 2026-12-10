@@ -616,3 +616,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .tours-directory-note{max-width:1172px;margin:0 auto 70px;padding:0 24px;color:#78847d;font-size:12px;line-height:1.7}
 @media(max-width:850px){.destination-directory-grid,.tours-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tours-featured{grid-template-columns:1fr}.tours-featured>img{height:240px;min-height:240px}.tours-featured-copy{padding:30px}}
 @media(max-width:600px){.destination-directory-intro,.tours-directory-heading{grid-template-columns:1fr;gap:14px;padding:42px 20px 18px}.destination-directory-grid,.tours-directory-grid{grid-template-columns:1fr;padding:18px 18px 58px;gap:16px}.destination-directory-image-link,.tour-directory-image-link{height:220px}.destination-directory-copy p,.tour-directory-card-body>p{min-height:0}.tours-featured{margin:32px 18px 8px;padding:0}.tours-featured-copy{padding:25px 22px}.destination-directory-cta,.tours-directory-cta{margin:0 18px 32px;padding:28px 23px;display:block}.destination-directory-cta .search-btn,.tours-directory-cta .search-btn{margin-top:22px;width:100%}.tours-directory-note{padding:0 20px;margin-bottom:48px}}
+
+
+/* Customer information and policy pages */
+.info-page-layout{max-width:1160px;margin:0 auto;padding:56px 24px 86px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:58px;align-items:start}
+.info-page-aside{position:sticky;top:112px;padding:28px;background:#f5f2ea;border-radius:12px}
+.info-page-aside h2,.info-page-final h2{font-family:'Playfair Display',serif;font-size:30px;line-height:1.15;font-weight:500;margin:14px 0}
+.info-page-aside p,.info-page-final p{font-size:13px;line-height:1.8;color:#667571}
+.info-page-aside a{display:inline-flex;align-items:center;gap:8px;color:#244c43;font-size:12px;font-weight:700;text-decoration:none;margin-top:10px}
+.info-page-sections{min-width:0}
+.info-page-section{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:0 0 28px;margin:0 0 28px;border-bottom:1px solid #e6e9e3}
+.info-page-number{font-family:'Playfair Display',serif;font-size:25px;color:#b69a70}
+.info-page-section h2{font-family:'Playfair Display',serif;font-size:26px;line-height:1.2;font-weight:500;margin:0 0 10px}
+.info-page-section p{font-size:14px;line-height:1.9;color:#5f6d66;white-space:pre-line;margin:0}
+.info-page-final{margin-top:42px;padding:32px;border-radius:12px;background:#173d35;color:#fff}
+.info-page-final .eyebrow{color:#e5c99e}
+.info-page-final h2{color:#fff}
+.info-page-final p{color:#d9e2dc}
+.info-page-final .search-btn{margin-top:10px;background:#f5f1e8;color:#173d35}
+@media(max-width:760px){.info-page-layout{grid-template-columns:1fr;gap:30px;padding:38px 20px 60px}.info-page-aside{position:static}.info-page-section{grid-template-columns:36px 1fr;gap:12px}.info-page-section h2{font-size:23px}.info-page-final{padding:26px 22px}}
