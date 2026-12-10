@@ -14,7 +14,9 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   openGraph: { title: defaultTitle, description: defaultDescription, type: 'website', url: siteUrl, siteName: 'India Uncharted', locale: 'en_IN' },
   twitter: { card: 'summary_large_image', title: defaultTitle, description: defaultDescription },
-  robots: { index: true, follow: true }
+  robots: { index: true, follow: true },
+  openGraph: { title: defaultTitle, description: defaultDescription, type: 'website', url: siteUrl, siteName: 'India Uncharted', locale: 'en_IN', images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'India Uncharted tailor-made India journeys' }] },
+  twitter: { card: 'summary_large_image', title: defaultTitle, description: defaultDescription, images: ['/og-image.jpg'] }
 };
 
 const organizationSchema = {
@@ -22,7 +24,17 @@ const organizationSchema = {
   '@type': 'TravelAgency',
   name: 'India Uncharted',
   url: siteUrl,
-  description: 'Tailor-made tours and private travel experiences across India.'
+  email: 'indiaunchartedtravel@gmail.com',
+  telephone: '+91 8005967178',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Killi Khana',
+    addressLocality: 'Jodhpur',
+    addressRegion: 'Rajasthan',
+    addressCountry: 'IN'
+  },
+  areaServed: { '@type': 'Country', name: 'India' },
+  description: 'India-based travel operator arranging tailor-made tours, regional holidays, local experiences, transport and wellness travel enquiries across India.'
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
