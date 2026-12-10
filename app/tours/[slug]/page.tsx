@@ -9,6 +9,23 @@ import TourRouteMap from "../../components/tour-route-map";
 import SiteChrome from "../../components/SiteChrome";
 const site = "https://indiauncharted.com";
 const money = (n:number) => n > 0 ? "₹" + n.toLocaleString("en-IN") : "Price on request";
+const tourHeroImages: Record<string, string> = {
+  rajasthan: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1800&q=85",
+  jaipur: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1800&q=85",
+  jodhpur: "https://images.unsplash.com/photo-1598434192043-71111c1c7c48?auto=format&fit=crop&w=1800&q=85",
+  jaisalmer: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1800&q=85",
+  udaipur: "https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1800&q=85",
+  goa: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1800&q=85",
+  kerala: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1800&q=85",
+  kashmir: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1800&q=85",
+  ladakh: "https://images.unsplash.com/photo-1566837497312-7be7830ae9b1?auto=format&fit=crop&w=1800&q=85",
+  varanasi: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1800&q=85",
+};
+const tourImageFor = (region: string) => {
+  const text = region.toLowerCase();
+  const key = ["rajasthan","jaipur","jodhpur","jaisalmer","udaipur","goa","kerala","kashmir","ladakh","varanasi"].find((place) => text.includes(place));
+  return key ? tourHeroImages[key] : undefined;
+};
 export function generateStaticParams() { return tours.map((t) => ({ slug: t.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -29,12 +46,13 @@ export default async function TourPage({ params }: { params: Promise<{ slug: str
     t.region.toLowerCase().includes(item.region.toLowerCase()) ||
     item.region.toLowerCase().includes(t.region.toLowerCase())
   ).slice(0, 3);
+  const heroImage = tourImageFor(t.region);
   const jsonLd = { "@context":"https://schema.org", "@type":"TouristTrip", name:t.name, description:t.summary, touristType:t.bestFor, itinerary:t.itinerary.map(d=>({ "@type":"TouristAttraction", name:d.title, description:d.description })), url:`${site}/tours/${t.slug}` };
   const breadcrumbJsonLd = { "@context":"https://schema.org", "@type":"BreadcrumbList", itemListElement: [{ "@type":"ListItem", position: 1, name: "Home", item: site }, { "@type":"ListItem", position: 2, name: "India tours", item: `${site}/tours` }, { "@type":"ListItem", position: 3, name: t.name, item: `${site}/tours/${t.slug}` }] };
   return <SiteChrome><main className="editorial-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumbJsonLd)}}/>
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/#packages">Tours</Link><span>/</span><span>{t.name}</span></nav>
-    <header className="editorial-hero tour-editorial-hero"><div className="eyebrow">INDIA UNCHARTED · {t.category.toUpperCase()}</div><h1>{t.name}</h1><p>{t.summary}</p><div className="editorial-hero-meta"><span>{t.days} days / {t.days-1} nights</span><span>{t.region}</span><span>Private or small group, subject to confirmation</span></div><div className="tour-hero-price"><small>PRICE ON REQUEST</small><strong>{money(t.priceFrom)}</strong><span>Planning guide only · request a date-specific quote</span></div><a className="search-btn editorial-cta" href={`/?destination=${encodeURIComponent(t.region)}&package=${encodeURIComponent(t.name)}#enquiry`}>Request this tour <span>→</span></a></header>
+    <header className={heroImage ? "editorial-hero tour-editorial-hero tour-visual-hero" : "editorial-hero tour-editorial-hero"} style={heroImage ? {backgroundImage:`url("${heroImage}")`} : undefined} aria-label={heroImage ? `${t.region} tour photography` : undefined}><div className="tour-hero-copy"><div className="eyebrow">INDIA UNCHARTED · {t.category.toUpperCase()}</div><h1>{t.name}</h1><p>{t.summary}</p><div className="editorial-hero-meta"><span>{t.days} days / {t.days-1} nights</span><span>{t.region}</span><span>Private or small group, subject to confirmation</span></div><div className="tour-hero-price"><small>PRICE ON REQUEST</small><strong>{money(t.priceFrom)}</strong><span>Planning guide only · request a date-specific quote</span></div><a className="search-btn editorial-cta" href={`/?destination=${encodeURIComponent(t.region)}&package=${encodeURIComponent(t.name)}#enquiry`}>Request this tour <span>→</span></a></div></header>
     <div className="editorial-layout"><article className="editorial-content">
       <section><div className="eyebrow dark">AT A GLANCE</div><h2>Who this journey is for</h2><div className="editorial-chip-list">{t.bestFor.map(x=><span key={x}>{x}</span>)}</div><h2>Trip highlights</h2><ul className="editorial-check-list">{t.highlights.map(x=><li key={x}>{x}</li>)}</ul></section>
       <section><div className="eyebrow dark">EXPLORE THE ROUTE</div><h2>Your journey on the map</h2><TourRouteMap stops={t.region.split("·").map((stop) => stop.trim()).filter(Boolean)} /><p className="route-map-note">Route overview is indicative. Final stop order, overnight stays and road connections are confirmed in your personalised itinerary.</p></section>
