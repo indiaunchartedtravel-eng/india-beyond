@@ -30,8 +30,9 @@ export default async function TourPage({ params }: { params: Promise<{ slug: str
     item.region.toLowerCase().includes(t.region.toLowerCase())
   ).slice(0, 3);
   const jsonLd = { "@context":"https://schema.org", "@type":"TouristTrip", name:t.name, description:t.summary, touristType:t.bestFor, itinerary:t.itinerary.map(d=>({ "@type":"TouristAttraction", name:d.title, description:d.description })), url:`${site}/tours/${t.slug}` };
+  const breadcrumbJsonLd = { "@context":"https://schema.org", "@type":"BreadcrumbList", itemListElement: [{ "@type":"ListItem", position: 1, name: "Home", item: site }, { "@type":"ListItem", position: 2, name: "India tours", item: `${site}/tours` }, { "@type":"ListItem", position: 3, name: t.name, item: `${site}/tours/${t.slug}` }] };
   return <SiteChrome><main className="editorial-page">
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumbJsonLd)}}/>
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/#packages">Tours</Link><span>/</span><span>{t.name}</span></nav>
     <header className="editorial-hero tour-editorial-hero"><div className="eyebrow">INDIA UNCHARTED · {t.category.toUpperCase()}</div><h1>{t.name}</h1><p>{t.summary}</p><div className="editorial-hero-meta"><span>{t.days} days / {t.days-1} nights</span><span>{t.region}</span><span>Private or small group, subject to confirmation</span></div><div className="tour-hero-price"><small>PRICE ON REQUEST</small><strong>{money(t.priceFrom)}</strong><span>Planning guide only · request a date-specific quote</span></div><a className="search-btn editorial-cta" href={`/?destination=${encodeURIComponent(t.region)}&package=${encodeURIComponent(t.name)}#enquiry`}>Request this tour <span>→</span></a></header>
     <div className="editorial-layout"><article className="editorial-content">
