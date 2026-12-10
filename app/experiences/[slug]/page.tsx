@@ -9,7 +9,9 @@ const site = "https://indiauncharted.com";
 export function generateStaticParams(){ return experiences.map(item=>({slug:item.slug})); }
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{
   const {slug}=await params; const item=experiences.find(x=>x.slug===slug); if(!item)return {};
-  return {title:`${item.title} in ${item.destination} | India Uncharted`,description:item.summary,alternates:{canonical:`${site}/experiences/${item.slug}`},openGraph:{title:`${item.title} | India Uncharted`,description:item.summary,url:`${site}/experiences/${item.slug}`,type:"article"}};
+  const title=item.seoTitle ?? `${item.title} in ${item.destination} | India Uncharted`;
+  const description=item.seoDescription ?? item.summary;
+  return {title,description,keywords:item.keywords,alternates:{canonical:`${site}/experiences/${item.slug}`},openGraph:{title,description,url:`${site}/experiences/${item.slug}`,type:"article",images:[{url:item.image,alt:`${item.title} in ${item.destination}, Rajasthan`}]},twitter:{card:"summary_large_image",title,description,images:[item.image]}};
 }
 export default async function ExperienceDetailPage({params}:{params:Promise<{slug:string}>}){
   const {slug}=await params; const item=experiences.find(x=>x.slug===slug); if(!item)notFound();
