@@ -5,6 +5,36 @@ import { destinations, destinationBusinessInsights, tours } from "../../../lib/t
 
 import SiteChrome from "../../components/SiteChrome";
 const site = "https://indiauncharted.com";
+
+const destinationImages: Record<string, string> = {
+  rajasthan: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1200&q=85",
+  jaipur: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1200&q=85",
+  jodhpur: "https://images.unsplash.com/photo-1598434192043-71111c1c7c48?auto=format&fit=crop&w=1200&q=85",
+  jaisalmer: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85",
+  udaipur: "https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1200&q=85",
+  goa: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=85",
+  kerala: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=85",
+  kashmir: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=85",
+  ladakh: "https://images.unsplash.com/photo-1566837497312-7be7830ae9b1?auto=format&fit=crop&w=1200&q=85",
+  varanasi: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1200&q=85",
+};
+
+function serviceCardImage(slug: string, title: string) {
+  const label = title.toLowerCase();
+  if (label.includes("transfer") || label.includes("transport") || label.includes("taxi")) {
+    return "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=85";
+  }
+  if (label.includes("wellness") || label.includes("yoga")) {
+    return "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=85";
+  }
+  if (label.includes("bike")) {
+    return "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=85";
+  }
+  if (label.includes("sightseeing") || label.includes("experience") || label.includes("mangrove")) {
+    return destinationImages[slug] || destinationImages.rajasthan;
+  }
+  return destinationImages[slug] || destinationImages.rajasthan;
+}
 export function generateStaticParams() { return destinations.map((d) => ({ slug: d.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -99,7 +129,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
       <section><div className="eyebrow dark">WHY VISIT</div><h2>A region with many ways to travel</h2><p>{d.intro}</p><div className="editorial-chip-list">{d.idealFor.map(x=><span key={x}>{x}</span>)}</div></section>
       <section><div className="eyebrow dark">EXPERIENCES TO LOOK FOR</div><h2>Highlights of {d.name}</h2><ul className="editorial-check-list">{d.highlights.map(x=><li key={x}>{x}</li>)}</ul></section>
       <section><div className="eyebrow dark">PLACES TO EXPLORE</div><h2>Where to go in {d.name}</h2><div className="editorial-place-grid">{d.places.map(p=><div key={p.name}><h3>{p.name}</h3><p>{p.detail}</p></div>)}</div></section>
-      {availableServices.length>0&&<section><div className="eyebrow dark">SERVICES IN THIS DESTINATION</div><h2>Ways to explore {d.name} with India Uncharted</h2><p>These are the service areas currently associated with this destination. Exact operating arrangements, providers, prices and dates are confirmed individually before booking.</p><div className="editorial-tour-grid">{availableServices.map(service=><Link className="editorial-tour-card" href={service.href} key={service.title}><span>AVAILABLE SERVICE AREA</span><h3>{service.title}</h3><p>{service.description}</p><b>Explore service →</b></Link>)}</div></section>}
+      {availableServices.length>0&&<section><div className="eyebrow dark">SERVICES IN THIS DESTINATION</div><h2>Ways to explore {d.name} with India Uncharted</h2><p>These are the service areas currently associated with this destination. Exact operating arrangements, providers, prices and dates are confirmed individually before booking.</p><div className="editorial-tour-grid">{availableServices.map(service=><Link className="editorial-tour-card" href={service.href} key={service.title}><img src={serviceCardImage(d.slug, service.title)} alt={`${service.title} in ${d.name}`} loading="lazy" style={{display:"block",width:"100%",height:"190px",objectFit:"cover",borderRadius:"12px",marginBottom:"18px"}}/><span>AVAILABLE SERVICE AREA</span><h3>{service.title}</h3><p>{service.description}</p><b>Explore service →</b></Link>)}</div></section>}
       {businessInsight&&<section><div className="eyebrow dark">INDIA UNCHARTED · TRIP IDEAS</div><h2>How we can arrange a {d.name} holiday</h2><p>{businessInsight.opportunity}</p><h3>Trip ideas to enquire about</h3><ul className="editorial-check-list">{businessInsight.products.map(x=><li key={x}>{x}</li>)}</ul><h3>Who this destination suits</h3><p>{businessInsight.customers}</p><h3>What we check before confirming</h3><p>{businessInsight.operatingFocus}</p><p>India Uncharted plans and coordinates the booking. The exact itinerary, local delivery partners where used, inclusions, operating dates and price are confirmed in writing before booking.</p></section>}
       <section><div className="eyebrow dark">WHEN TO TRAVEL</div><h2>Best time to visit</h2><p>{d.bestTime}</p></section>
       <section><div className="eyebrow dark">TRAVEL SMART</div><h2>Practical notes before you go</h2><ul className="editorial-check-list">{d.travelNotes.map(x=><li key={x}>{x}</li>)}</ul></section>
