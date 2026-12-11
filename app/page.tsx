@@ -73,7 +73,7 @@ export default function Home() {
         <section className="iu-search-strip" aria-label="Explore travel options">
           <div className="iu-container iu-search-inner">
             <div><span className="iu-eyebrow">START WITH A PLACE</span><strong>Where would you like to go?</strong></div>
-            <div className="iu-search-links">
+            <form className="iu-search-form" action="/contact" method="get"><input type="hidden" name="service" value="India Tours"/><label className="sr-only" htmlFor="home-destination">Choose a destination</label><select id="home-destination" name="destination" defaultValue=""><option value="" disabled>Choose a destination</option><option>Rajasthan</option><option>Goa</option><option>Kerala</option><option>Kashmir</option><option>Ladakh</option><option>Golden Triangle</option></select><button type="submit">Start planning <ArrowRight size={14}/></button></form><div className="iu-search-links">
               <Link href="/destinations/rajasthan">Rajasthan <ArrowRight size={14}/></Link>
               <Link href="/goa-wellness-retreats">Goa wellness <ArrowRight size={14}/></Link>
               <Link href="/destinations">All destinations <ArrowRight size={14}/></Link>
@@ -112,6 +112,7 @@ export default function Home() {
                 </div>
               </article>;
             })}
+            <article className="iu-journey-card iu-wellness-feature"><Link href="/goa-wellness-retreats" className="iu-card-image" style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=1000&q=85")' }} aria-label="Explore Goa yoga and Ayurveda retreats"><span className="iu-card-tag">GOA · WELLNESS</span></Link><div className="iu-card-copy"><div className="iu-card-meta"><span><MapPin size={14}/>Goa, India</span><span>Yoga · Ayurveda</span></div><h3><Link href="/goa-wellness-retreats">Goa Yoga & Ayurveda Retreats</Link></h3><p>Explore coastal wellness stays and programme options. Treatment suitability and inclusions are confirmed by the retreat provider.</p><div className="iu-card-bottom"><span><small>PRICE</small><strong>Tailored quote</strong></span><Link href="/goa-wellness-retreats">Explore retreats <ArrowRight size={15}/></Link></div></div></article>
           </div>
           <p className="iu-pricing-note">Prices are confirmed in a written quotation after checking your dates, group size, accommodation and included services. No live price or availability is implied.</p>
         </div></section>
