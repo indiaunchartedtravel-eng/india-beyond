@@ -1,10 +1,14 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 
 export default function ContactEnquiryForm() {
-  const [form, setForm] = useState({ name: '', email: '', phone: '', country: '', destination: '', date: '', departure: '', travellers: '2', budget: '', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', country: '', destination: '', date: '', departure: '', travellers: '2', budget: '', package: '', centre: '', interests: '', message: '' });
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search);
+    setForm(current => ({ ...current, destination: query.get('destination') || current.destination, package: query.get('package') || current.package, centre: query.get('centre') || current.centre, interests: query.get('interests') || current.interests }));
+  }, []);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
@@ -23,7 +27,7 @@ export default function ContactEnquiryForm() {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'We could not submit your enquiry. Please try again.');
       setSent(true);
-      setForm({ name: '', email: '', phone: '', country: '', destination: '', date: '', departure: '', travellers: '2', budget: '', message: '' });
+      setForm({ name: '', email: '', phone: '', country: '', destination: '', date: '', departure: '', travellers: '2', budget: '', package: '', centre: '', interests: '', message: '' });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     } finally {
@@ -44,6 +48,9 @@ export default function ContactEnquiryForm() {
     <label>Arrival date *<input required type="date" min={new Date().toISOString().slice(0, 10)} value={form.date} onChange={e => update('date', e.target.value)} style={fieldStyle} /></label>
     <label>Departure date<input type="date" min={form.date || new Date().toISOString().slice(0, 10)} value={form.departure} onChange={e => update('departure', e.target.value)} style={fieldStyle} /></label>
     <label>Travellers<select value={form.travellers} onChange={e => update('travellers', e.target.value)} style={fieldStyle}>{['1','2','3','4','5','6+'].map(value => <option key={value} value={value}>{value} {value === '1' ? 'traveller' : 'travellers'}</option>)}</select></label>
+    <label>Retreat / package<input value={form.package} onChange={e => update('package', e.target.value)} style={fieldStyle} placeholder="Package name, if known" /></label>
+    <label>Preferred retreat property<input value={form.centre} onChange={e => update('centre', e.target.value)} style={fieldStyle} placeholder="Nalanda Retreat or Alpa Viram Retreat" /></label>
+    <label>Travel interests<input value={form.interests} onChange={e => update('interests', e.target.value)} style={fieldStyle} placeholder="Yoga, Ayurveda, Panchakarma…" /></label>
     <label>Approximate budget per person<select value={form.budget} onChange={e => update('budget', e.target.value)} style={fieldStyle}><option value="">Please select</option><option>Under ₹25,000</option><option>₹25,000–₹50,000</option><option>₹50,000–₹1,00,000</option><option>₹1,00,000–₹2,00,000</option><option>Above ₹2,00,000</option><option>Flexible / need advice</option></select></label>
     <label style={{ gridColumn: '1 / -1' }}>Tell us about your trip<textarea rows={5} value={form.message} onChange={e => update('message', e.target.value)} placeholder="Interests, preferred pace, destinations or special requests…" style={fieldStyle} /></label>
     <button type="submit" disabled={busy} className="search-btn" style={{ border: 0, cursor: busy ? 'wait' : 'pointer', justifySelf: 'start' }}>{busy ? 'Sending enquiry…' : <>Send travel enquiry <ArrowRight size={16} /></>}</button>
