@@ -14,8 +14,6 @@ const cityImages: Record<string, string> = {
   Jodhpur: "https://images.unsplash.com/photo-1598434192043-71111c1c7c48?auto=format&fit=crop&w=900&q=82",
   Udaipur: "https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=900&q=82",
   Jaisalmer: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=82",
-  Pushkar: "https://images.unsplash.com/photo-1606293926075-69a00db073a3?auto=format&fit=crop&w=900&q=82",
-  Bikaner: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=900&q=82",
   Ranthambore: "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=900&q=82",
 };
 const cityCards = [
@@ -50,7 +48,7 @@ export default function RajasthanRegionPage() {
       <div className="iu-region-cities">{cityCards.map((place) => {
         const href = cityRoutes[place.name];
         return <article className="iu-region-city" key={place.name}>
-          <div className="iu-region-city-image" style={{backgroundImage:"linear-gradient(0deg,rgba(20,29,43,.2),transparent 55%),url(" + (cityImages[place.name] || cityImages.Jaipur) + ")"}}/>
+          <div className="iu-region-city-image" style={cityImages[place.name] ? {backgroundImage:"linear-gradient(0deg,rgba(20,29,43,.2),transparent 55%),url(" + cityImages[place.name] + ")"} : undefined}>{!cityImages[place.name] && <span>[PLACEHOLDER: Add a real {place.name} photograph]</span>}</div>
           <div><h3>{place.name}</h3><p>{place.detail}</p>{href ? <Link href={href}>Explore city guide <ArrowRight size={14}/></Link> : <span className="iu-coming-soon">City guide coming in the next content release</span>}</div>
         </article>;
       })}</div>
