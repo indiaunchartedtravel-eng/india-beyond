@@ -909,3 +909,121 @@ body{background:var(--color-ivory);color:var(--color-charcoal);font-family:var(-
   .iu-mobile-actionbar .iu-button{min-height:46px}
   .iu-mobile-actionbar .iu-button-outline-light{background:var(--color-indigo);border-color:var(--color-indigo);color:#fff!important}
 }
+
+
+/* Shared chrome and editorial pages — approved India Uncharted palette */
+.header{background:var(--color-ivory);border-bottom:1px solid var(--color-border);color:var(--color-indigo)}
+.brand{color:var(--color-indigo)}
+.brand-icon{background:var(--color-sand);color:var(--color-indigo)}
+.brand small{color:#666B76}
+.nav a,.footer a{color:var(--color-indigo)}
+.nav a:hover,.footer a:hover{color:var(--color-terracotta)}
+.outline-btn{border:1px solid var(--color-marigold);background:var(--color-marigold);color:var(--color-indigo);border-radius:8px;min-height:44px}
+.menu-btn{color:var(--color-indigo)}
+.footer{background:var(--color-indigo);color:#fff}
+.footer-brand p,.footer-top a,.footer-top span{color:#E1E4E9}
+.footer-top>div>b{color:#F2C77E}
+.footer-bottom{color:#C7CBD4;border-color:rgba(255,255,255,.2)}
+.editorial-page{color:var(--color-charcoal)}
+.editorial-breadcrumb{color:#696B72}
+.editorial-breadcrumb a:hover{color:var(--color-terracotta)}
+.editorial-hero{background:linear-gradient(135deg,var(--color-indigo),#35425D);border-radius:16px}
+.editorial-hero .eyebrow,.editorial-content .eyebrow{color:var(--color-terracotta)}
+.editorial-hero .eyebrow{color:#F2C77E}
+.editorial-hero h1,.editorial-content h2,.editorial-place-grid h3,.editorial-tour-card h3{font-family:var(--font-heading);color:var(--color-indigo)}
+.editorial-hero h1{color:#fff}
+.editorial-hero>p{color:#F1F1F2}
+.editorial-hero-meta span{border-color:rgba(255,255,255,.35)}
+.editorial-content section{border-color:var(--color-border)}
+.editorial-content p,.editorial-check-list li,.editorial-minus-list li{color:#565963}
+.editorial-chip-list span{background:var(--color-sand);color:var(--color-indigo)}
+.editorial-check-list li:before,.editorial-minus-list li:before{color:var(--color-terracotta)}
+.editorial-place-grid>div,.editorial-tour-card,.editorial-sidebar>div{border-color:var(--color-border);background:#fff}
+.editorial-tour-card>span,.editorial-tour-card>b,.editorial-sidebar small,.editorial-sidebar a{color:var(--color-terracotta)}
+.editorial-sidebar strong{color:var(--color-indigo)}
+.editorial-final-cta{background:var(--color-sand)}
+.search-btn,.editorial-cta{background:var(--color-marigold)!important;color:var(--color-indigo)!important;border:1px solid var(--color-marigold)!important;border-radius:8px;font-weight:700}
+.search-btn:hover,.editorial-cta:hover{background:#D8912B!important}
+.editorial-faq-list details{border-color:var(--color-border);background:#fff}
+.editorial-faq-list summary{color:var(--color-indigo)}
+.editorial-faq-list summary:focus-visible{outline-color:var(--color-terracotta)}
+
+/* Rajasthan region page */
+.iu-region{background:var(--color-ivory);color:var(--color-charcoal);padding:26px var(--page-gutter) 80px}
+.iu-region-breadcrumb{max-width:1200px;margin:0 auto 22px;display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:#666B76}
+.iu-region-breadcrumb a{color:inherit;text-decoration:none}
+.iu-region-hero{max-width:1400px;min-height:490px;margin:0 auto;border-radius:18px;padding:clamp(35px,6vw,76px);display:flex;align-items:center;background:linear-gradient(90deg,rgba(20,30,49,.88),rgba(20,30,49,.55) 58%,rgba(20,30,49,.1)),url('https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1900&q=88') center/cover;color:#fff}
+.iu-region-hero>div{max-width:680px}
+.iu-region-hero h1{font-family:var(--font-heading);font-size:clamp(48px,6vw,76px);font-weight:500;line-height:1.05;margin:0 0 18px}
+.iu-region-hero>div>p:not(.iu-eyebrow){font-size:16px;line-height:1.8;color:#F1F1F2}
+.iu-region-hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:28px}
+.iu-region-hero-actions>span{display:flex;align-items:center;gap:8px;font-size:12px;color:#fff}
+.iu-region-facts{max-width:1200px;margin:26px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.iu-region-facts article{background:var(--color-sand);border-radius:10px;padding:22px}
+.iu-region-facts span,.iu-region-tour-grid article>span{font-size:10px;letter-spacing:1.3px;font-weight:700;color:var(--color-terracotta)}
+.iu-region-facts p{font-size:13px;line-height:1.7;color:var(--color-charcoal);margin:10px 0 0}
+.iu-region-section{max-width:1200px;margin:0 auto;padding:76px 0 0}
+.iu-region-heading{max-width:760px;margin-bottom:28px}
+.iu-region-heading h2,.iu-region-practical h2,.iu-region-cta h2{font-family:var(--font-heading);font-size:clamp(32px,4vw,48px);font-weight:500;line-height:1.15;color:var(--color-indigo);margin:0 0 12px}
+.iu-region-heading>p:not(.iu-eyebrow){font-size:14px;line-height:1.75;color:#60616A;margin:0}
+.iu-region-cities{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.iu-region-city{border:1px solid var(--color-border);border-radius:12px;overflow:hidden;background:#fff}
+.iu-region-city-image{aspect-ratio:16/9;background-size:cover;background-position:center}
+.iu-region-city>div:last-child{padding:18px}
+.iu-region-city h3,.iu-region-tour-grid h3{font-family:var(--font-heading);font-size:23px;color:var(--color-indigo);margin:0 0 8px}
+.iu-region-city p,.iu-region-tour-grid p{font-size:12px;line-height:1.7;color:#60616A;margin:0 0 14px}
+.iu-region-city a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--color-terracotta);font-size:12px;font-weight:700}
+.iu-coming-soon{font-size:10px;color:#72737A}
+.iu-region-tours{background:var(--color-sand);max-width:none;margin:76px calc(-1 * var(--page-gutter)) 0;padding:70px var(--page-gutter)}
+.iu-region-tours .iu-region-heading,.iu-region-tour-grid{max-width:1200px;margin-left:auto;margin-right:auto}
+.iu-region-tour-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.iu-region-tour-grid article{background:var(--color-ivory);border:1px solid rgba(31,42,68,.12);border-radius:12px;padding:24px}
+.iu-region-tour-grid h3{margin:10px 0}
+.iu-region-tour-grid strong{display:block;font-size:13px;color:var(--color-indigo);margin-bottom:14px}
+.iu-region-tour-grid a{display:inline-flex;align-items:center;gap:8px;color:var(--color-terracotta);font-size:12px;font-weight:700;text-decoration:none}
+.iu-region-highlights{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.iu-region-highlights article{display:flex;gap:12px;padding:18px;border:1px solid var(--color-border);border-radius:10px;background:#fff}
+.iu-region-highlights svg{color:var(--color-terracotta);flex:none}
+.iu-region-highlights p{font-size:13px;line-height:1.65;margin:0;color:#565963}
+.iu-region-practical{max-width:1200px;margin:76px auto 0;padding:38px;background:var(--color-indigo);border-radius:14px;display:grid;grid-template-columns:.8fr 1.2fr;gap:32px;color:#fff}
+.iu-region-practical h2{color:#fff}
+.iu-region-practical>div:first-child>p:not(.iu-eyebrow){font-size:13px;line-height:1.7;color:#E1E4E9}
+.iu-region-practical>div:last-child{display:grid;gap:12px}
+.iu-region-practical article{display:flex;gap:12px;border-bottom:1px solid rgba(255,255,255,.18);padding:0 0 12px}
+.iu-region-practical article svg{color:#F2C77E;flex:none}
+.iu-region-practical article p{font-size:12px;line-height:1.7;color:#E1E4E9;margin:0}
+.iu-region-faq{max-width:900px}
+.iu-region-faq details{border-top:1px solid var(--color-border);padding:18px 0}
+.iu-region-faq details:last-child{border-bottom:1px solid var(--color-border)}
+.iu-region-faq summary{cursor:pointer;color:var(--color-indigo);font-size:14px;font-weight:700}
+.iu-region-faq details p{font-size:13px;line-height:1.75;color:#5C5D64;margin:12px 0 0}
+.iu-region-cta{max-width:1200px;margin:76px auto 0;padding:42px;background:var(--color-indigo);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:24px;color:#fff}
+.iu-region-cta h2{color:#fff;max-width:680px}
+.iu-region-cta p:not(.iu-eyebrow){font-size:13px;line-height:1.7;color:#E1E4E9;max-width:620px}
+
+/* Tour detail page finishing touches */
+.tour-hero-price small{color:#F2C77E}
+.iu-trip-sticky{display:none}
+.editorial-itinerary details{border-bottom:1px solid var(--color-border);padding:15px 0}
+.editorial-itinerary summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none}
+.editorial-itinerary summary::-webkit-details-marker{display:none}
+.editorial-itinerary summary>span{width:32px;height:32px;border-radius:50%;background:var(--color-sand);color:var(--color-indigo);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.editorial-itinerary summary small{font-size:10px;letter-spacing:1px;color:var(--color-terracotta);text-transform:uppercase}
+.editorial-itinerary summary h3{font-family:var(--font-heading);font-size:19px;color:var(--color-indigo);margin:4px 0}
+.editorial-itinerary details>p{padding-left:46px;margin:8px 0 4px;font-size:13px;line-height:1.8}
+@media(max-width:800px){
+  .iu-region{padding:18px 16px 65px}
+  .iu-region-hero{min-height:470px;padding:34px 24px;background-position:60% center}
+  .iu-region-facts{grid-template-columns:1fr}
+  .iu-region-cities{grid-template-columns:repeat(2,1fr);gap:12px}
+  .iu-region-city>div:last-child{padding:14px}
+  .iu-region-tour-grid,.iu-region-highlights{grid-template-columns:1fr}
+  .iu-region-tours{padding:55px 16px;margin-left:-16px;margin-right:-16px}
+  .iu-region-practical{grid-template-columns:1fr;padding:26px;margin-top:55px}
+  .iu-region-cta{margin-top:55px;padding:28px;align-items:flex-start;flex-direction:column}
+  .iu-trip-sticky{display:flex;position:fixed;z-index:38;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--color-ivory);border-top:1px solid var(--color-border);gap:10px}
+  .iu-trip-sticky a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:8px;text-decoration:none;font-size:12px;font-weight:700}
+  .iu-trip-sticky a:first-child{background:var(--color-indigo);color:#fff}
+  .iu-trip-sticky a:last-child{background:var(--color-marigold);color:var(--color-indigo)}
+}
+@media(max-width:520px){.iu-region-cities{grid-template-columns:1fr}.iu-region-hero h1{font-size:48px}.iu-region-hero-actions{align-items:flex-start;flex-direction:column}}
