@@ -1010,3 +1010,73 @@ body{background:var(--color-ivory);color:var(--color-charcoal);font-family:var(-
 .iu-region-tip-grid p{font-size:12px;line-height:1.7;color:#D6D9E0;margin:0}
 @media(max-width:800px){.iu-region-facts-grid{grid-template-columns:1fr 1fr}.iu-region-intro,.iu-region-practical{grid-template-columns:1fr;gap:22px}.iu-city-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.iu-region-hero{min-height:570px;background-position:58% center}.iu-region-hero>.iu-container{padding-block:75px}.iu-region-hero p{font-size:15px}.iu-region-facts-grid{gap:18px 10px}.iu-region-facts-grid strong{font-size:11px}.iu-city-grid{grid-template-columns:1fr}.iu-city-card{min-height:210px}.iu-region-tip-grid{grid-template-columns:1fr}}
+
+/* Reusable tour detail template */
+.iu-trip-hero{min-height:510px;background-color:var(--color-indigo);background-size:cover;background-position:center;display:flex;align-items:center;color:#fff}
+.iu-trip-hero>.iu-container{padding-block:82px}
+.iu-trip-hero h1{font:500 clamp(42px,6vw,68px)/1.04 var(--font-heading);max-width:850px;margin:17px 0;color:#fff}
+.iu-trip-hero p{max-width:720px;font-size:16px;line-height:1.75;color:#fff}
+.iu-trip-hero-facts{display:flex;gap:20px;flex-wrap:wrap;margin-top:22px}
+.iu-trip-hero-facts span{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#fff}
+.iu-trip-hero-facts svg{color:var(--color-marigold)}
+.iu-trip-hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:26px}
+.iu-trip-hero-actions>span{font-size:11px;color:#E3E5EA}
+.iu-trip-facts{background:var(--color-sand);padding:22px 0;border-bottom:1px solid var(--color-border)}
+.iu-trip-facts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.iu-trip-facts-grid>div{display:flex;align-items:center;gap:11px}
+.iu-trip-facts-grid svg{color:var(--color-terracotta);width:22px;height:22px;flex:none}
+.iu-trip-facts-grid small,.iu-trip-facts-grid strong{display:block}
+.iu-trip-facts-grid small{font-size:9px;letter-spacing:.12em;color:var(--color-muted)}
+.iu-trip-facts-grid strong{font-size:12px;color:var(--color-indigo);margin-top:5px}
+.iu-trip-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start;padding-top:54px;padding-bottom:70px}
+.iu-trip-main{min-width:0}
+.iu-trip-content-section{padding:0 0 34px;margin:0 0 34px;border-bottom:1px solid var(--color-border)}
+.iu-trip-content-section h2{font:500 clamp(29px,3.5vw,39px)/1.15 var(--font-heading);color:var(--color-indigo);margin:12px 0 16px}
+.iu-trip-content-section>p{font-size:14px;line-height:1.8;color:var(--color-muted)}
+.iu-trip-content-section h3{font:600 20px var(--font-heading);color:var(--color-indigo);margin:25px 0 12px}
+.iu-trip-tags{display:flex;gap:8px;flex-wrap:wrap}
+.iu-trip-tags span{border:1px solid var(--color-border);border-radius:999px;background:#fff;padding:8px 12px;color:var(--color-indigo);font-size:11px}
+.iu-trip-checklist,.iu-trip-exclusions{list-style:none;padding:0;margin:12px 0;display:grid;gap:12px}
+.iu-trip-checklist li{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.65;color:var(--color-charcoal)}
+.iu-trip-checklist svg{flex:none;color:var(--color-sage);margin-top:2px}
+.iu-trip-exclusions li{position:relative;padding-left:17px;font-size:13px;line-height:1.65;color:var(--color-muted)}
+.iu-trip-exclusions li:before{content:"–";position:absolute;left:0;color:var(--color-terracotta);font-weight:700}
+.iu-trip-itinerary{display:grid;gap:9px}
+.iu-trip-itinerary details{background:#fff;border:1px solid var(--color-border);border-radius:9px;padding:0 16px}
+.iu-trip-itinerary summary{list-style:none;display:flex;align-items:center;gap:13px;min-height:62px;cursor:pointer;color:var(--color-indigo)}
+.iu-trip-itinerary summary::-webkit-details-marker{display:none}
+.iu-trip-itinerary summary>span{width:30px;height:30px;flex:none;border-radius:50%;background:var(--color-sand);display:grid;place-items:center;color:var(--color-indigo);font-size:11px;font-weight:700}
+.iu-trip-itinerary summary strong{flex:1;font-size:13px}
+.iu-trip-itinerary summary svg{color:var(--color-terracotta);transform:rotate(0);transition:transform .18s}
+.iu-trip-itinerary details[open] summary svg{transform:rotate(90deg)}
+.iu-trip-itinerary details>p{font-size:13px;line-height:1.75;color:var(--color-muted);margin:0 0 18px 43px}
+.iu-trip-note{font-size:11px!important;color:var(--color-muted);margin-top:14px}
+.iu-inclusions-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.iu-inclusions-grid>div{background:var(--color-sand);border-radius:10px;padding:18px}
+.iu-inclusions-grid h3{margin:0 0 13px}
+.iu-related-experiences{display:grid;gap:10px}
+.iu-related-experiences>a{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--color-border);border-radius:9px;padding:10px;text-decoration:none;color:var(--color-indigo)}
+.iu-related-experiences img{width:86px;height:68px;object-fit:cover;border-radius:6px}
+.iu-related-experiences span{flex:1}
+.iu-related-experiences strong,.iu-related-experiences small{display:block}
+.iu-related-experiences strong{font-size:13px}
+.iu-related-experiences small{font-size:10px;color:var(--color-muted);margin-top:5px}
+.iu-related-experiences>a>svg{color:var(--color-terracotta)}
+.iu-trip-faq details{border-bottom:1px solid var(--color-border);padding:15px 0}
+.iu-trip-faq summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;font-size:13px;font-weight:600;color:var(--color-indigo)}
+.iu-trip-faq summary::-webkit-details-marker{display:none}
+.iu-trip-faq summary svg{color:var(--color-terracotta);flex:none}
+.iu-trip-faq details p{font-size:12px;line-height:1.7;color:var(--color-muted)}
+.iu-trip-sidebar{position:sticky;top:105px;display:grid;gap:14px}
+.iu-trip-price-card,.iu-trip-trust-card{background:#fff;border:1px solid var(--color-border);border-radius:12px;padding:22px;box-shadow:var(--shadow-card)}
+.iu-trip-price-card>strong{display:block;font:500 27px var(--font-heading);color:var(--color-indigo);margin:12px 0 8px}
+.iu-trip-price-card>p{font-size:12px;line-height:1.65;color:var(--color-muted)}
+.iu-trip-price-card>.iu-button{width:100%;margin:8px 0 12px}
+.iu-trip-price-card>small{display:block;font-size:10px;line-height:1.6;color:var(--color-muted)}
+.iu-trip-trust-card>strong{font:600 18px var(--font-heading);color:var(--color-indigo)}
+.iu-trip-trust-card ol{padding-left:20px;margin:14px 0 0}
+.iu-trip-trust-card li{font-size:11px;line-height:1.6;color:var(--color-muted);padding:4px 0}
+.iu-trip-back-link{display:inline-flex;align-items:center;gap:8px;color:var(--color-terracotta);font-size:12px;font-weight:700;text-decoration:none}
+.iu-mobile-enquire{display:none}
+@media(max-width:900px){.iu-trip-layout{grid-template-columns:minmax(0,1fr) 260px;gap:25px}.iu-trip-facts-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.iu-trip-hero{min-height:570px;background-position:58% center}.iu-trip-hero>.iu-container{padding-block:70px}.iu-trip-hero p{font-size:14px}.iu-trip-layout{grid-template-columns:1fr;padding-top:35px;padding-bottom:90px}.iu-trip-sidebar{position:static;grid-row:1}.iu-trip-price-card{display:none}.iu-trip-trust-card{display:none}.iu-trip-facts-grid{gap:17px 10px}.iu-trip-facts-grid strong{font-size:11px}.iu-inclusions-grid{grid-template-columns:1fr}.iu-mobile-enquire{position:fixed;display:flex;align-items:center;justify-content:space-between;gap:16px;left:0;right:0;bottom:0;z-index:30;padding:11px 18px calc(11px + env(safe-area-inset-bottom));background:var(--color-ivory);border-top:1px solid var(--color-border);box-shadow:0 -5px 18px rgba(31,42,68,.1);font-size:12px;font-weight:700;color:var(--color-indigo)}.iu-mobile-enquire a{display:inline-flex;align-items:center;gap:7px;padding:12px 18px;background:var(--color-marigold);border-radius:7px;color:var(--color-indigo);text-decoration:none}}
