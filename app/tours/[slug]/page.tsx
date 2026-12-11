@@ -23,6 +23,8 @@ const tourHeroImages: Record<string, string> = {
 };
 const tourImageFor = (region: string) => {
   const text = region.toLowerCase();
+  // Do not use a Jaipur/fort photograph as a substitute for a wildlife destination.
+  if (text.includes("ranthambore") || text.includes("sawai madhopur")) return undefined;
   const aliases: Record<string, string[]> = {
     kerala: ["kerala", "kochi", "munnar", "alleppey", "kollam", "munroe", "ashtamudi", "thenmala", "varkala", "kappil"],
     kashmir: ["kashmir", "srinagar", "pahalgam", "gulmarg"],
