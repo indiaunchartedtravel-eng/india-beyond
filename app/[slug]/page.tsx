@@ -59,6 +59,7 @@ export default async function CmsPageRoute({ params }: { params: Promise<{ slug:
   return (
     <SiteChrome>
       <main className="editorial-page" style={{ minHeight: "65vh", padding: "clamp(56px, 8vw, 110px) 7%" }}>
+        <div className="editorial-photo-band editorial-photo-band-short" role="img" aria-label="India Uncharted travel photography" style={{backgroundImage:"linear-gradient(90deg,rgba(18,35,29,.12),rgba(18,35,29,.02)),url('https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1800&q=85')"}} />
         <article style={{ maxWidth: 900, margin: "0 auto" }}>
           <div className="eyebrow dark">INDIA UNCHARTED · TRAVEL DIFFERENTLY</div>
           <h1 style={{ fontFamily: "Playfair Display, Georgia, serif", fontWeight: 500, fontSize: "clamp(38px, 6vw, 64px)", lineHeight: 1.08, margin: "20px 0" }}>{page.title}</h1>
