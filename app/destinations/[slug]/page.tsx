@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { destinations, destinationBusinessInsights, tours } from "../../../lib/travel-data";
 
 import SiteChrome from "../../components/SiteChrome";
+import RajasthanRegionPage from "../../components/RajasthanRegionPage";
 const site = "https://indiauncharted.com";
 
 const destinationImages: Record<string, string> = {
@@ -114,6 +115,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
   const availableServices = serviceLinks[d.slug] || [];
   const businessInsight = destinationBusinessInsights[d.slug];
   const heroImage = destinationImages[d.slug];
+  if (d.slug === "rajasthan") return <RajasthanRegionPage />;
   const getPlaceImage = (name: string) => {
     const key = name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     return destinationImages[key];
