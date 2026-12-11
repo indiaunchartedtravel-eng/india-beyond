@@ -7,7 +7,7 @@ export default function ContactEnquiryForm({ defaultService = 'India Tours' }: {
   const [form, setForm] = useState({ name: '', email: '', phone: '', country: '', destination: '', date: '', departure: '', travellers: '2', budget: '', package: '', centre: '', interests: '', message: '', service: defaultService });
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
-    setForm(current => ({ ...current, destination: query.get('destination') || current.destination, package: query.get('package') || current.package, centre: query.get('centre') || current.centre, interests: query.get('interests') || current.interests, service: query.get('service') || defaultService }));
+    setForm(current => ({ ...current, destination: query.get('destination') || current.destination, date: query.get('date') || current.date, travellers: query.get('travellers') || current.travellers, package: query.get('package') || current.package, centre: query.get('centre') || current.centre, interests: query.get('interests') || current.interests, service: query.get('service') || defaultService }));
   }, [defaultService]);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
