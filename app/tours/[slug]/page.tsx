@@ -136,7 +136,7 @@ export default async function TourPage({ params }: { params: Promise<{ slug: str
       </div>
 
       <section className="iu-section iu-enquiry-section" id="trip-enquiry"><div className="iu-container iu-enquiry-layout">
-        <div className="iu-enquiry-copy"><span className="iu-eyebrow iu-eyebrow-light">MAKE THIS JOURNEY YOURS</span><h2>Let's plan the details.</h2><p>Share your travel window and group size. We’ll review the route and send a written proposal for your dates.</p><a className="iu-whatsapp-link" href="https://wa.me/918005967178?text=Hello%20India%20Uncharted%2C%20I%20am%20interested%20in%20" + encodeURIComponent(tour.name) target="_blank" rel="noopener noreferrer">Ask about this trip on WhatsApp</a></div>
+        <div className="iu-enquiry-copy"><span className="iu-eyebrow iu-eyebrow-light">MAKE THIS JOURNEY YOURS</span><h2>Let's plan the details.</h2><p>Share your travel window and group size. We’ll review the route and send a written proposal for your dates.</p><a className="iu-whatsapp-link" href={'https://wa.me/918005967178?text=Hello%20India%20Uncharted%2C%20I%20am%20interested%20in%20' + encodeURIComponent(tour.name)} target="_blank" rel="noopener noreferrer">Ask about this trip on WhatsApp</a></div>
         <div className="iu-enquiry-panel"><HomeEnquiryForm defaultDestination={tour.region} defaultTrip={tour.name}/></div>
       </div></section>
 
