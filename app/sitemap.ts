@@ -1,8 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { destinations, tours } from '../lib/travel-data';
 import { blogPosts } from './blog/blog-data';
-import { wellnessPackages } from '../lib/wellness-data';
-import { retreatDestinations } from '../lib/retreat-directory';
+import { goaWellnessPackages } from '../lib/goa-wellness-data';
 
 const site = 'https://indiauncharted.com';
 
@@ -73,11 +72,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: site + '/transfers', changeFrequency: 'monthly', priority: 0.85 },
     { url: site + '/bike-tours', changeFrequency: 'monthly', priority: 0.85 },
     { url: site + '/yoga-teacher-training', changeFrequency: 'monthly', priority: 0.85 },
-    { url: site + '/wellness', changeFrequency: 'weekly', priority: 0.9 },
-    { url: site + '/wellness/india', changeFrequency: 'weekly', priority: 0.9 },
-    ...retreatDestinations.map((destination) => ({ url: site + '/wellness/destinations/' + destination.slug, changeFrequency: 'monthly' as const, priority: 0.85 })),
-    { url: site + '/wellness/host-a-retreat', changeFrequency: 'monthly', priority: 0.8 },
-    ...wellnessPackages.map((programme) => ({ url: site + '/wellness/programmes/' + programme.slug, changeFrequency: 'monthly' as const, priority: 0.8 })),
+    { url: site + '/goa-wellness-retreats', changeFrequency: 'weekly', priority: 0.9 },
+    { url: site + '/nalanda-retreat-goa', changeFrequency: 'monthly', priority: 0.85 },
+    { url: site + '/alpa-viram-retreat-goa', changeFrequency: 'monthly', priority: 0.85 },
+    ...goaWellnessPackages.map((programme) => ({ url: site + '/goa-wellness-retreats/' + programme.slug, changeFrequency: 'monthly' as const, priority: 0.8 })),
     { url: site + '/blog', changeFrequency: 'weekly', priority: 0.8 },
     ...cmsPages.map((page) => ({
       url: site + '/' + page.slug,
