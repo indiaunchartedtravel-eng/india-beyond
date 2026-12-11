@@ -736,3 +736,9 @@ a{ text-underline-offset:3px }
   .header{padding:0 5%}
   .search-panel{width:92%;border-radius:2px}
 }
+
+
+/* Editorial photography used consistently across inner pages */
+.editorial-photo-band{width:min(1180px,calc(100% - 48px));height:300px;margin:8px auto 0;border-radius:2px;background-size:cover;background-position:center 48%;background-repeat:no-repeat;}
+.editorial-photo-band-short{height:210px;}
+@media(max-width:650px){.editorial-photo-band{width:calc(100% - 32px);height:210px;margin-top:0}.editorial-photo-band-short{height:160px}}
