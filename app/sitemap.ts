@@ -73,6 +73,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: site + '/bike-tours', changeFrequency: 'monthly', priority: 0.85 },
     { url: site + '/yoga-teacher-training', changeFrequency: 'monthly', priority: 0.85 },
     { url: site + '/goa-wellness-retreats', changeFrequency: 'weekly', priority: 0.9 },
+    { url: site + '/host-a-retreat', changeFrequency: 'monthly', priority: 0.85 },
     { url: site + '/nalanda-retreat-goa', changeFrequency: 'monthly', priority: 0.85 },
     { url: site + '/alpa-viram-retreat-goa', changeFrequency: 'monthly', priority: 0.85 },
     ...goaWellnessPackages.map((programme) => ({ url: site + '/goa-wellness-retreats/' + programme.slug, changeFrequency: 'monthly' as const, priority: 0.8 })),
