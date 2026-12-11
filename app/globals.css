@@ -742,3 +742,6 @@ a{ text-underline-offset:3px }
 .editorial-photo-band{width:min(1180px,calc(100% - 48px));height:300px;margin:8px auto 0;border-radius:2px;background-size:cover;background-position:center 48%;background-repeat:no-repeat;}
 .editorial-photo-band-short{height:210px;}
 @media(max-width:650px){.editorial-photo-band{width:calc(100% - 32px);height:210px;margin-top:0}.editorial-photo-band-short{height:160px}}
+
+.group-card-image{height:190px;background-size:cover;background-position:center;background-repeat:no-repeat;}
+@media(max-width:650px){.group-card-image{height:175px}}
