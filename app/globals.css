@@ -969,3 +969,12 @@ body{background:var(--color-ivory);color:var(--color-charcoal);font-family:var(-
 @media(prefers-reduced-motion:reduce){
  .iu-home *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* Homepage destination finder */
+.iu-search-form{display:flex;align-items:center;gap:8px}
+.iu-search-form select{height:44px;min-width:220px;border:1px solid var(--color-border);border-radius:999px;padding:0 16px;background:var(--color-ivory);color:var(--color-indigo);font:600 12px var(--font-body)}
+.iu-search-form button{height:44px;padding:0 17px;border:0;border-radius:999px;background:var(--color-marigold);color:var(--color-indigo);display:inline-flex;align-items:center;gap:8px;font:700 12px var(--font-body);cursor:pointer}
+.iu-search-form button:hover{background:#D9922C}
+.iu-search-form select:focus-visible,.iu-search-form button:focus-visible{outline:3px solid var(--color-terracotta);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:700px){.iu-search-form{width:100%}.iu-search-form select{flex:1;min-width:0}.iu-search-form button{white-space:nowrap;padding-inline:13px}}
