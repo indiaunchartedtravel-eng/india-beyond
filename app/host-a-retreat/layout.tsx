@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
   title: "Host a Yoga or Wellness Retreat in Goa | India Uncharted",
@@ -12,6 +13,6 @@ export const metadata: Metadata = {
   }
 };
 
-export default function HostRetreatLayout({ children }: { children: React.ReactNode }) {
+export default function HostRetreatLayout({ children }: { children: ReactNode }) {
   return children;
 }
