@@ -209,5 +209,6 @@ export default function HomePageV2() {
     </footer>
 
     <a className="iu-mobile-whatsapp" href="https://wa.me/918005967178" target="_blank" rel="noopener noreferrer" aria-label="Chat with India Uncharted on WhatsApp"><MessageCircle size={21}/><span>WhatsApp</span></a>
+    <div className="iu-mobile-actionbar" aria-label="Quick contact actions"><Link href="/contact" className="iu-button iu-button-outline-light">Enquire now</Link><a href="https://wa.me/918005967178" target="_blank" rel="noopener noreferrer" className="iu-button iu-button-primary"><MessageCircle size={17}/> WhatsApp</a></div>
   </main>;
 }
