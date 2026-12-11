@@ -31,7 +31,7 @@ export default function TravelTradePage() {
     <section id="partner-enquiry" style={{maxWidth:1000,margin:"0 auto",padding:"36px 24px 80px"}}>
       <div className="eyebrow dark">PARTNER ENQUIRY</div><h2 style={{fontSize:"clamp(28px,4vw,42px)",margin:"12px 0"}}>Tell us about your travel business and requirements.</h2>
       <p style={{maxWidth:700,lineHeight:1.7,marginBottom:24}}>Please include your company name, website, source markets, destinations, expected travel dates, group sizes and the services you need. We will review your enquiry and respond with the appropriate next step.</p>
-      <ContactEnquiryForm />
+      <ContactEnquiryForm defaultService="Travel Agent / B2B Partnership" />
     </section>
   </main></SiteChrome>;
 }
