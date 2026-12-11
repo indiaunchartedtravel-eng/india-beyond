@@ -3,7 +3,7 @@
 import { FormEvent, useState } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 
-export default function HomeEnquiryForm() {
+export default function HomeEnquiryForm({ defaultDestination = '', defaultTrip = '' }: { defaultDestination?: string; defaultTrip?: string }) {
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
@@ -17,6 +17,7 @@ export default function HomeEnquiryForm() {
     const name = String(data.get('name') || '').trim();
     const contact = String(data.get('contact') || '').trim();
     const destination = String(data.get('destination') || '').trim();
+    const packageName = String(data.get('package') || '').trim();
     const travelWindow = String(data.get('travelWindow') || '').trim();
     const travellers = String(data.get('travellers') || '').trim();
     const message = String(data.get('message') || '').trim();
@@ -31,6 +32,7 @@ export default function HomeEnquiryForm() {
           email: isEmail ? contact : '',
           phone: isEmail ? '' : contact,
           destination,
+          package: packageName,
           travellers,
           interests: 'Homepage enquiry',
           message: [travelWindow ? 'Preferred travel dates: ' + travelWindow : '', message].filter(Boolean).join('\n\n'),
@@ -53,9 +55,10 @@ export default function HomeEnquiryForm() {
 
   return (
     <form className="home-enquiry-form" onSubmit={submit}>
+      {defaultTrip && <input type="hidden" name="package" value={defaultTrip}/>}
       <label>Name<input name="name" autoComplete="name" required placeholder="Your name"/></label>
       <label>WhatsApp or email<input name="contact" autoComplete="email" required placeholder="Your number or email address"/></label>
-      <label>Destination or trip<input name="destination" required placeholder="Rajasthan, Goa, Royal Rajasthan Discovery…"/></label>
+      <label>Destination or trip<input name="destination" required defaultValue={defaultDestination} placeholder="Rajasthan, Goa, Royal Rajasthan Discovery…"/></label>
       <div className="home-form-row">
         <label>Travel dates or month<input name="travelWindow" placeholder="e.g. 12–20 February 2027"/></label>
         <label>Travellers<select name="travellers" defaultValue="2"><option value="1">1 traveller</option><option value="2">2 travellers</option><option value="3">3 travellers</option><option value="4">4 travellers</option><option value="5">5 travellers</option><option value="6+">6+ travellers</option></select></label>
