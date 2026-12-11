@@ -3,10 +3,10 @@ import { HomePageClient } from './home-client';
 
 const site = 'https://indiauncharted.com';
 const pageTitle = 'India Tours & Tailor-Made Holidays | India Uncharted';
-const pageDescription = 'Discover private India tours across India, plus Goa wellness holidays with yoga and Ayurveda packages at Nalanda Retreat and Alpa Viram Retreat.';
+const pageDescription = 'Plan private India tours and tailor-made holidays with India Uncharted. Explore Rajasthan, the Golden Triangle, Goa, Kerala and journeys across India.';
 
 export const metadata: Metadata = {
-  title: pageTitle,
+  title: { absolute: pageTitle },
   description: pageDescription,
   alternates: { canonical: site },
   openGraph: {
@@ -15,12 +15,14 @@ export const metadata: Metadata = {
     url: site,
     siteName: 'India Uncharted',
     type: 'website',
-    locale: 'en_IN'
+    locale: 'en_IN',
+    images: [{ url: 'https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=85', width: 1200, height: 630, alt: 'Rajasthan heritage landscape in India' }]
   },
   twitter: {
     card: 'summary_large_image',
     title: pageTitle,
-    description: pageDescription
+    description: pageDescription,
+    images: ['https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=85']
   },
   robots: { index: true, follow: true }
 };
