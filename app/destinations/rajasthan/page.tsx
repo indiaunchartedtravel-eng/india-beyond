@@ -71,7 +71,7 @@ export default function RajasthanRegionPage() {
 
       <section className="iu-section iu-section-sand"><div className="iu-container">
         <div className="iu-section-heading"><div><span className="iu-eyebrow">EXPLORE THE REGION</span><h2>Seven places to start with.</h2><p>Each city has its own character. You do not need to fit them all into one trip.</p></div></div>
-        <div className="iu-city-grid">{cities.map((city) => <Link href={'/destinations/' + city.slug} className="iu-city-card" key={city.slug} style={{ backgroundImage: 'linear-gradient(0deg,rgba(19,31,49,.82),rgba(19,31,49,.03) 75%),url("' + city.image + '")' }}><span>{city.name}</span><small>{city.note}</small><b>Explore place <ArrowRight size={14}/></b></Link>)}</div>
+        <div className="iu-city-grid">{cities.map((city) => <Link href={['jaipur','jodhpur','jaisalmer'].includes(city.slug) ? '/destinations/' + city.slug : '/contact?destination=' + encodeURIComponent(city.name)} className="iu-city-card" key={city.slug} style={{ backgroundImage: 'linear-gradient(0deg,rgba(19,31,49,.82),rgba(19,31,49,.03) 75%),url("' + city.image + '")' }}><span>{city.name}</span><small>{city.note}</small><b>Explore place <ArrowRight size={14}/></b></Link>)}</div>
       </div></section>
 
       <section className="iu-section"><div className="iu-container">
