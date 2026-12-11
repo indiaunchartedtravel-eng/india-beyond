@@ -26,10 +26,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const d = destinations.find((item) => item.slug === slug);
   if (!d) return {};
   return {
-    title: `${d.name} Tours & Travel Guide | India Uncharted`,
-    description: `Plan a ${d.suggestedDays} ${d.name} holiday. Explore highlights, best time to visit, travel tips and private tour ideas with India Uncharted.`,
+    title: `${d.name} Tours & Travel Guide`,
+    description: `Explore ${d.name}: discover key highlights, the best time to visit, practical travel notes and private India tour ideas. ${d.intro.slice(0, 95)}`.slice(0, 160),
     alternates: { canonical: `${site}/destinations/${d.slug}` },
-    openGraph: { title: `${d.name} Tours & Travel Guide | India Uncharted`, description: d.intro, url: `${site}/destinations/${d.slug}`, type: "article" },
+    openGraph: {
+      title: `${d.name} Travel Guide | India Uncharted`,
+      description: d.intro,
+      url: `${site}/destinations/${d.slug}`,
+      type: "article",
+      ...(destinationImages[d.slug] ? { images: [{ url: destinationImages[d.slug], alt: `${d.name} travel destination in India` }] } : {}),
+    },
   };
 }
 export default async function DestinationPage({ params }: { params: Promise<{ slug: string }> }) {
