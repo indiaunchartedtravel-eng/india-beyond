@@ -3,7 +3,7 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import SiteChrome from "../components/SiteChrome";
-import { ArrowRight, CheckCircle2, CalendarDays, Users, MapPin, Waves } from "lucide-react";
+import { ArrowRight, CheckCircle2, CalendarDays, Users, MapPin } from "lucide-react";
 
 type FormState = { name: string; email: string; phone: string; country: string; arrival: string; departure: string; group: string; format: string; requirement: string; details: string };
 const initial: FormState = { name: "", email: "", phone: "", country: "", arrival: "", departure: "", group: "10–15", format: "Yoga", requirement: "Accommodation for the group", details: "" };
