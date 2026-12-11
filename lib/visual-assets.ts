@@ -30,7 +30,7 @@ const photoIds = [
   "1558981806-ec527fa84c39"
 ] as const;
 
-export function uniqueTravelPhoto(index: number, width = 1200): string {
+export function uniqueTravelPhoto(index: number, width = 900): string {
   const safeIndex = ((index % photoIds.length) + photoIds.length) % photoIds.length;
-  return `https://images.unsplash.com/photo-${photoIds[safeIndex]}?auto=format&fit=crop&w=${width}&q=85`;
+  return `https://images.unsplash.com/photo-${photoIds[safeIndex]}?auto=format&fit=crop&w=${width}&q=80`;
 }
