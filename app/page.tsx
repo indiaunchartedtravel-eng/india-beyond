@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { HomePageClient } from './home-client';
+import { preload } from 'react-dom';
 
 const site = 'https://indiauncharted.com';
 const pageTitle = 'India Tours & Tailor-Made Holidays | India Uncharted';
@@ -28,5 +29,6 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  preload('https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1600&q=78', { as: 'image', fetchPriority: 'high' });
   return <HomePageClient />;
 }
