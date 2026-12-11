@@ -1027,3 +1027,13 @@ body{background:var(--color-ivory);color:var(--color-charcoal);font-family:var(-
   .iu-trip-sticky a:last-child{background:var(--color-marigold);color:var(--color-indigo)}
 }
 @media(max-width:520px){.iu-region-cities{grid-template-columns:1fr}.iu-region-hero h1{font-size:48px}.iu-region-hero-actions{align-items:flex-start;flex-direction:column}}
+
+
+/* Tour facts and route gallery */
+.iu-tour-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0 0}
+.iu-tour-facts>div{background:var(--color-sand);border-radius:9px;padding:15px}
+.iu-tour-facts small{display:block;font-size:9px;letter-spacing:1.2px;font-weight:700;color:var(--color-terracotta);margin-bottom:7px}
+.iu-tour-facts strong{display:block;font-size:12px;line-height:1.5;color:var(--color-indigo)}
+.iu-tour-gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:10px;margin:20px 0 0}
+.iu-tour-gallery>div{min-height:145px;border-radius:9px;background-size:cover;background-position:center}
+@media(max-width:800px){.iu-tour-facts{grid-template-columns:repeat(2,1fr)}.iu-tour-gallery{grid-template-columns:repeat(2,1fr)}.iu-tour-gallery>div{min-height:125px}}
