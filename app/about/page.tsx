@@ -19,7 +19,8 @@ export default function AboutPage() {
       <p>India Uncharted is an India-based travel operator arranging journeys, sightseeing, transport, adventure experiences and wellness holidays. We plan the trip with you and coordinate the services needed for your itinerary.</p>
       <div className="editorial-hero-meta"><span>Based in Jodhpur, Rajasthan</span><span>Serving travellers worldwide</span><span>Private and group enquiries</span></div>
     </header>
-    <section style={{maxWidth:980,margin:"0 auto",padding:"60px 24px",display:"grid",gap:28}}>
+        <div className="editorial-photo-band" role="img" aria-label="India travel photography" style={{backgroundImage:"linear-gradient(90deg,rgba(18,35,29,.12),rgba(18,35,29,.02)),url('https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1800&q=85')"}} />
+<section style={{maxWidth:980,margin:"0 auto",padding:"60px 24px",display:"grid",gap:28}}>
       <div><div className="eyebrow dark">OUR APPROACH</div><h2>Good travel planning starts with listening.</h2><p>India is not one single experience. A Rajasthan heritage route, a Kerala backwater holiday, a Himalayan journey and a week at a yoga retreat each need a different pace and a different kind of preparation. India Uncharted takes responsibility for planning and coordinating the travel arrangements we confirm with you. Depending on the service and destination, delivery may be by our own operation or a clearly identified specialist local provider.</p></div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:20}}>
         <article style={{border:"1px solid #e3e8e3",borderRadius:10,padding:22}}><Compass/><h3>Regional discovery</h3><p>Explore destinations through their history, landscapes, food and local traditions.</p></article>
