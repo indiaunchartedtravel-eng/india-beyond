@@ -16,10 +16,10 @@ const photo = {
 };
 
 const journeys = [
-  { title: 'Royal Rajasthan Discovery', region: 'Rajasthan', duration: '8 days', route: 'Jaipur · Jodhpur · Udaipur', image: photo.jaipur, href: '/tours/royal-rajasthan-discovery', type: 'Private heritage journey' },
+  { title: 'Royal Rajasthan Discovery', region: 'Rajasthan', duration: '9 days', route: 'Jaipur · Jodhpur · Jaisalmer · Udaipur', image: photo.jaipur, href: '/tours/royal-rajasthan-discovery', type: 'Private heritage journey' },
   { title: 'Jaisalmer Desert Discovery', region: 'Rajasthan', duration: '3 days', route: 'Jaisalmer · Thar Desert', image: photo.jaisalmer, href: '/tours/jaisalmer-desert-discovery-3-days', type: 'Desert and culture' },
-  { title: 'Golden Triangle Highlights', region: 'North India', duration: '6 days', route: 'Delhi · Agra · Jaipur', image: photo.jaipur, href: '/tours/golden-triangle-tour', type: 'First-time India journey' },
-  { title: 'Kerala Backwater & Hills', region: 'Kerala', duration: '7 days', route: 'Kochi · Munnar · Backwaters', image: photo.kerala, href: '/tours/kerala-backwater-and-hills', type: 'Nature and culture' },
+  { title: 'Golden Triangle India Tour', region: 'North India', duration: '6 days', route: 'Delhi · Agra · Jaipur', image: photo.jaipur, href: '/tours/golden-triangle-tour', type: 'First-time India journey' },
+  { title: 'Kerala Backwater & Hills', region: 'Kerala', duration: '8 days', route: 'Kochi · Munnar · Backwaters', image: photo.kerala, href: '/tours/kerala-backwater-and-hills', type: 'Nature and culture' },
   { title: 'Yoga & Ayurveda Holiday', region: 'Goa', duration: '5 nights / 6 days', route: 'Yoga · Ayurveda · Coast', image: photo.goa, href: '/goa-wellness-retreats/yoga-ayurveda-holiday-goa', type: 'Wellness escape' },
   { title: 'Alpa Viram Retreat, Goa', region: 'Goa', duration: 'Tailored stays', route: 'Yoga · Ayurveda · Mandrem', image: photo.goa, href: '/alpa-viram-retreat-goa', type: 'Retreat stay' },
 ];
