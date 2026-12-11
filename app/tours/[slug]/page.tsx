@@ -23,7 +23,13 @@ const tourHeroImages: Record<string, string> = {
 };
 const tourImageFor = (region: string) => {
   const text = region.toLowerCase();
-  const key = ["rajasthan","jaipur","jodhpur","jaisalmer","udaipur","goa","kerala","kashmir","ladakh","varanasi"].find((place) => text.includes(place));
+  const aliases: Record<string, string[]> = {
+    kerala: ["kerala", "kochi", "munnar", "alleppey", "kollam", "munroe", "ashtamudi", "thenmala", "varkala", "kappil"],
+    kashmir: ["kashmir", "srinagar", "pahalgam", "gulmarg"],
+    ladakh: ["ladakh", "leh", "nubra", "pangong"],
+  };
+  const direct = ["rajasthan","jaipur","jodhpur","jaisalmer","udaipur","goa","kerala","kashmir","ladakh","varanasi"].find((place) => text.includes(place));
+  const key = direct || Object.entries(aliases).find(([, terms]) => terms.some((term) => text.includes(term)))?.[0];
   return key ? tourHeroImages[key] : undefined;
 };
 export function generateStaticParams() { return tours.map((t) => ({ slug: t.slug })); }
