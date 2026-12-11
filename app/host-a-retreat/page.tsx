@@ -21,7 +21,7 @@ export default function HostARetreatPage() {
     event.preventDefault();
     if (!form.email.trim() && !form.phone.trim()) { setError("Please provide either an email address or a WhatsApp / phone number."); return; }
     setSending(true); setSent(false); setError("");
-    const message = ["HOST A RETREAT ENQUIRY — GOA", `Retreat format: ${form.format}`, `Expected group size: ${form.group}`, `Venue requirement: ${form.requirement}`, form.details ? `Additional details: ${form.details}` : ""].filter(Boolean).join("\\n");
+    const message = ["HOST A RETREAT ENQUIRY — GOA", `Retreat format: ${form.format}`, `Expected group size: ${form.group}`, `Venue requirement: ${form.requirement}`, form.details ? `Additional details: ${form.details}` : ""].filter(Boolean).join("\n");
     try {
       const response = await fetch("/api/enquiries", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
         name: form.name, email: form.email, phone: form.phone, country: form.country, destination: "Goa, India",
