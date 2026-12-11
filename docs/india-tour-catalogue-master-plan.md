@@ -72,8 +72,8 @@ Durations are planning estimates. Route order, travel time, operating season, pe
 Reviewed on the existing India Uncharted working branch:
 
 - `lib/travel-data.ts` contains 32 destination records and 16 detailed tour records.
-- `app/home-client.tsx` contains a separate homepage package array with approximately 48 package concepts.
-- The homepage package builder generates generic day descriptions and labels the entries as draft/verification-needed.
+- `app/home-client.tsx` contains a separate homepage package array with 51 package concepts across multiple categories (11 labelled India Tours, 9 Yoga Retreats, 10 Ayurveda Retreats, 4 Surf & Beach, and other adventure, wildlife, spiritual, food, couple and luxury categories).
+- The homepage package builder generates generic day descriptions and labels the entries as draft/verification-needed. The India Tours filter is now the default on the homepage so wellness programme concepts are not mixed into the initial tour browse view.
 - The homepage package builder sets the generated package price to zero, so the display falls back to “Price on request”; the separate raw price values are not used by that builder.
 - Only a subset of homepage concepts map to dedicated detailed itinerary pages.
 - `app/tours/page.tsx` already has India-wide metadata and directory copy, but features Rajasthan as the lead tour.
@@ -84,7 +84,7 @@ Reviewed on the existing India Uncharted working branch:
 2. Some concepts may overlap or duplicate one another.
 3. Generic generated itineraries must not be mistaken for verified tour programmes.
 4. Draft concepts must not appear as bookable or confirmed products.
-5. The homepage's raw price fields and displayed price behaviour need a deliberate, consistent pricing policy.
+5. The homepage's raw price fields and displayed price behaviour need a deliberate, consistent pricing policy. The homepage regional showcase and navigation have been updated to represent India nationally and include Bike Tours.
 6. Destination pages, package pages, sitemap and internal links must agree on canonical URLs.
 
 ## 4. Required package data standard
