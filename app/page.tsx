@@ -161,6 +161,7 @@ export default function Home() {
           <div className="iu-enquiry-panel"><HomeEnquiryForm/></div>
         </div></section>
       </main>
+      <a className="iu-sticky-whatsapp" href="https://wa.me/918005967178?text=Hello%20India%20Uncharted%2C%20I%20would%20like%20to%20plan%20a%20trip%20in%20India." target="_blank" rel="noopener noreferrer" aria-label="Chat with India Uncharted on WhatsApp"><MessageCircle/></a>
     </SiteChrome>
   );
 }
