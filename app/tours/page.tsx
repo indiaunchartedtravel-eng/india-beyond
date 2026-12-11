@@ -7,27 +7,27 @@ import { uniqueTravelPhoto } from "../../lib/visual-assets";
 
 export const metadata: Metadata = {
   title: "India Tour Packages | Private & Tailor-Made Journeys",
-  description: "Explore India tour ideas across Rajasthan, the Golden Triangle, wildlife, heritage and regional journeys. Request a date-specific itinerary and quotation.",
+  description: "Explore private India tour packages across Rajasthan, North and South India, the Himalayas, the North-East, wildlife regions and the coast. Request a tailor-made itinerary.",
   alternates: { canonical: "https://indiauncharted.com/tours" },
-  openGraph: { title: "India Tours & Private Journeys | India Uncharted", description: "Explore suggested India itineraries and shape a private journey around your travel dates and interests.", url: "https://indiauncharted.com/tours", type: "website" }
+  openGraph: { title: "India Tours & Private Journeys | India Uncharted", description: "Discover journeys across India and combine regions in one tailor-made private holiday.", url: "https://indiauncharted.com/tours", type: "website" }
 };
 
 export default function ToursDirectoryPage() {
-  const featured = tours.find((tour) => tour.slug === "royal-rajasthan-discovery");
+  const featured = tours.find((tour) => tour.slug === "golden-triangle-tour");
   return <SiteChrome><main className="editorial-page tours-directory">
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><span>India tours</span></nav>
     <header className="editorial-hero">
       <div className="eyebrow">INDIA UNCHARTED · PRIVATE & TAILOR-MADE TRAVEL</div>
-      <h1>See more of India, at a pace that feels right.</h1>
-      <p>Explore suggested routes for culture, heritage, wildlife, coastlines and regional discovery. Use an itinerary as a starting point; we can discuss changes to suit your dates, interests and travel style.</p>
-      <div className="editorial-hero-meta"><span>{tours.length} suggested itineraries</span><span>Private trip enquiries</span><span>Prices confirmed by quotation</span></div>
+      <h1>Discover India. One journey, many possibilities.</h1>
+      <p>From royal cities and Himalayan landscapes to tropical coastlines, wildlife reserves and living cultural traditions, explore India through private journeys shaped around your dates, interests and pace. Combine destinations across states in one tailor-made holiday.</p>
+      <div className="editorial-hero-meta"><span>{tours.length} suggested itineraries</span><span>Journeys across India</span><span>Prices confirmed by quotation</span></div>
       <Link className="search-btn editorial-cta" href="/#enquiry">Plan my India journey <ArrowRight size={16}/></Link>
     </header>
     {featured&&<section className="tours-featured">
-      <img src={uniqueTravelPhoto(8,1400)} alt="Rajasthan heritage architecture and landscape" loading="lazy"/>
-      <div className="tours-featured-copy"><span className="eyebrow dark">A GOOD PLACE TO BEGIN · RAJASTHAN</span><h2>{featured.name}</h2><p>{featured.summary}</p><div className="tours-featured-meta"><span><CalendarDays size={14}/>{featured.days} days / {featured.days-1} nights</span><span><MapPin size={14}/>{featured.region}</span></div><Link className="search-btn" href={"/tours/"+featured.slug}>Explore this itinerary <ArrowRight size={16}/></Link></div>
+      <img src={uniqueTravelPhoto(12,1400)} alt="Taj Mahal and North India heritage journey" loading="lazy"/>
+      <div className="tours-featured-copy"><span className="eyebrow dark">A FIRST JOURNEY THROUGH INDIA</span><h2>{featured.name}</h2><p>{featured.summary}</p><div className="tours-featured-meta"><span><CalendarDays size={14}/>{featured.days} days / {featured.days-1} nights</span><span><MapPin size={14}/>{featured.region}</span></div><Link className="search-btn" href={"/tours/"+featured.slug}>Explore this itinerary <ArrowRight size={16}/></Link></div>
     </section>}
-    <section className="tours-directory-heading"><div><span className="eyebrow dark">EXPLORE THE COLLECTION</span><h2>Find a journey to match your interests.</h2></div><p>Each page explains the suggested route, highlights and planning notes. Hotels, transport, guides, activities, inclusions and final prices are confirmed for your requested dates.</p></section>
+    <section className="tours-directory-heading"><div><span className="eyebrow dark">EXPLORE INDIA</span><h2>Choose a journey, or create your own route.</h2></div><p>Browse suggested itineraries across India. Each route is a starting point: accommodation, transport, guides, activities, inclusions and final prices are checked for your requested dates before confirmation. You can also combine multiple states in one trip.</p></section>
     <section className="tours-directory-grid">
       {tours.map((t,index)=><article key={t.slug} className="tour-directory-card">
         <Link href={"/tours/"+t.slug} className="tour-directory-image-link" aria-label={`View ${t.name} itinerary`}><img className="tour-directory-image" src={uniqueTravelPhoto(index+8)} alt={`${t.name} travel experience in India`} loading="lazy"/><span>{t.category}</span></Link>
@@ -38,7 +38,8 @@ export default function ToursDirectoryPage() {
         </div>
       </article>)}
     </section>
-    <section className="tours-directory-cta"><div><span className="eyebrow">YOUR ROUTE, YOUR WAY</span><h2>Have a different journey in mind?</h2><p>Tell us where you want to go, when you plan to travel and who is coming. We’ll review the request and share a tailored proposal if the arrangements can be confirmed.</p></div><Link className="search-btn" href="/#enquiry">Request a custom itinerary <ArrowRight size={16}/></Link></section>
-    <p className="tours-directory-note">These are suggested itineraries, not live departures or instant-booking offers. Availability, operating providers, final services, prices and cancellation terms are confirmed in writing before payment.</p>
+    <section className="tours-directory-cta"><div><span className="eyebrow">YOUR INDIA, YOUR ROUTE</span><h2>Want to visit more than one region?</h2><p>Tell us the states or experiences you have in mind, your dates, group size and preferred pace. We can review the route and prepare one joined-up proposal when the arrangements can be confirmed.</p></div><Link className="search-btn" href="/#enquiry">Create a custom India itinerary <ArrowRight size={16}/></Link></section>
+    <p className="tours-directory-note">These are suggested itineraries, not live departures or instant-booking offers. Availability, operating providers, final services, prices, permits and cancellation terms are confirmed in writing before payment.</p>
+    <p className="tours-directory-note"><Link href="/destinations">Explore all India destination guides <ArrowRight size={14}/></Link></p>
   </main></SiteChrome>;
 }
