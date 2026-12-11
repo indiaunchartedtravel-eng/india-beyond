@@ -3,7 +3,7 @@ import { HomePageClient } from './home-client';
 
 const site = 'https://indiauncharted.com';
 const pageTitle = 'India Tours & Tailor-Made Holidays | India Uncharted';
-const pageDescription = 'Discover private India tours and tailor-made holidays across Rajasthan, North and South India, the Himalayas, North-East India, wildlife regions and coastal destinations.';
+const pageDescription = 'Discover private India tours across India, plus Goa wellness holidays with yoga and Ayurveda packages at Nalanda Retreat and Alpa Viram Retreat.';
 
 export const metadata: Metadata = {
   title: pageTitle,
