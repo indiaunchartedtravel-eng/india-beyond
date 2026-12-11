@@ -19,7 +19,8 @@ export default function ContactPage() {
       <h1>Tell us where you would like to begin.</h1>
       <p>Share your travel dates, destinations, number of travellers and the experiences that interest you. Our team can review your enquiry and discuss the next steps.</p>
     </header>
-    <section style={{maxWidth:1000,margin:"0 auto",padding:"55px 24px 90px",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:20}}>
+        <div className="editorial-photo-band" role="img" aria-label="India travel photography" style={{backgroundImage:"linear-gradient(90deg,rgba(18,35,29,.12),rgba(18,35,29,.02)),url('https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1800&q=85')"}} />
+<section style={{maxWidth:1000,margin:"0 auto",padding:"55px 24px 90px",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:20}}>
       <article style={{border:"1px solid #e3e8e3",borderRadius:10,padding:24}}><Mail/><h2>Email</h2><p>For itinerary and partnership enquiries.</p><a href="mailto:indiaunchartedtravel@gmail.com">indiaunchartedtravel@gmail.com</a></article>
       <article style={{border:"1px solid #e3e8e3",borderRadius:10,padding:24}}><Phone/><h2>Call</h2><p>Speak with the India Uncharted team.</p><a href="tel:+918005967178">+91 8005967178</a></article>
       <article style={{border:"1px solid #e3e8e3",borderRadius:10,padding:24}}><MapPin/><h2>Office</h2><p>Killi Khana, Jodhpur, Rajasthan, India.</p><p>Contact us before visiting so we can confirm availability.</p></article>
