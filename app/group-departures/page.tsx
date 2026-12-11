@@ -24,7 +24,14 @@ const journeys = [
   { name: "Varanasi & Spiritual India", route: "Varanasi · Sarnath", days: "4 days / 3 nights", season: "Multiple 2027 dates planned", note: "Explore the riverfront, historic lanes and living spiritual traditions.", fit: "Culture & spirituality" },
 ];
 
-const journeyPhotos = [\n  "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1000&q=85",\n  "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1000&q=85",\n  "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=85",\n  "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1000&q=85",\n  "https://images.unsplash.com/photo-1566837497312-7be7830ae9b1?auto=format&fit=crop&w=1000&q=85",\n  "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1000&q=85",\n];\n\nexport default function GroupDeparturesPage() {
+const journeyPhotos = [
+  "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1000&q=85",
+  "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1000&q=85",
+  "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=85",
+  "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1000&q=85",
+  "https://images.unsplash.com/photo-1566837497312-7be7830ae9b1?auto=format&fit=crop&w=1000&q=85",
+  "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1000&q=85",
+];\n\nexport default function GroupDeparturesPage() {
   return <SiteChrome><main className="group-page">
     <section className="group-hero">
       <div className="group-hero-inner">
