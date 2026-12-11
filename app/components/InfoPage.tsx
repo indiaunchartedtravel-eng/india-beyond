@@ -1,11 +1,15 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import SiteChrome from "./SiteChrome";
+
 type InfoPageProps = { eyebrow: string; title: string; intro: string; sections: { title: string; body: string }[] };
+const infoPhoto = "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1800&q=85";
+
 export default function InfoPage({eyebrow,title,intro,sections}:InfoPageProps){
  return <SiteChrome><main className="editorial-page info-page">
   <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><span>{title}</span></nav>
   <header className="editorial-hero"><div className="eyebrow">{eyebrow} · INDIA UNCHARTED</div><h1>{title}</h1><p>{intro}</p><div className="editorial-hero-meta"><span><CheckCircle2 size={14}/> Clear information before you decide</span><span>India Uncharted customer support</span></div></header>
+  <div className="editorial-photo-band editorial-photo-band-short" role="img" aria-label="India travel landscape" style={{backgroundImage:`linear-gradient(90deg,rgba(18,35,29,.12),rgba(18,35,29,.02)),url('${infoPhoto}')`}} />
   <div className="info-page-layout">
    <aside className="info-page-aside"><span className="eyebrow dark">HERE TO HELP</span><h2>Good decisions start with clear details.</h2><p>Read the information below and contact our team if anything about your proposed trip or booking is unclear.</p><Link href="/contact">Contact India Uncharted <ArrowRight size={15}/></Link></aside>
    <article className="info-page-sections">
