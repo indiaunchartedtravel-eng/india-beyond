@@ -3,7 +3,7 @@ import { HomePageClient } from './home-client';
 
 const site = 'https://indiauncharted.com';
 const pageTitle = 'India Tours & Tailor-Made Holidays | India Uncharted';
-const pageDescription = 'Discover India through tailor-made tours, Rajasthan holidays, Golden Triangle routes, Goa wellness escapes and private journeys planned around you.';
+const pageDescription = 'Discover private India tours and tailor-made holidays across Rajasthan, North and South India, the Himalayas, North-East India, wildlife regions and coastal destinations.';
 
 export const metadata: Metadata = {
   title: pageTitle,
