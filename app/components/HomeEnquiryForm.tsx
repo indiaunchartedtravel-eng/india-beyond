@@ -12,7 +12,8 @@ export default function HomeEnquiryForm() {
     event.preventDefault();
     setBusy(true);
     setError('');
-    const data = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const data = new FormData(formElement);
     const name = String(data.get('name') || '').trim();
     const contact = String(data.get('contact') || '').trim();
     const destination = String(data.get('destination') || '').trim();
@@ -38,7 +39,7 @@ export default function HomeEnquiryForm() {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'We could not send your enquiry. Please try again.');
       setSent(true);
-      event.currentTarget.reset();
+      formElement.reset();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     } finally {
