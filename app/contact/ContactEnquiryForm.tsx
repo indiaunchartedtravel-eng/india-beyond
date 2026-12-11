@@ -3,11 +3,11 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 
-export default function ContactEnquiryForm() {
-  const [form, setForm] = useState({ name: '', email: '', phone: '', country: '', destination: '', date: '', departure: '', travellers: '2', budget: '', package: '', centre: '', interests: '', message: '', service: 'India Tours' });
+export default function ContactEnquiryForm({ defaultService = 'India Tours' }: { defaultService?: string }) {
+  const [form, setForm] = useState({ name: '', email: '', phone: '', country: '', destination: '', date: '', departure: '', travellers: '2', budget: '', package: '', centre: '', interests: '', message: '', service: defaultService });
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
-    setForm(current => ({ ...current, destination: query.get('destination') || current.destination, package: query.get('package') || current.package, centre: query.get('centre') || current.centre, interests: query.get('interests') || current.interests, service: query.get('service') || current.service }));
+    setForm(current => ({ ...current, destination: query.get('destination') || current.destination, package: query.get('package') || current.package, centre: query.get('centre') || current.centre, interests: query.get('interests') || current.interests, service: query.get('service') || defaultService }));
   }, []);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
