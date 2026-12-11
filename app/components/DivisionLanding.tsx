@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowRight, CheckCircle2, Compass, MapPin, ShieldCheck } from "lucide-react";
-
 import SiteChrome from "./SiteChrome";
+
 type DivisionCard = { title: string; description: string; href: string; label?: string };
 type DivisionLandingProps = {
   eyebrow: string; title: string; intro: string; note: string;
@@ -11,9 +11,18 @@ type DivisionLandingProps = {
 };
 
 const shell: CSSProperties = { maxWidth: 1180, margin: "0 auto", padding: "0 24px" };
-const card: React.CSSProperties = { border: "1px solid #e3e8e3", borderRadius: 12, padding: 24, background: "#fff" };
+const card: CSSProperties = { border: "1px solid #e3e8e3", borderRadius: 12, padding: 24, background: "#fff" };
+const photoFor = (text: string) => {
+  const value = text.toLowerCase();
+  if (/taxi|transport|transfer|outstation|one-way|sightseeing/.test(value)) return "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85";
+  if (/bike|motorcycle|cycling/.test(value)) return "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=2000&q=85";
+  if (/wellness|yoga|ayurveda|retreat/.test(value)) return "https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=2000&q=85";
+  if (/experience|culture|food|heritage|walk/.test(value)) return "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=2000&q=85";
+  return "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=2000&q=85";
+};
 
 export default function DivisionLanding(props: DivisionLandingProps) {
+  const heroImage = photoFor(props.eyebrow + " " + props.title);
   return <SiteChrome><main className="editorial-page">
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><span>{props.eyebrow}</span></nav>
     <header className="editorial-hero">
@@ -23,6 +32,7 @@ export default function DivisionLanding(props: DivisionLandingProps) {
       <div className="editorial-hero-meta"><span><MapPin size={14} style={{display:"inline",verticalAlign:"middle"}}/> India Uncharted · Travel operator</span><span><Compass size={14} style={{display:"inline",verticalAlign:"middle"}}/> Tailored planning</span><span><ShieldCheck size={14} style={{display:"inline",verticalAlign:"middle"}}/> Enquiry first</span></div>
       <Link className="search-btn editorial-cta" href={props.ctaHref}>{props.ctaLabel} <ArrowRight size={16}/></Link>
     </header>
+    <div className="editorial-photo-band" role="img" aria-label={props.eyebrow + " in India"} style={{backgroundImage:`linear-gradient(90deg,rgba(18,35,29,.12),rgba(18,35,29,.02)),url('${heroImage}')`}} />
     <section style={{...shell,paddingTop:56,paddingBottom:28}}>
       <div className="eyebrow dark">WHAT WE CAN HELP WITH</div>
       <h2 style={{fontSize:"clamp(27px,4vw,40px)",margin:"12px 0 14px"}}>A clearer way to plan</h2>
@@ -35,10 +45,11 @@ export default function DivisionLanding(props: DivisionLandingProps) {
       <div className="eyebrow dark">EXPLORE YOUR OPTIONS</div>
       <h2 style={{fontSize:"clamp(27px,4vw,40px)",margin:"12px 0 24px"}}>Choose the next step</h2>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))",gap:18}}>
-        {props.cards.map((item)=><article key={item.title} style={card}>
-          <div className="eyebrow dark">{item.label || "INDIA UNCHARTED"}</div><h3 style={{fontSize:22,margin:"12px 0"}}>{item.title}</h3>
+        {props.cards.map((item,i)=><article key={item.title} style={{...card,padding:0,overflow:"hidden"}}>
+          <div role="img" aria-label={item.title} style={{height:145,backgroundImage:`linear-gradient(0deg,rgba(17,37,30,.08),rgba(17,37,30,.02)),url('${photoFor(item.title+" "+item.label)}')`,backgroundSize:"cover",backgroundPosition:"center"}}/>
+          <div style={{padding:24}}><div className="eyebrow dark">{item.label || "INDIA UNCHARTED"}</div><h3 style={{fontSize:22,margin:"12px 0"}}>{item.title}</h3>
           <p style={{fontSize:14,lineHeight:1.75,color:"#64736b"}}>{item.description}</p>
-          <Link className="deals-view-all" href={item.href}>Explore <ArrowRight size={15}/></Link>
+          <Link className="deals-view-all" href={item.href}>Explore <ArrowRight size={15}/></Link></div>
         </article>)}
       </div>
     </section>
