@@ -6,7 +6,7 @@ import SiteChrome from "../components/SiteChrome";
 import { uniqueTravelPhoto } from "../../lib/visual-assets";
 
 export const metadata: Metadata = {
-  title: "Rajasthan & India Travel Destinations | India Uncharted",
+  title: "Rajasthan & India Travel Destinations",
   description: "Explore Rajasthan first, from Jaipur and Jodhpur to Jaisalmer and Udaipur, then discover destination guides for private holidays across India.",
   alternates: { canonical: "https://indiauncharted.com/destinations" },
   openGraph: { title: "Explore India Destinations | India Uncharted", description: "Find the region that fits your interests, then shape a journey around your dates and pace.", url: "https://indiauncharted.com/destinations", type: "website" }
