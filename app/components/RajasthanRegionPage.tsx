@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CalendarDays, CarFront, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowRight, CalendarDays, MapPin, ShieldCheck } from "lucide-react";
 import { destinations, tours } from "../../lib/travel-data";
 import SiteChrome from "./SiteChrome";
 
@@ -18,6 +18,15 @@ const cityImages: Record<string, string> = {
   Bikaner: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=900&q=82",
   Ranthambore: "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=900&q=82",
 };
+const cityCards = [
+  { name: "Jaipur", detail: "Forts, palace architecture, craft markets and a strong food scene." },
+  { name: "Jodhpur", detail: "Mehrangarh Fort, blue-painted old streets and Marwari culture." },
+  { name: "Udaipur", detail: "Lake Pichola, historic havelis and relaxed lakeside evenings." },
+  { name: "Jaisalmer", detail: "Golden sandstone architecture and Thar Desert landscapes." },
+  { name: "Pushkar", detail: "A pilgrimage town known for its lake, temples and annual fair." },
+  { name: "Bikaner", detail: "A historic desert city with forts, havelis and local food traditions." },
+  { name: "Ranthambore", detail: "A national-park safari extension, subject to permits and seasonal operation." },
+];
 const regionTours = tours.filter((tour) => [
   "royal-rajasthan-discovery",
   "jaisalmer-desert-discovery-3-days",
@@ -38,7 +47,7 @@ export default function RajasthanRegionPage() {
     </section>
     <section className="iu-region-section">
       <div className="iu-region-heading"><p className="iu-eyebrow">EXPLORE THE REGION</p><h2>Seven places to shape your route.</h2><p>Choose a city or combine several stops. The right route depends on how much time you have and how you prefer to travel.</p></div>
-      <div className="iu-region-cities">{region.places.map((place) => {
+      <div className="iu-region-cities">{cityCards.map((place) => {
         const href = cityRoutes[place.name];
         return <article className="iu-region-city" key={place.name}>
           <div className="iu-region-city-image" style={{backgroundImage:"linear-gradient(0deg,rgba(20,29,43,.2),transparent 55%),url(" + (cityImages[place.name] || cityImages.Jaipur) + ")"}}/>
