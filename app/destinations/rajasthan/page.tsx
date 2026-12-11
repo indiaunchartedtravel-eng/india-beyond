@@ -105,7 +105,7 @@ export default function RajasthanRegionPage() {
 
       <section className="iu-section iu-enquiry-section"><div className="iu-container iu-enquiry-layout">
         <div className="iu-enquiry-copy"><span className="iu-eyebrow iu-eyebrow-light">MAKE IT YOUR RAJASTHAN</span><h2>Start with the places you want to see.</h2><p>Share your travel window, group size and the cities that interest you. We’ll review the route and send a written proposal.</p><a className="iu-whatsapp-link" href="https://wa.me/918005967178?text=Hello%20India%20Uncharted%2C%20I%20would%20like%20to%20plan%20a%20Rajasthan%20trip." target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></div>
-        <div className="iu-enquiry-panel"><HomeEnquiryForm/></div>
+        <div className="iu-enquiry-panel"><HomeEnquiryForm defaultDestination="Rajasthan"/></div>
       </div></section>
     </main>
   </SiteChrome>;
