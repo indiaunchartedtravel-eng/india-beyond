@@ -24,7 +24,7 @@ const journeys = [
   { name: "Varanasi & Spiritual India", route: "Varanasi · Sarnath", days: "4 days / 3 nights", season: "Multiple 2027 dates planned", note: "Explore the riverfront, historic lanes and living spiritual traditions.", fit: "Culture & spirituality" },
 ];
 
-export default function GroupDeparturesPage() {
+const journeyPhotos = [\n  "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1000&q=85",\n  "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1000&q=85",\n  "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=85",\n  "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1000&q=85",\n  "https://images.unsplash.com/photo-1566837497312-7be7830ae9b1?auto=format&fit=crop&w=1000&q=85",\n  "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1000&q=85",\n];\n\nexport default function GroupDeparturesPage() {
   return <SiteChrome><main className="group-page">
     <section className="group-hero">
       <div className="group-hero-inner">
@@ -41,7 +41,7 @@ export default function GroupDeparturesPage() {
     <section className="group-grid">
       {journeys.map((j,i)=><article className="group-card" key={j.name}>
         <div className="group-card-top"><span>2027 · {j.fit}</span><span className="group-status">Register interest</span></div>
-        <div className="group-card-body"><div className="group-card-number">0{i+1}</div><h2>{j.name}</h2><p className="group-route"><MapPin size={15}/>{j.route}</p><p>{j.note}</p>
+        <div className="group-card-image" role="img" aria-label={j.name} style={{ backgroundImage: `url(${journeyPhotos[i]})` }} /><div className="group-card-body"><div className="group-card-number">0{i+1}</div><h2>{j.name}</h2><p className="group-route"><MapPin size={15}/>{j.route}</p><p>{j.note}</p>
           <div className="group-facts"><span><Clock3 size={15}/>{j.days}</span><span><CalendarDays size={15}/>{j.season}</span></div>
           <div className="group-card-foot"><small>Price and final group size on confirmation</small><Link href="/#enquiry">Ask about this tour <ArrowRight size={15}/></Link></div>
         </div>
