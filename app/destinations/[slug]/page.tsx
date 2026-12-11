@@ -26,8 +26,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const d = destinations.find((item) => item.slug === slug);
   if (!d) return {};
   return {
-    title: `${d.name} Tours & Travel Guide`,
-    description: `Explore ${d.name}: discover key highlights, the best time to visit, practical travel notes and private India tour ideas. ${d.intro.slice(0, 95)}`.slice(0, 160),
+    title: { absolute: `${d.name} Tours & Travel Guide | India Uncharted` },
+    description: `Plan a ${d.name} trip with destination highlights, practical travel tips and private tour ideas. Explore places, suggested routes and the best time to visit.`.slice(0, 155),
     alternates: { canonical: `${site}/destinations/${d.slug}` },
     openGraph: {
       title: `${d.name} Travel Guide | India Uncharted`,
@@ -36,6 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: "article",
       ...(destinationImages[d.slug] ? { images: [{ url: destinationImages[d.slug], alt: `${d.name} travel destination in India` }] } : {}),
     },
+    twitter: { card: "summary_large_image", title: `${d.name} Travel Guide | India Uncharted`, description: `Plan a ${d.name} trip with destination highlights, practical travel tips and private tour ideas.`.slice(0, 155), ...(destinationImages[d.slug] ? { images: [destinationImages[d.slug]] } : {}) },
   };
 }
 export default async function DestinationPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -120,6 +121,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
   };
   return <SiteChrome><main className="editorial-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/#destinations">Destinations</Link><span>/</span><span>{d.name}</span></nav>
     <header
       className={heroImage ? "editorial-hero destination-visual-hero" : "editorial-hero"}
