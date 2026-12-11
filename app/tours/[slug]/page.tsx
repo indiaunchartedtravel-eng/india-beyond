@@ -40,10 +40,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const t = tours.find((item) => item.slug === slug);
   if (!t) return {};
   return {
-    title: `${t.name} | ${t.days} Day Private India Tour – India Uncharted`,
-    description: `Explore the ${t.days}-day ${t.name}. View a day-by-day itinerary, highlights, inclusions and exclusions, then request a tailored quote from India Uncharted.`,
+    title: `${t.name} – ${t.days}-Day Tour`,
+    description: `${t.summary} Explore the suggested itinerary, trip highlights, inclusions and planning notes, then request a tailored quote.`.slice(0, 160),
     alternates: { canonical: `${site}/tours/${t.slug}` },
-    openGraph: { title: `${t.name} | India Uncharted`, description: t.summary, url: `${site}/tours/${t.slug}`, type: "article" },
+    openGraph: {
+      title: `${t.name} | India Uncharted`,
+      description: t.summary,
+      url: `${site}/tours/${t.slug}`,
+      type: "article",
+      ...(tourImageFor(t.region) ? { images: [{ url: tourImageFor(t.region) as string, alt: `${t.name} tour in ${t.region}` }] } : {}),
+    },
   };
 }
 export default async function TourPage({ params }: { params: Promise<{ slug: string }> }) {
