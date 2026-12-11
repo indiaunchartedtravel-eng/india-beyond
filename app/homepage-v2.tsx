@@ -141,7 +141,7 @@ export default function HomePageV2() {
       </div>
       <form className="iu-search" action="/contact" method="get">
         <div><label htmlFor="iu-search-destination">Where would you like to go?</label><select id="iu-search-destination" name="destination" defaultValue=""><option value="" disabled>Choose a destination</option><option>Rajasthan</option><option>Goa</option><option>Kerala</option><option>Kashmir</option><option>Golden Triangle</option></select></div>
-        <div><label htmlFor="iu-search-date">When would you like to travel?</label><input id="iu-search-date" name="date" type="month"/></div>
+        <div><label htmlFor="iu-search-date">When would you like to travel?</label><input id="iu-search-date" name="date" type="date"/></div>
         <div><label htmlFor="iu-search-travellers">Travellers</label><select id="iu-search-travellers" name="travellers" defaultValue="2"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
         <button type="submit" className="iu-button iu-button-primary">Find journeys <ArrowRight size={16}/></button>
       </form>
