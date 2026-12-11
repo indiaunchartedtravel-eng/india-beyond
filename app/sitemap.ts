@@ -16,7 +16,7 @@ async function getPublishedCmsPages(): Promise<CmsPage[]> {
     const response = await fetch(`${base}/rest/v1/ib_cms_pages?${query.toString()}`, { headers: { apikey: key }, next: { revalidate: 300 } });
     if (!response.ok) return [];
     const rows = (await response.json()) as CmsPage[];
-    return rows.filter((row) => typeof row.slug === 'string' && row.slug.length > 0);
+    return rows.filter((row) => typeof row.slug === 'string' && row.slug.length > 0 && row.slug !== 'host-a-retreat');
   } catch {
     return [];
   }
