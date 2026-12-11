@@ -20,6 +20,7 @@ export const metadata: Metadata = {
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'TravelAgency',
+  '@id': `${siteUrl}/#travel-agency`,
   name: 'India Uncharted',
   url: siteUrl,
   email: 'indiaunchartedtravel@gmail.com',
@@ -35,6 +36,20 @@ const organizationSchema = {
   description: 'India-based travel operator arranging tailor-made tours, regional holidays, local experiences, transport and wellness travel enquiries across India.'
 };
 
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${siteUrl}/#website`,
+  name: 'India Uncharted',
+  url: siteUrl,
+  inLanguage: 'en-IN',
+  publisher: { '@id': `${siteUrl}/#travel-agency` }
+};
+
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <html lang="en"><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />{children}</body></html>;
+  return <html lang="en"><body>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
+    {children}
+  </body></html>;
 }
