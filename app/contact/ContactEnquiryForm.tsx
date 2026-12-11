@@ -8,7 +8,7 @@ export default function ContactEnquiryForm({ defaultService = 'India Tours' }: {
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
     setForm(current => ({ ...current, destination: query.get('destination') || current.destination, package: query.get('package') || current.package, centre: query.get('centre') || current.centre, interests: query.get('interests') || current.interests, service: query.get('service') || defaultService }));
-  }, []);
+  }, [defaultService]);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
@@ -28,7 +28,7 @@ export default function ContactEnquiryForm({ defaultService = 'India Tours' }: {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'We could not submit your enquiry. Please try again.');
       setSent(true);
-      setForm({ name: '', email: '', phone: '', country: '', destination: '', date: '', departure: '', travellers: '2', budget: '', package: '', centre: '', interests: '', message: '' });
+      setForm({ name: '', email: '', phone: '', country: '', destination: '', date: '', departure: '', travellers: '2', budget: '', package: '', centre: '', interests: '', message: '', service: defaultService });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     } finally {
