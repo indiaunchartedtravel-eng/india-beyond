@@ -1,13 +1,13 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { ArrowRight, CalendarDays, Check, ChevronDown, Compass, MapPin, Menu, MessageCircle, ShieldCheck, Users, X } from 'lucide-react';
 
 const photo = {
   hero: 'https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=2200&q=88',
   jaipur: 'https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1000&q=82',
-  jodhpur: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1000&q=82',
+  jodhpur: 'https://images.unsplash.com/photo-1598434192043-71111c1c7c48?auto=format&fit=crop&w=1000&q=82',
   udaipur: 'https://images.unsplash.com/photo-1606293926075-69a00db073a3?auto=format&fit=crop&w=1000&q=82',
   jaisalmer: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1000&q=82',
   goa: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1000&q=82',
@@ -17,10 +17,10 @@ const photo = {
 
 const journeys = [
   { title: 'Royal Rajasthan Discovery', region: 'Rajasthan', duration: '8 days', route: 'Jaipur · Jodhpur · Udaipur', image: photo.jaipur, href: '/tours/royal-rajasthan-discovery', type: 'Private heritage journey' },
-  { title: 'Jodhpur & Jaisalmer Desert Journey', region: 'Rajasthan', duration: '5 days', route: 'Jodhpur · Jaisalmer', image: photo.jaisalmer, href: '/tours/jodhpur-jaisalmer-desert-journey', type: 'Desert and culture' },
+  { title: 'Jaisalmer Desert Discovery', region: 'Rajasthan', duration: '3 days', route: 'Jaisalmer · Thar Desert', image: photo.jaisalmer, href: '/tours/jaisalmer-desert-discovery-3-days', type: 'Desert and culture' },
   { title: 'Golden Triangle Highlights', region: 'North India', duration: '6 days', route: 'Delhi · Agra · Jaipur', image: photo.jaipur, href: '/tours/golden-triangle-tour', type: 'First-time India journey' },
   { title: 'Kerala Backwater & Hills', region: 'Kerala', duration: '7 days', route: 'Kochi · Munnar · Backwaters', image: photo.kerala, href: '/tours/kerala-backwater-and-hills', type: 'Nature and culture' },
-  { title: 'Goa Yoga & Ayurveda Holiday', region: 'Goa', duration: '7 nights', route: 'Yoga · Ayurveda · Coast', image: photo.goa, href: '/goa-wellness-retreats', type: 'Wellness escape' },
+  { title: 'Yoga & Ayurveda Holiday', region: 'Goa', duration: '5 nights / 6 days', route: 'Yoga · Ayurveda · Coast', image: photo.goa, href: '/goa-wellness-retreats/yoga-ayurveda-holiday-goa', type: 'Wellness escape' },
   { title: 'Alpa Viram Retreat, Goa', region: 'Goa', duration: 'Tailored stays', route: 'Yoga · Ayurveda · Mandrem', image: photo.goa, href: '/alpa-viram-retreat-goa', type: 'Retreat stay' },
 ];
 
@@ -29,8 +29,8 @@ const destinations = [
   { name: 'Goa', note: 'Wellness, beaches and coastal culture', image: photo.goa, href: '/destinations/goa' },
   { name: 'Kerala', note: 'Backwaters, hills and food traditions', image: photo.kerala, href: '/destinations/kerala' },
   { name: 'Kashmir', note: 'Mountain landscapes and valley journeys', image: photo.kashmir, href: '/destinations/kashmir' },
-  { name: 'Jaipur', note: 'Palaces, craft and the Pink City', image: photo.jaipur, href: '/destinations/rajasthan/jaipur' },
-  { name: 'Jodhpur', note: 'The Blue City and the Thar edge', image: photo.jodhpur, href: '/destinations/rajasthan/jodhpur' },
+  { name: 'Jaipur', note: 'Palaces, craft and the Pink City', image: photo.jaipur, href: '/destinations/jaipur' },
+  { name: 'Jodhpur', note: 'The Blue City and the Thar edge', image: photo.jodhpur, href: '/destinations/jodhpur' },
 ];
 
 const interests = [
