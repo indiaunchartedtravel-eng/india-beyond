@@ -31,7 +31,9 @@ const journeyPhotos = [
   "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1000&q=85",
   "https://images.unsplash.com/photo-1566837497312-7be7830ae9b1?auto=format&fit=crop&w=1000&q=85",
   "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1000&q=85",
-];\n\nexport default function GroupDeparturesPage() {
+];
+
+export default function GroupDeparturesPage() {
   return <SiteChrome><main className="group-page">
     <section className="group-hero">
       <div className="group-hero-inner">
