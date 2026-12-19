@@ -12,13 +12,13 @@ const rajasthanPhotoStory = [
   { name: "Jodhpur", caption: "The Blue City beneath Mehrangarh", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Mehrangarh%20Fort%20-%20Jodhpur.jpg?width=1400", href: "/destinations/jodhpur" },
   { name: "Jaisalmer", caption: "Golden sandstone & the Thar", image: "https://commons.wikimedia.org/wiki/Special:FilePath/TharDesert.jpg?width=1400", href: "/destinations/jaisalmer" },
   { name: "Udaipur", caption: "Lakeside palaces & old lanes", image: "https://commons.wikimedia.org/wiki/Special:FilePath/City%20palace%20(Udaipur).jpg?width=1400", href: "/destinations/udaipur" },
-  { name: "Ranthambore", caption: "A wild Rajasthan extension", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Tiger%20Ranthambore.jpg?width=1400", href: "/tours/ranthambore-wildlife-escape" },
+  { name: "Ranthambore", caption: "A wild Rajasthan extension", image: "https://commons.wikimedia.org/wiki/Special:FilePath/A%20tiger%20at%20Ranthambore%20National%20Park.jpg?width=1400", href: "/tours/ranthambore-wildlife-escape" },
 ];
 const tourImages: Record<string, string> = {
   "royal-rajasthan-discovery": "https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal.%20Jaipur.jpg?width=1400",
   "jaisalmer-desert-discovery-3-days": "https://commons.wikimedia.org/wiki/Special:FilePath/TharDesert.jpg?width=1400",
-  "rajasthan-wildlife-trail-6-days": "https://commons.wikimedia.org/wiki/Special:FilePath/Tiger%20Ranthambore.jpg?width=1400",
-  "ranthambore-wildlife-escape": "https://commons.wikimedia.org/wiki/Special:FilePath/Tiger%20Ranthambore.jpg?width=1400",
+  "rajasthan-wildlife-trail-6-days": "https://commons.wikimedia.org/wiki/Special:FilePath/A%20tiger%20at%20Ranthambore%20National%20Park.jpg?width=1400",
+  "ranthambore-wildlife-escape": "https://commons.wikimedia.org/wiki/Special:FilePath/A%20tiger%20at%20Ranthambore%20National%20Park.jpg?width=1400",
   "golden-triangle-wildlife-tour-8-days": "https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal.%20Jaipur.jpg?width=1400",
   "golden-triangle-tour": "https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal.%20Jaipur.jpg?width=1400",
 };
