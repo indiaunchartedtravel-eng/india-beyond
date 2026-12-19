@@ -30,7 +30,7 @@ export default function ToursDirectoryPage() {
     <section className="tours-directory-heading"><div><span className="eyebrow dark">EXPLORE INDIA</span><h2>Choose a journey, or create your own route.</h2></div><p>Browse suggested itineraries across India. Each route is a starting point: accommodation, transport, guides, activities, inclusions and final prices are checked for your requested dates before confirmation. You can also combine multiple states in one trip.</p></section>
     <section className="tours-directory-grid">
       {tours.map((t,index)=><article key={t.slug} className="tour-directory-card">
-        <Link href={"/tours/"+t.slug} className="tour-directory-image-link" aria-label={`View ${t.name} itinerary`}><img className="tour-directory-image" src={travelPhotoForRegion(t.region,index)} alt={`${t.name} travel experience in India`} loading="lazy" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = travelPhotoSources.jaipur.url; }} /><span>{t.category}</span></Link>
+        <Link href={"/tours/"+t.slug} className="tour-directory-image-link" aria-label={`View ${t.name} itinerary`}><img className="tour-directory-image" src={travelPhotoForRegion(t.region,index)} alt={`${t.name} travel experience in India`} loading="lazy" /><span>{t.category}</span></Link>
         <div className="tour-directory-card-body">
           <div className="tour-directory-meta"><span><CalendarDays size={14}/>{t.days} days / {t.days-1} nights</span><span><MapPin size={14}/>{t.region}</span></div>
           <h2>{t.name}</h2><p>{t.summary}</p>
