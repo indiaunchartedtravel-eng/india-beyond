@@ -5,6 +5,7 @@ on:
     branches:
       - india-beyond-core-work-20261201
       - india-uncharted-brand-cleanup
+      - rajasthan-premium-visual-redesign-20261219
   pull_request:
     branches:
       - india-beyond-core-work-20261201
