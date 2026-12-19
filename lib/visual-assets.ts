@@ -22,6 +22,9 @@ export const travelPhotoSources = {
   rishikesh: { url: commons("Ganga at Rishikesh.jpg"), alt: "The Ganges and Lakshman Jhula bridge in Rishikesh" },
   hampi: { url: commons("Virupaksha Temple, Hampi.jpg"), alt: "Virupaksha Temple in the heritage landscape of Hampi, Karnataka" },
   varkala: { url: commons("Varkala beach Kerala.jpg"), alt: "Varkala beach on the Kerala coast" },
+  agra: { url: commons("Taj Mahal in Agra,India.jpg"), alt: "The Taj Mahal in Agra, Uttar Pradesh" },
+  amritsar: { url: commons("Golden Temple (Amritsar).jpg"), alt: "Golden Temple in Amritsar, Punjab" },
+  tamilNadu: { url: commons("Meenakshi Temple, Madurai, India.jpg"), alt: "Meenakshi Temple in Madurai, Tamil Nadu" },
 } as const;
 
 const photoPool = [
@@ -42,7 +45,7 @@ const photoPool = [
   travelPhotoSources.varanasi.url,
   travelPhotoSources.rishikesh.url,
   travelPhotoSources.hampi.url,
-  travelPhotoSources.varkala.url,
+  travelPhotoSources.varkala.url,\n  travelPhotoSources.agra.url,\n  travelPhotoSources.amritsar.url,\n  travelPhotoSources.tamilNadu.url,
 ];
 
 export function uniqueTravelPhoto(index: number, _width = 900): string {
@@ -65,6 +68,9 @@ export function travelPhotoForRegion(region: string, index = 0): string {
   if (value.includes("rishikesh") || value.includes("haridwar") || value.includes("uttarakhand") || value.includes("ganga")) return travelPhotoSources.rishikesh.url;
   if (value.includes("hampi") || value.includes("karnataka") || value.includes("badami")) return travelPhotoSources.hampi.url;
   if (value.includes("varkala") || value.includes("kollam") || value.includes("munroe island")) return travelPhotoSources.varkala.url;
+  if (value.includes("agra") || value.includes("taj mahal") || value.includes("delhi")) return travelPhotoSources.agra.url;
+  if (value.includes("amritsar") || value.includes("golden temple")) return travelPhotoSources.amritsar.url;
+  if (value.includes("tamil nadu") || value.includes("madurai") || value.includes("meenakshi")) return travelPhotoSources.tamilNadu.url;
   if (value.includes("rajasthan")) return photoPool[index % 5];
   return photoPool[index % photoPool.length];
 }
