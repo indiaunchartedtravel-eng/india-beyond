@@ -29,12 +29,7 @@ const jodhpurPlaceImages: Record<string, { image: string; alt: string }> = {
   "Clock Tower and Sardar Market": { image: travelPhotoSources.jodhpurMarket.url, alt: travelPhotoSources.jodhpurMarket.alt },
   "Blue City lanes": { image: travelPhotoSources.blueCity.url, alt: travelPhotoSources.blueCity.alt },
   "Mandore Gardens": { image: travelPhotoSources.mandore.url, alt: travelPhotoSources.mandore.alt },
-  "Mehrangarh Fort": { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Mehrangarh%20Fort%20-%20Jodhpur.jpg?width=1400", alt: "Mehrangarh Fort rising above Jodhpur's blue old city, Rajasthan" },
-  "Jaswant Thada": { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Jaswant%20Thada%20(Jodhpur).jpg?width=1400", alt: "White marble architecture and garden setting at Jaswant Thada in Jodhpur" },
-  "Clock Tower and Sardar Market": { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Clock%20Tower%20of%20Sardar%20Market%2C%20Jodhpur.jpg?width=1400", alt: "Traditional market streets and colourful bazaars of Jodhpur, Rajasthan" },
-  "Blue City lanes": { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Jodhpur%20-%20the%20%22blue%20city%22%20(5317224553).jpg?width=1400", alt: "Blue-painted houses and narrow heritage lanes in Jodhpur's old city" },
-  "Mandore Gardens": { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Royal%20cenotaph%2C%20Mandore%20Gardens%2C%20Jodhpur.jpg?width=1400", alt: "Historic cenotaph architecture set among the gardens at Mandore near Jodhpur" },
-};
+};;
 
 const destinationImageFor = (slug: string) => travelPhotoForRegion(slug);
 
@@ -178,7 +173,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
     {d.slug === "rajasthan" && <section className="rajasthan-photo-story" aria-label="Explore Rajasthan destinations">
       <div className="rajasthan-photo-story-heading"><div><span className="eyebrow dark">FIVE DISTINCT PLACES · ONE REMARKABLE STATE</span><h2>Find your Rajasthan</h2></div><p>Choose the cities, desert landscapes and wildlife experiences that speak to you. We’ll help connect them into one well-paced journey.</p></div>
       <div className="rajasthan-photo-grid">{rajasthanPhotoStory.map((place, index) => <Link href={place.href} className={index === 0 ? "rajasthan-photo-card rajasthan-photo-card-large" : "rajasthan-photo-card"} key={place.name}>
-        <img src={place.image} alt={`${place.name} Rajasthan travel experience`} loading={index < 2 ? "eager" : "lazy"} onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = travelPhotoSources.jodhpur.url; }} />
+        <img src={place.image} alt={`${place.name} Rajasthan travel experience`} loading={index < 2 ? "eager" : "lazy"} onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = travelPhotoForRegion(d.name); }} />
         <span className="rajasthan-photo-card-shade" />
         <span className="rajasthan-photo-card-copy"><small>{place.caption}</small><strong>{place.name}</strong><b>Explore place <span>↗</span></b></span>
       </Link>)}</div>
