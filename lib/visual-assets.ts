@@ -14,6 +14,11 @@ export const travelPhotoSources = {
   thar: { url: commons("TharDesert.jpg"), alt: "Sam Sand Dunes in the Thar Desert near Jaisalmer" },
   udaipur: { url: commons("City palace (Udaipur).jpg"), alt: "City Palace on Lake Pichola in Udaipur" },
   ranthambore: { url: commons("Tiger Ranthambore.jpg"), alt: "Tiger photographed in Ranthambore National Park" },
+  goa: { url: commons("Goa beaches.jpg"), alt: "Coastal beach scenery in Goa, India" },
+  kerala: { url: commons("Kerala backwaters houseboat.jpg"), alt: "Traditional houseboat on Kerala backwaters" },
+  kashmir: { url: commons("Shikara Dal Lake.jpg"), alt: "Shikara boat on Dal Lake in Srinagar, Kashmir" },
+  ladakh: { url: commons("Pangong lake, Ladakh.jpg"), alt: "Pangong Lake in Ladakh" },
+  varanasi: { url: commons("View of the ghats at Varanasi.jpg"), alt: "Ghats along the Ganges in Varanasi" },
 } as const;
 
 const photoPool = [
@@ -27,6 +32,11 @@ const photoPool = [
   travelPhotoSources.jodhpurMarket.url,
   travelPhotoSources.blueCity.url,
   travelPhotoSources.mandore.url,
+  travelPhotoSources.goa.url,
+  travelPhotoSources.kerala.url,
+  travelPhotoSources.kashmir.url,
+  travelPhotoSources.ladakh.url,
+  travelPhotoSources.varanasi.url,
 ];
 
 export function uniqueTravelPhoto(index: number, _width = 900): string {
@@ -41,6 +51,11 @@ export function travelPhotoForRegion(region: string, index = 0): string {
   if (value.includes("jodhpur") || value.includes("marwar")) return travelPhotoSources.jodhpur.url;
   if (value.includes("jaipur") || value.includes("pink city")) return travelPhotoSources.jaipur.url;
   if (value.includes("udaipur") || value.includes("mewar")) return travelPhotoSources.udaipur.url;
+  if (value.includes("goa")) return travelPhotoSources.goa.url;
+  if (value.includes("kerala") || value.includes("kochi") || value.includes("munnar") || value.includes("alleppey") || value.includes("backwater")) return travelPhotoSources.kerala.url;
+  if (value.includes("kashmir") || value.includes("srinagar") || value.includes("pahalgam") || value.includes("gulmarg")) return travelPhotoSources.kashmir.url;
+  if (value.includes("ladakh") || value.includes("leh") || value.includes("pangong") || value.includes("nubra")) return travelPhotoSources.ladakh.url;
+  if (value.includes("varanasi") || value.includes("ganges") || value.includes("kashi")) return travelPhotoSources.varanasi.url;
   if (value.includes("rajasthan")) return photoPool[index % 5];
   return photoPool[index % photoPool.length];
 }
