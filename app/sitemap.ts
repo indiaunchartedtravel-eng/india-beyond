@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { destinations, tours } from '../lib/travel-data';
 import { blogPosts } from './blog/blog-data';
 import { goaWellnessPackages } from '../lib/goa-wellness-data';
+import { experiences } from '../lib/experience-data';
 
 const site = 'https://indiauncharted.com';
 
@@ -61,11 +62,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: site + '/travel-guides', changeFrequency: 'weekly', priority: 0.75 },
     { url: site + '/contact', changeFrequency: 'monthly', priority: 0.6 },
     { url: site + '/booking-policy', changeFrequency: 'monthly', priority: 0.5 },
-    { url: site + '/cancellation-policy', changeFrequency: 'monthly', priority: 0.5 },
     { url: site + '/terms-and-conditions', changeFrequency: 'monthly', priority: 0.5 },
+    { url: site + '/photo-credits', changeFrequency: 'yearly', priority: 0.2 },
     { url: site + '/faq', changeFrequency: 'monthly', priority: 0.6 },
     ...destinations.map((destination) => ({ url: site + '/destinations/' + destination.slug, changeFrequency: 'monthly' as const, priority: 0.8 })),
     ...tours.map((tour) => ({ url: site + '/tours/' + tour.slug, changeFrequency: 'monthly' as const, priority: 0.9 })),
+    ...experiences.map((experience) => ({ url: site + '/experiences/' + experience.slug, changeFrequency: 'monthly' as const, priority: 0.8 })),
     { url: site + '/group-departures', changeFrequency: 'monthly', priority: 0.9 },
     { url: site + '/experiences', changeFrequency: 'monthly', priority: 0.9 },
     { url: site + '/sightseeing', changeFrequency: 'monthly', priority: 0.9 },
