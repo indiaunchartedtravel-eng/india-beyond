@@ -131,9 +131,8 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
   const heroImage = destinationImageFor(d.slug);
   const getPlaceImage = (name: string) => {
     if (d.slug === "jodhpur") return jodhpurPlaceImages[name];
-    const key = name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    const image = destinationImages[key];
-    return image ? { image, alt: `${name}, ${d.name} travel destination in India` } : undefined;
+    const image = destinationImageFor(d.slug);
+    return image ? { image, alt: `${name}, a place to explore in ${d.name}, India` } : undefined;
   };
   const placeListJsonLd = d.slug === "jodhpur" ? {
     "@context": "https://schema.org",
