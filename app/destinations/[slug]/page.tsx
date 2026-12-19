@@ -7,35 +7,35 @@ import SiteChrome from "../../components/SiteChrome";
 const site = "https://indiauncharted.com";
 
 const rajasthanPhotoStory = [
-  { name: "Jaipur", caption: "Palaces, forts & the Pink City", image: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1100&q=88", href: "/destinations/jaipur" },
-  { name: "Jodhpur", caption: "The Blue City beneath Mehrangarh", image: "https://images.unsplash.com/photo-1598434192043-71111c1c7c48?auto=format&fit=crop&w=1100&q=88", href: "/destinations/jodhpur" },
-  { name: "Jaisalmer", caption: "Golden sandstone & the Thar", image: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1100&q=88", href: "/destinations/jaisalmer" },
-  { name: "Udaipur", caption: "Lakeside palaces & old lanes", image: "https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1100&q=88", href: "/destinations/udaipur" },
-  { name: "Ranthambore", caption: "A wild Rajasthan extension", image: "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=1100&q=88", href: "/tours/ranthambore-wildlife-escape" },
+  { name: "Jaipur", caption: "Palaces, forts & the Pink City", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal.%20Jaipur.jpg?width=1400", href: "/destinations/jaipur" },
+  { name: "Jodhpur", caption: "The Blue City beneath Mehrangarh", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Mehrangarh%20Fort%20-%20Jodhpur.jpg?width=1400", href: "/destinations/jodhpur" },
+  { name: "Jaisalmer", caption: "Golden sandstone & the Thar", image: "https://commons.wikimedia.org/wiki/Special:FilePath/TharDesert.jpg?width=1400", href: "/destinations/jaisalmer" },
+  { name: "Udaipur", caption: "Lakeside palaces & old lanes", image: "https://commons.wikimedia.org/wiki/Special:FilePath/City%20palace%20(Udaipur).jpg?width=1400", href: "/destinations/udaipur" },
+  { name: "Ranthambore", caption: "A wild Rajasthan extension", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Tiger%20Ranthambore.jpg?width=1400", href: "/tours/ranthambore-wildlife-escape" },
 ];
 const tourImages: Record<string, string> = {
-  "royal-rajasthan-discovery": "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1000&q=85",
-  "jaisalmer-desert-discovery-3-days": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1000&q=85",
-  "rajasthan-wildlife-trail-6-days": "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=1000&q=85",
-  "ranthambore-wildlife-escape": "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=1000&q=85",
-  "golden-triangle-wildlife-tour-8-days": "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1000&q=85",
-  "golden-triangle-tour": "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1000&q=85",
+  "royal-rajasthan-discovery": "https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal.%20Jaipur.jpg?width=1400",
+  "jaisalmer-desert-discovery-3-days": "https://commons.wikimedia.org/wiki/Special:FilePath/TharDesert.jpg?width=1400",
+  "rajasthan-wildlife-trail-6-days": "https://commons.wikimedia.org/wiki/Special:FilePath/Tiger%20Ranthambore.jpg?width=1400",
+  "ranthambore-wildlife-escape": "https://commons.wikimedia.org/wiki/Special:FilePath/Tiger%20Ranthambore.jpg?width=1400",
+  "golden-triangle-wildlife-tour-8-days": "https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal.%20Jaipur.jpg?width=1400",
+  "golden-triangle-tour": "https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal.%20Jaipur.jpg?width=1400",
 };
 
 const jodhpurPlaceImages: Record<string, { image: string; alt: string }> = {
-  "Mehrangarh Fort": { image: "https://images.unsplash.com/photo-1598434192043-71111c1c7c48?auto=format&fit=crop&w=1100&q=88", alt: "Mehrangarh Fort rising above Jodhpur's blue old city, Rajasthan" },
-  "Jaswant Thada": { image: "https://images.unsplash.com/photo-1602643163983-ed0babc39797?auto=format&fit=crop&w=1100&q=88", alt: "White marble architecture and garden setting at Jaswant Thada in Jodhpur" },
-  "Clock Tower and Sardar Market": { image: "https://images.unsplash.com/photo-1603262110263-fb0112e7cc33?auto=format&fit=crop&w=1100&q=88", alt: "Traditional market streets and colourful bazaars of Jodhpur, Rajasthan" },
-  "Blue City lanes": { image: "https://images.unsplash.com/photo-1606293926075-69a00db49b9f?auto=format&fit=crop&w=1100&q=88", alt: "Blue-painted houses and narrow heritage lanes in Jodhpur's old city" },
-  "Mandore Gardens": { image: "https://images.unsplash.com/photo-1590050752117-23a9d7fc6c0b?auto=format&fit=crop&w=1100&q=88", alt: "Historic cenotaph architecture set among the gardens at Mandore near Jodhpur" },
+  "Mehrangarh Fort": { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Mehrangarh%20Fort%20-%20Jodhpur.jpg?width=1400", alt: "Mehrangarh Fort rising above Jodhpur's blue old city, Rajasthan" },
+  "Jaswant Thada": { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Jaswant%20Thada%20(Jodhpur).jpg?width=1400", alt: "White marble architecture and garden setting at Jaswant Thada in Jodhpur" },
+  "Clock Tower and Sardar Market": { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Clock%20Tower%20of%20Sardar%20Market%2C%20Jodhpur.jpg?width=1400", alt: "Traditional market streets and colourful bazaars of Jodhpur, Rajasthan" },
+  "Blue City lanes": { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Jodhpur%20-%20the%20%22blue%20city%22%20(5317224553).jpg?width=1400", alt: "Blue-painted houses and narrow heritage lanes in Jodhpur's old city" },
+  "Mandore Gardens": { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Royal%20cenotaph%2C%20Mandore%20Gardens%2C%20Jodhpur.jpg?width=1400", alt: "Historic cenotaph architecture set among the gardens at Mandore near Jodhpur" },
 };
 
 const destinationImages: Record<string, string> = {
   rajasthan: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1200&q=85",
   jaipur: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1200&q=85",
-  jodhpur: "https://images.unsplash.com/photo-1598434192043-71111c1c7c48?auto=format&fit=crop&w=1200&q=85",
-  jaisalmer: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85",
-  udaipur: "https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1200&q=85",
+  jodhpur: "https://commons.wikimedia.org/wiki/Special:FilePath/Mehrangarh%20Fort%20-%20Jodhpur.jpg?width=1400",
+  jaisalmer: "https://commons.wikimedia.org/wiki/Special:FilePath/TharDesert.jpg?width=1400",
+  udaipur: "https://commons.wikimedia.org/wiki/Special:FilePath/City%20palace%20(Udaipur).jpg?width=1400",
   goa: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=85",
   kerala: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=85",
   kashmir: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=85",
