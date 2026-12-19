@@ -139,10 +139,23 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
   const availableServices = serviceLinks[d.slug] || [];
   const businessInsight = destinationBusinessInsights[d.slug];
   const heroImage = destinationImages[d.slug];
-  const getPlaceImage = (name: string) => {
-    const key = name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    return destinationImages[key];
-  };
+  const getPlaceImage = (name: string) => d.slug === "jodhpur" ? jodhpurPlaceImages[name] : undefined;
+  const placeListJsonLd = d.slug === "jodhpur" ? {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Places to explore in Jodhpur",
+    itemListElement: d.places.map((place, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: place.name,
+      description: place.detail,
+      item: {
+        "@type": "TouristAttraction",
+        name: place.name,
+        address: { "@type": "PostalAddress", addressLocality: "Jodhpur", addressRegion: "Rajasthan", addressCountry: "IN" }
+      }
+    }))
+  } : null;
   return <SiteChrome><main className="editorial-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />\n    {placeListJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(placeListJsonLd) }} />}
