@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, MapPin, Compass } from "lucide-react";
 import { tours } from "../../lib/travel-data";
 import SiteChrome from "../components/SiteChrome";
-import { uniqueTravelPhoto } from "../../lib/visual-assets";
+import { travelPhotoForRegion } from "../../lib/visual-assets";
 
 export const metadata: Metadata = {
   title: "India Tour Packages | Private & Tailor-Made Journeys",
@@ -24,13 +24,13 @@ export default function ToursDirectoryPage() {
       <Link className="search-btn editorial-cta" href="/#enquiry">Plan my India journey <ArrowRight size={16}/></Link>
     </header>
     {featured&&<section className="tours-featured">
-      <img src={uniqueTravelPhoto(12,1400)} alt="Taj Mahal and North India heritage journey" loading="lazy"/>
+      <img src={travelPhotoForRegion(featured.region,12)} alt="Taj Mahal and North India heritage journey" loading="lazy"/>
       <div className="tours-featured-copy"><span className="eyebrow dark">A FIRST JOURNEY THROUGH INDIA</span><h2>{featured.name}</h2><p>{featured.summary}</p><div className="tours-featured-meta"><span><CalendarDays size={14}/>{featured.days} days / {featured.days-1} nights</span><span><MapPin size={14}/>{featured.region}</span></div><Link className="search-btn" href={"/tours/"+featured.slug}>Explore this itinerary <ArrowRight size={16}/></Link></div>
     </section>}
     <section className="tours-directory-heading"><div><span className="eyebrow dark">EXPLORE INDIA</span><h2>Choose a journey, or create your own route.</h2></div><p>Browse suggested itineraries across India. Each route is a starting point: accommodation, transport, guides, activities, inclusions and final prices are checked for your requested dates before confirmation. You can also combine multiple states in one trip.</p></section>
     <section className="tours-directory-grid">
       {tours.map((t,index)=><article key={t.slug} className="tour-directory-card">
-        <Link href={"/tours/"+t.slug} className="tour-directory-image-link" aria-label={`View ${t.name} itinerary`}><img className="tour-directory-image" src={uniqueTravelPhoto(index+8)} alt={`${t.name} travel experience in India`} loading="lazy"/><span>{t.category}</span></Link>
+        <Link href={"/tours/"+t.slug} className="tour-directory-image-link" aria-label={`View ${t.name} itinerary`}><img className="tour-directory-image" src={travelPhotoForRegion(t.region,index)} alt={`${t.name} travel experience in India`} loading="lazy"/><span>{t.category}</span></Link>
         <div className="tour-directory-card-body">
           <div className="tour-directory-meta"><span><CalendarDays size={14}/>{t.days} days / {t.days-1} nights</span><span><MapPin size={14}/>{t.region}</span></div>
           <h2>{t.name}</h2><p>{t.summary}</p>
