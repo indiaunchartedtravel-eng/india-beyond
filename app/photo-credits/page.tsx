@@ -25,6 +25,9 @@ const credits = [
   ["Shikara on Dal Lake, Kashmir", "See original file page for author", "https://commons.wikimedia.org/wiki/File:Shikara_Dal_Lake.jpg"],
   ["Pangong Lake, Ladakh", "Suriajay88", "https://commons.wikimedia.org/wiki/File:Pangong_lake,_Ladakh.jpg"],
   ["Ghats at Varanasi", "See original file page for author", "https://commons.wikimedia.org/wiki/File:View_of_the_ghats_at_Varanasi.jpg"],
+  ["Ganga and Lakshman Jhula, Rishikesh", "ShashwatJain99", "https://commons.wikimedia.org/wiki/File:Ganga_at_Rishikesh.jpg"],
+  ["Virupaksha Temple, Hampi", "Arun Varadarajan", "https://commons.wikimedia.org/wiki/File:Virupaksha_Temple,_Hampi.jpg"],
+  ["Varkala Beach, Kerala", "Taranis-iuppiter", "https://commons.wikimedia.org/wiki/File:Varkala_beach_Kerala.jpg"],
 ];
 
 export default function PhotoCreditsPage() {
