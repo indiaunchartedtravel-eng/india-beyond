@@ -32,6 +32,12 @@ const jodhpurPlaceImages: Record<string, { image: string; alt: string }> = {
 };
 
 const destinationImageFor = (slug: string) => travelPhotoForRegion(slug);
+const serviceImageFor = (title: string, slug: string) => {
+  const value = title.toLowerCase();
+  if (value.includes("wellness") || value.includes("yoga") || value.includes("ayurveda") || value.includes("retreat")) return "https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=1000&q=85";
+  if (value.includes("transport") || value.includes("transfer") || value.includes("taxi")) return "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85";
+  return destinationImageFor(slug);
+};
 
 
 export function generateStaticParams() { return destinations.map((d) => ({ slug: d.slug })); }
@@ -184,7 +190,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
       <section><div className="eyebrow dark">WHY VISIT</div><h2>A region with many ways to travel</h2><p>{d.intro}</p><div className="editorial-chip-list">{d.idealFor.map(x=><span key={x}>{x}</span>)}</div></section>
       <section><div className="eyebrow dark">EXPERIENCES TO LOOK FOR</div><h2>Highlights of {d.name}</h2><ul className="editorial-check-list">{d.highlights.map(x=><li key={x}>{x}</li>)}</ul></section>
       <section><div className="eyebrow dark">PLACES TO EXPLORE</div><h2>Where to go in {d.name}</h2><div className="editorial-place-grid">{d.places.map((p) => { const photo = getPlaceImage(p.name); return <div className={photo ? "editorial-place-card has-image" : "editorial-place-card"} key={p.name}>{photo && <img src={photo.image} alt={photo.alt} loading="lazy" decoding="async"  />}<div><h3>{p.name}</h3><p>{p.detail}</p></div></div>; })}</div></section>
-      {availableServices.length>0&&<section><div className="eyebrow dark">SERVICES IN THIS DESTINATION</div><h2>Ways to explore {d.name} with India Uncharted</h2><p>These are the service areas currently associated with this destination. Exact operating arrangements, providers, prices and dates are confirmed individually before booking.</p><div className="editorial-tour-grid">{availableServices.map(service=><Link className="editorial-tour-card" href={service.href} key={service.title}><span>AVAILABLE SERVICE AREA</span><h3>{service.title}</h3><p>{service.description}</p><b>Explore service →</b></Link>)}</div></section>}
+      {availableServices.length>0&&<section><div className="eyebrow dark">SERVICES IN THIS DESTINATION</div><h2>Ways to explore {d.name} with India Uncharted</h2><p>These are the service areas currently associated with this destination. Exact operating arrangements, providers, prices and dates are confirmed individually before booking.</p><div className="editorial-tour-grid">{availableServices.map(service=><Link className="editorial-tour-card editorial-tour-card-visual" href={service.href} key={service.title}><img src={serviceImageFor(service.title, d.slug)} alt={`${service.title} in ${d.name}`} loading="lazy" /><div className="editorial-tour-card-copy"><span>AVAILABLE SERVICE AREA</span><h3>{service.title}</h3><p>{service.description}</p><b>Explore service →</b></div></Link>)}</div></section>}
       {businessInsight&&<section><div className="eyebrow dark">INDIA UNCHARTED · TRIP IDEAS</div><h2>How we can arrange a {d.name} holiday</h2><p>{businessInsight.opportunity}</p><h3>Trip ideas to enquire about</h3><ul className="editorial-check-list">{businessInsight.products.map(x=><li key={x}>{x}</li>)}</ul><h3>Who this destination suits</h3><p>{businessInsight.customers}</p><h3>What we check before confirming</h3><p>{businessInsight.operatingFocus}</p><p>India Uncharted plans and coordinates the booking. The exact itinerary, local delivery partners where used, inclusions, operating dates and price are confirmed in writing before booking.</p></section>}
       <section><div className="eyebrow dark">WHEN TO TRAVEL</div><h2>Best time to visit</h2><p>{d.bestTime}</p></section>
       <section><div className="eyebrow dark">TRAVEL SMART</div><h2>Practical notes before you go</h2><ul className="editorial-check-list">{d.travelNotes.map(x=><li key={x}>{x}</li>)}</ul></section>
