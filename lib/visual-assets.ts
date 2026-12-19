@@ -25,6 +25,10 @@ export const travelPhotoSources = {
   agra: { url: commons("Taj Mahal in Agra,India.jpg"), alt: "The Taj Mahal in Agra, Uttar Pradesh" },
   amritsar: { url: commons("Golden Temple (Amritsar).jpg"), alt: "Golden Temple in Amritsar, Punjab" },
   tamilNadu: { url: commons("Meenakshi Temple, Madurai, India.jpg"), alt: "Meenakshi Temple in Madurai, Tamil Nadu" },
+  andaman: { url: commons("Radhanagar Beach, Havelock Island,Andaman.jpg"), alt: "Radhanagar Beach on Havelock Island in the Andaman Islands" },
+  darjeeling: { url: commons("DarjeelingTeaGardens.jpg"), alt: "Tea gardens in Darjeeling, West Bengal" },
+  khajuraho: { url: commons("Khajuraho temples.jpg"), alt: "Historic temple complex at Khajuraho, Madhya Pradesh" },
+  konark: { url: commons("Konark Sun Temple in Odisha.jpg"), alt: "Konark Sun Temple in Odisha, eastern India" },
 } as const;
 
 const photoPool = [
@@ -48,7 +52,7 @@ const photoPool = [
   travelPhotoSources.varkala.url,
   travelPhotoSources.agra.url,
   travelPhotoSources.amritsar.url,
-  travelPhotoSources.tamilNadu.url,
+  travelPhotoSources.tamilNadu.url,\n  travelPhotoSources.andaman.url,\n  travelPhotoSources.darjeeling.url,\n  travelPhotoSources.khajuraho.url,\n  travelPhotoSources.konark.url,
 ];
 
 export function uniqueTravelPhoto(index: number, _width = 900): string {
@@ -74,6 +78,10 @@ export function travelPhotoForRegion(region: string, index = 0): string {
   if (value.includes("agra") || value.includes("taj mahal") || value.includes("delhi")) return travelPhotoSources.agra.url;
   if (value.includes("amritsar") || value.includes("golden temple")) return travelPhotoSources.amritsar.url;
   if (value.includes("tamil nadu") || value.includes("madurai") || value.includes("meenakshi")) return travelPhotoSources.tamilNadu.url;
+  if (value.includes("andaman") || value.includes("nicobar") || value.includes("havelock")) return travelPhotoSources.andaman.url;
+  if (value.includes("darjeeling") || value.includes("tea gardens")) return travelPhotoSources.darjeeling.url;
+  if (value.includes("khajuraho")) return travelPhotoSources.khajuraho.url;
+  if (value.includes("konark") || value.includes("puri") || value.includes("odisha")) return travelPhotoSources.konark.url;
   if (value.includes("rajasthan")) return photoPool[index % 5];
   return photoPool[index % photoPool.length];
 }
