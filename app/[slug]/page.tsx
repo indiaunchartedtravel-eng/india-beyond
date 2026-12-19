@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SiteChrome from "../components/SiteChrome";
 
+type CmsBlock = { type: "heading" | "paragraph" | "image" | "button" | "list"; text?: string; url?: string; items?: string[]; alt?: string };
+
 type CmsPage = {
   title: string;
   slug: string;
@@ -11,6 +13,32 @@ type CmsPage = {
   seo_description: string | null;
   status: string;
 };
+
+function parseCmsBlocks(content: string): CmsBlock[] | null {
+  try {
+    const parsed: unknown = JSON.parse(content);
+    if (!Array.isArray(parsed)) return null;
+    const allowed = new Set(["heading", "paragraph", "image", "button", "list"]);
+    return parsed.filter((item): item is CmsBlock => Boolean(
+      item && typeof item === "object" &&
+      allowed.has(String((item as { type?: unknown }).type)) &&
+      (typeof (item as { text?: unknown }).text === "string" ||
+        Array.isArray((item as { items?: unknown }).items))
+    ));
+  } catch {
+    return null;
+  }
+}
+
+function safeCmsUrl(value: string): string | null {
+  if (value.startsWith("/") && !value.startsWith("//")) return value;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
 
 async function getPage(slug: string): Promise<CmsPage | null> {
   const base = process.env.SUPABASE_URL?.replace(/\/+$/, "");
@@ -56,6 +84,8 @@ export default async function CmsPageRoute({ params }: { params: Promise<{ slug:
   const page = await getPage(slug);
   if (!page) notFound();
 
+  const blocks = parseCmsBlocks(page.content);
+
   return (
     <SiteChrome>
       <main className="editorial-page" style={{ minHeight: "65vh", padding: "clamp(56px, 8vw, 110px) 7%" }}>
@@ -64,7 +94,17 @@ export default async function CmsPageRoute({ params }: { params: Promise<{ slug:
           <div className="eyebrow dark">INDIA UNCHARTED · TRAVEL DIFFERENTLY</div>
           <h1 style={{ fontFamily: "Playfair Display, Georgia, serif", fontWeight: 500, fontSize: "clamp(38px, 6vw, 64px)", lineHeight: 1.08, margin: "20px 0" }}>{page.title}</h1>
           {page.excerpt && <p style={{ color: "#667571", fontSize: "clamp(16px, 2vw, 20px)", lineHeight: 1.8, maxWidth: 760, marginBottom: 36 }}>{page.excerpt}</p>}
-          <div style={{ color: "#34443d", fontSize: 16, lineHeight: 1.9, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{page.content}</div>
+          <div style={{ color: "#34443d", fontSize: 16, lineHeight: 1.9, overflowWrap: "anywhere" }}>
+            {blocks ? blocks.map((block, index) => {
+              const url = block.url ? safeCmsUrl(block.url) : null;
+              if (block.type === "heading") return <h2 key={index} style={{ fontFamily: "Playfair Display, Georgia, serif", fontSize: "clamp(25px, 3vw, 34px)", lineHeight: 1.2, margin: "34px 0 12px" }}>{block.text}</h2>;
+              if (block.type === "paragraph") return <p key={index} style={{ margin: "0 0 18px", whiteSpace: "pre-wrap" }}>{block.text}</p>;
+              if (block.type === "image" && url) return <figure key={index} style={{ margin: "28px 0" }}><img src={url} alt={block.alt || block.text || ""} style={{ width: "100%", height: "auto", borderRadius: 12 }} />{block.text && <figcaption style={{ color: "#667571", fontSize: 13, marginTop: 8 }}>{block.text}</figcaption>}</figure>;
+              if (block.type === "button" && url) return <p key={index} style={{ margin: "24px 0" }}><a href={url} style={{ display: "inline-block", background: "#173d32", color: "#fff", padding: "12px 20px", borderRadius: 6, textDecoration: "none", fontWeight: 600 }}>{block.text || "Learn more"}</a></p>;
+              if (block.type === "list" && block.items) return <ul key={index} style={{ margin: "0 0 20px", paddingLeft: 24 }}>{block.items.filter((item) => typeof item === "string").map((item, itemIndex) => <li key={itemIndex} style={{ marginBottom: 7 }}>{item}</li>)}</ul>;
+              return null;
+            }) : <div style={{ whiteSpace: "pre-wrap" }}>{page.content}</div>}
+          </div>
         </article>
       </main>
     </SiteChrome>
