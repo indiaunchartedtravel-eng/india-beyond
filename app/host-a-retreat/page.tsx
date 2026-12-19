@@ -54,9 +54,9 @@ export default function HostARetreatPage() {
 
     <section style={{ minHeight: 550, display: "flex", alignItems: "center", padding: "76px 7%", color: "#fff", background: "linear-gradient(90deg,rgba(13,35,29,.9),rgba(13,35,29,.5) 65%,rgba(13,35,29,.15)),url('https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=2000&q=88') center/cover" }}>
       <div style={{ maxWidth: 790, margin: "0 auto", width: "100%" }}>
-        <div style={{ color: "#e8cda2", letterSpacing: 2.3, fontSize: 11, fontWeight: 700 }}>HOST YOUR RETREAT · GOA, INDIA</div>
-        <h1 style={{ fontFamily: "Georgia,serif", fontWeight: 500, fontSize: "clamp(44px,6vw,72px)", lineHeight: 1.06, margin: "22px 0 18px", maxWidth: 740 }}>Bring your community together in Goa.</h1>
-        <p style={{ maxWidth: 660, color: "#edf1ed", fontSize: 17, lineHeight: 1.85 }}>You bring the people and the programme. We help you explore accommodation, practice space and the arrangements your retreat group needs.</p>
+        <div style={{ color: "#e8cda2", letterSpacing: 2.3, fontSize: 11, fontWeight: 700 }}>HOST YOUR RETREAT · DESTINATIONS ACROSS INDIA</div>
+        <h1 style={{ fontFamily: "Georgia,serif", fontWeight: 500, fontSize: "clamp(44px,6vw,72px)", lineHeight: 1.06, margin: "22px 0 18px", maxWidth: 740 }}>Host your retreat in India.</h1>
+        <p style={{ maxWidth: 660, color: "#edf1ed", fontSize: 17, lineHeight: 1.85 }}>From Goa’s coast to the foothills of the Himalayas, explore retreat destinations and group arrangements with India Uncharted.</p>
         <a href="#retreat-enquiry" style={{ display: "inline-flex", alignItems: "center", padding: "15px 21px", borderRadius: 4, background: "#e8cda2", color: "#203a32", textDecoration: "none", fontWeight: 700, fontSize: 13, marginTop: 18 }}>Discuss your retreat <ArrowRight size={16} style={{ marginLeft: 9 }}/></a>
       </div>
     </section>
@@ -70,7 +70,7 @@ export default function HostARetreatPage() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(210px,1fr))", gap: 18 }}>
         {[
           { icon: <Users/>, title: "Your own community", body: "Invite your students, clients, members or friends. You remain the organiser and lead your own retreat programme." },
-          { icon: <MapPin/>, title: "A Goa setting", body: "Explore a coastal Goa base for your group, with property and venue arrangements discussed for your dates." },
+          { icon: <MapPin/>, title: "Retreats across India", body: "Explore destinations including Goa, Rishikesh, Kerala, Rajasthan and Himachal Pradesh." },
           { icon: <CalendarDays/>, title: "A format shaped by you", body: "Yoga, meditation, movement, mindfulness or a mixed retreat. Tell us what your schedule requires." },
           { icon: <CheckCircle2/>, title: "Clear arrangements", body: "Room availability, practice space, meals, services, pricing and booking terms are checked before commitment." }
         ].map(item => <article key={item.title} style={{ background: "#fff", border: "1px solid #e9e6df", borderRadius: 9, padding: 24 }}>
@@ -170,6 +170,19 @@ export default function HostARetreatPage() {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))", gap: 22 }}>
           {[["01","Share your idea","Tell us the retreat format, preferred dates and expected group size."],["02","Review the requirements","We check room availability, practice-space needs, meals and relevant services."],["03","Receive the proposal","We discuss the suitable arrangement, pricing, payment schedule and cancellation terms."],["04","Confirm the details","The retreat is confirmed only after written terms and the required payment are agreed."]].map(([number,title,body]) => <div key={number} style={{ borderTop: "1px solid #71887d", paddingTop: 18 }}><div style={{ color: "#e8cda2", fontFamily: "Georgia,serif", fontSize: 27 }}>{number}</div><h3 style={{ fontSize: 17, margin: "12px 0 8px" }}>{title}</h3><p style={{ color: "#d5e0d9", fontSize: 13, lineHeight: 1.75, margin: 0 }}>{body}</p></div>)}
         </div>
+      </div>
+    </section>
+
+    <section style={{ maxWidth: 1160, margin: "0 auto", padding: "70px 24px" }}>
+      <div style={{ maxWidth: 760, marginBottom: 30 }}><div style={{ color: "#b18b58", letterSpacing: 2, fontSize: 11, fontWeight: 700 }}>EXPLORE INDIA</div><h2 style={{ fontFamily: "Georgia,serif", fontSize: "clamp(32px,4vw,44px)", fontWeight: 500, margin: "13px 0" }}>Choose a destination for your retreat</h2><p style={{ color: "#66766e", lineHeight: 1.8 }}>Explore the character of each region and tell us where you would like to host your group. Venue options are researched and confirmed based on your requirements.</p></div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(210px,1fr))", gap: 16 }}>
+        {[
+          ["Goa","Coastal yoga and wellness retreats","/host-a-retreat/goa","https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=85"],
+          ["Rishikesh","Yoga, meditation and spiritual journeys","/host-a-retreat/rishikesh","https://images.unsplash.com/photo-1609948543911-6f4f2f7f6c3d?auto=format&fit=crop&w=800&q=85"],
+          ["Kerala","Ayurveda and nature-based wellbeing","/host-a-retreat/kerala","https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=85"],
+          ["Rajasthan","Heritage and cultural retreats","/host-a-retreat/rajasthan","https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=800&q=85"],
+          ["Himachal Pradesh","Mountain and nature retreats","/host-a-retreat/himachal-pradesh","https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=85"]
+        ].map(([name,description,href,image])=><Link key={name} href={href} style={{background:"#fff",border:"1px solid #e9e6df",borderRadius:8,overflow:"hidden",textDecoration:"none",color:"#203a32"}}><img src={image} alt={name+" retreat destination in India"} loading="lazy" style={{width:"100%",height:160,objectFit:"cover",display:"block"}}/><div style={{padding:18}}><h3 style={{fontFamily:"Georgia,serif",fontSize:23,fontWeight:500,margin:"0 0 7px"}}>{name}</h3><p style={{fontSize:13,color:"#66766e",lineHeight:1.6,margin:0}}>{description}</p><b style={{display:"block",fontSize:12,marginTop:13}}>Explore destination →</b></div></Link>)}
       </div>
     </section>
 
