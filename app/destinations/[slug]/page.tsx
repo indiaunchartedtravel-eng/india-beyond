@@ -157,10 +157,11 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/#destinations">Destinations</Link><span>/</span><span>{d.name}</span></nav>
     <header
       className={heroImage ? "editorial-hero destination-visual-hero" : "editorial-hero"}
-      style={heroImage ? { backgroundImage: `url("${heroImage}")` } : undefined}
+      
       role={heroImage ? "group" : undefined}
       aria-label={heroImage ? `${d.name} destination photography` : undefined}
     >
+      {heroImage && <img className="destination-hero-image" src={heroImage} alt={`${d.name} landscape and travel destination in India`} loading="eager" onError={(e) => { e.currentTarget.style.display = "none"; }} />}
       <div className="destination-hero-copy">
         <div className="eyebrow">DESTINATION GUIDE · {d.region.toUpperCase()}</div>
         <h1>{d.slug === "rajasthan" ? "Rajasthan, beyond the ordinary." : `Discover ${d.name}`}</h1>
