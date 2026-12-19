@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!d) return {};
   return {
     title: { absolute: d.slug === "jodhpur" ? "Jodhpur Travel Guide: Forts, Blue City & Local Experiences | India Uncharted" : `${d.name} Tours & Travel Guide | India Uncharted` },
-    description: d.slug === "jodhpur" ? "Explore Jodhpur with Mehrangarh Fort, Jaswant Thada, blue city lanes and Sardar Market. Plan a private Jodhpur and Rajasthan journey with India Uncharted." : `Plan a ${d.name} trip with destination highlights, practical travel tips and private tour ideas. Explore places, suggested routes and the best time to visit.`.slice(0, 155),
+    description: d.slug === "jodhpur" ? "Explore Jodhpur with Mehrangarh Fort, Jaswant Thada, blue city lanes and Sardar Market. Plan a private Jodhpur and Rajasthan journey with India Uncharted." : `${d.name} travel guide: ${d.intro} Explore ${d.highlights.slice(0, 2).join(" and ")} with India Uncharted.`.slice(0, 160),
     alternates: { canonical: `${site}/destinations/${d.slug}` },
     openGraph: {
       title: d.slug === "jodhpur" ? "Jodhpur Travel Guide: Mehrangarh Fort, Blue City & More" : `${d.name} Travel Guide | India Uncharted`,
@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: "article",
       ...(destinationImageFor(d.slug) ? { images: [{ url: destinationImageFor(d.slug), alt: `${d.name} travel destination in India` }] } : {}),
     },
-    twitter: { card: "summary_large_image", title: `${d.name} Travel Guide | India Uncharted`, description: `Plan a ${d.name} trip with destination highlights, practical travel tips and private tour ideas.`.slice(0, 155), ...(destinationImageFor(d.slug) ? { images: [destinationImageFor(d.slug)] } : {}) },
+    twitter: { card: "summary_large_image", title: `${d.name} Travel Guide | India Uncharted`, description: `${d.name} travel guide: ${d.intro} Explore ${d.highlights.slice(0, 2).join(" and ")} with India Uncharted.`.slice(0, 160), ...(destinationImageFor(d.slug) ? { images: [destinationImageFor(d.slug)] } : {}) },
   };
 }
 export default async function DestinationPage({ params }: { params: Promise<{ slug: string }> }) {
