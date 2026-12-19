@@ -36,18 +36,7 @@ const jodhpurPlaceImages: Record<string, { image: string; alt: string }> = {
   "Mandore Gardens": { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Royal%20cenotaph%2C%20Mandore%20Gardens%2C%20Jodhpur.jpg?width=1400", alt: "Historic cenotaph architecture set among the gardens at Mandore near Jodhpur" },
 };
 
-const destinationImages: Record<string, string> = {
-  rajasthan: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1200&q=85",
-  jaipur: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1200&q=85",
-  jodhpur: "https://commons.wikimedia.org/wiki/Special:FilePath/Mehrangarh%20Fort%20-%20Jodhpur.jpg?width=1400",
-  jaisalmer: "https://commons.wikimedia.org/wiki/Special:FilePath/TharDesert.jpg?width=1400",
-  udaipur: "https://commons.wikimedia.org/wiki/Special:FilePath/City%20palace%20(Udaipur).jpg?width=1400",
-  goa: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=85",
-  kerala: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=85",
-  kashmir: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=85",
-  ladakh: "https://images.unsplash.com/photo-1566837497312-7be7830ae9b1?auto=format&fit=crop&w=1200&q=85",
-  varanasi: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1200&q=85",
-};
+const destinationImageFor = (slug: string) => travelPhotoForRegion(slug);
 
 
 export function generateStaticParams() { return destinations.map((d) => ({ slug: d.slug })); }
