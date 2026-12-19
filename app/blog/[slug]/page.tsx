@@ -35,7 +35,7 @@ export default async function BlogArticle({ params }: Props) {
   if (!post) notFound();
   const related = [...blogPosts.filter((item) => item.slug !== post.slug && item.category === post.category), ...blogPosts.filter((item) => item.slug !== post.slug && item.category !== post.category)].slice(0, 4);
   const articleUrl = `https://indiauncharted.com/blog/${post.slug}`;
-  const schema = {
+  const breadcrumbSchema = {\n    '@context': 'https://schema.org',\n    '@type': 'BreadcrumbList',\n    itemListElement: [\n      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://indiauncharted.com' },\n      { '@type': 'ListItem', position: 2, name: 'Travel Blog', item: 'https://indiauncharted.com/blog' },\n      { '@type': 'ListItem', position: 3, name: post.title, item: articleUrl }\n    ]\n  };\n  const schema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
@@ -49,7 +49,7 @@ export default async function BlogArticle({ params }: Props) {
   };
   return (
     <main className="blog-article-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />\n      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <div className="blog-topbar"><Link href="/">← India Uncharted</Link><Link href="/blog">THE JOURNAL</Link></div>
       <header className="article-hero" style={{ backgroundImage: `linear-gradient(90deg,rgba(18,42,36,.82),rgba(18,42,36,.28)),url('${post.image}')` }}>
         <div className="article-hero-inner">
