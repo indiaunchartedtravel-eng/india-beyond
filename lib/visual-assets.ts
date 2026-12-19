@@ -45,7 +45,10 @@ const photoPool = [
   travelPhotoSources.varanasi.url,
   travelPhotoSources.rishikesh.url,
   travelPhotoSources.hampi.url,
-  travelPhotoSources.varkala.url,\n  travelPhotoSources.agra.url,\n  travelPhotoSources.amritsar.url,\n  travelPhotoSources.tamilNadu.url,
+  travelPhotoSources.varkala.url,
+  travelPhotoSources.agra.url,
+  travelPhotoSources.amritsar.url,
+  travelPhotoSources.tamilNadu.url,
 ];
 
 export function uniqueTravelPhoto(index: number, _width = 900): string {
