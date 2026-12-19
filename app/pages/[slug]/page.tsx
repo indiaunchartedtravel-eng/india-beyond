@@ -42,7 +42,7 @@ function safeCmsUrl(value: string): string | null {
 }
 
 async function getPublishedPage(slug: string): Promise<CmsPage | null> {
-  const base = process.env.SUPABASE_URL?.replace(/\\/+$/, "");
+  const base = process.env.SUPABASE_URL?.replace(/\/+$/, "");
   const key = process.env.SUPABASE_ANON_KEY;
   if (!base || !key) return null;
 
