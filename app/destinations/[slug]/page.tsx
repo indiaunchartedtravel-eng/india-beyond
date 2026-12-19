@@ -22,6 +22,14 @@ const tourImages: Record<string, string> = {
   "golden-triangle-tour": "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1000&q=85",
 };
 
+const jodhpurPlaceImages: Record<string, { image: string; alt: string }> = {
+  "Mehrangarh Fort": { image: "https://images.unsplash.com/photo-1598434192043-71111c1c7c48?auto=format&fit=crop&w=1100&q=88", alt: "Mehrangarh Fort rising above Jodhpur's blue old city, Rajasthan" },
+  "Jaswant Thada": { image: "https://images.unsplash.com/photo-1602643163983-ed0babc39797?auto=format&fit=crop&w=1100&q=88", alt: "White marble architecture and garden setting at Jaswant Thada in Jodhpur" },
+  "Clock Tower and Sardar Market": { image: "https://images.unsplash.com/photo-1603262110263-fb0112e7cc33?auto=format&fit=crop&w=1100&q=88", alt: "Traditional market streets and colourful bazaars of Jodhpur, Rajasthan" },
+  "Blue City lanes": { image: "https://images.unsplash.com/photo-1606293926075-69a00db49b9f?auto=format&fit=crop&w=1100&q=88", alt: "Blue-painted houses and narrow heritage lanes in Jodhpur's old city" },
+  "Mandore Gardens": { image: "https://images.unsplash.com/photo-1590050752117-23a9d7fc6c0b?auto=format&fit=crop&w=1100&q=88", alt: "Historic cenotaph architecture set among the gardens at Mandore near Jodhpur" },
+};
+
 const destinationImages: Record<string, string> = {
   rajasthan: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1200&q=85",
   jaipur: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1200&q=85",
@@ -43,7 +51,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!d) return {};
   return {
     title: { absolute: `${d.name} Tours & Travel Guide | India Uncharted` },
-    description: `Plan a ${d.name} trip with destination highlights, practical travel tips and private tour ideas. Explore places, suggested routes and the best time to visit.`.slice(0, 155),
+    description: d.slug === "jodhpur" ? "Explore Jodhpur with Mehrangarh Fort, Jaswant Thada, blue city lanes and Sardar Market. Plan a private Jodhpur and Rajasthan journey with India Uncharted." : `Plan a ${d.name} trip with destination highlights, practical travel tips and private tour ideas. Explore places, suggested routes and the best time to visit.`.slice(0, 155),
     alternates: { canonical: `${site}/destinations/${d.slug}` },
     openGraph: {
       title: `${d.name} Travel Guide | India Uncharted`,
@@ -137,7 +145,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
   };
   return <SiteChrome><main className="editorial-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />\n    {placeListJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(placeListJsonLd) }} />}
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/#destinations">Destinations</Link><span>/</span><span>{d.name}</span></nav>
     <header
       className={heroImage ? "editorial-hero destination-visual-hero" : "editorial-hero"}
@@ -164,7 +172,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
     <div className="editorial-layout"><article className="editorial-content">
       <section><div className="eyebrow dark">WHY VISIT</div><h2>A region with many ways to travel</h2><p>{d.intro}</p><div className="editorial-chip-list">{d.idealFor.map(x=><span key={x}>{x}</span>)}</div></section>
       <section><div className="eyebrow dark">EXPERIENCES TO LOOK FOR</div><h2>Highlights of {d.name}</h2><ul className="editorial-check-list">{d.highlights.map(x=><li key={x}>{x}</li>)}</ul></section>
-      <section><div className="eyebrow dark">PLACES TO EXPLORE</div><h2>Where to go in {d.name}</h2><div className="editorial-place-grid">{d.places.map(p=>{const image=getPlaceImage(p.name);return <div className={image ? "editorial-place-card has-image" : "editorial-place-card"} key={p.name}>{image&&<img src={image} alt={`${p.name}, ${d.name}`} loading="lazy"/>}<div><h3>{p.name}</h3><p>{p.detail}</p></div></div>;})}</div></section>
+      <section><div className="eyebrow dark">PLACES TO EXPLORE</div><h2>Where to go in {d.name}</h2><div className="editorial-place-grid">{d.places.map(p=>{const photo=getPlaceImage(p.name);return <div className={photo ? "editorial-place-card has-image" : "editorial-place-card"} key={p.name}>{photo&&<img src={photo.image} alt={photo.alt} loading="lazy" decoding="async"/>}<div><h3>{p.name}</h3><p>{p.detail}</p></div></div>;})}</div></section>
       {availableServices.length>0&&<section><div className="eyebrow dark">SERVICES IN THIS DESTINATION</div><h2>Ways to explore {d.name} with India Uncharted</h2><p>These are the service areas currently associated with this destination. Exact operating arrangements, providers, prices and dates are confirmed individually before booking.</p><div className="editorial-tour-grid">{availableServices.map(service=><Link className="editorial-tour-card" href={service.href} key={service.title}><span>AVAILABLE SERVICE AREA</span><h3>{service.title}</h3><p>{service.description}</p><b>Explore service →</b></Link>)}</div></section>}
       {businessInsight&&<section><div className="eyebrow dark">INDIA UNCHARTED · TRIP IDEAS</div><h2>How we can arrange a {d.name} holiday</h2><p>{businessInsight.opportunity}</p><h3>Trip ideas to enquire about</h3><ul className="editorial-check-list">{businessInsight.products.map(x=><li key={x}>{x}</li>)}</ul><h3>Who this destination suits</h3><p>{businessInsight.customers}</p><h3>What we check before confirming</h3><p>{businessInsight.operatingFocus}</p><p>India Uncharted plans and coordinates the booking. The exact itinerary, local delivery partners where used, inclusions, operating dates and price are confirmed in writing before booking.</p></section>}
       <section><div className="eyebrow dark">WHEN TO TRAVEL</div><h2>Best time to visit</h2><p>{d.bestTime}</p></section>
