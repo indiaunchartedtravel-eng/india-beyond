@@ -788,3 +788,12 @@ img{max-width:100%}
  .rajasthan-photo-grid{grid-template-rows:180px 145px 145px}
  .rajasthan-photo-card-copy strong{font-size:22px}
 }
+
+
+/* Optional cinematic homepage hero video. The existing image remains the fallback. */
+.hero{overflow:hidden;isolation:isolate}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:-1}
+.hero-shade{z-index:0;pointer-events:none}
+.hero-content,.hero .search-panel{z-index:1}
+@media(prefers-reduced-motion:reduce){.hero-video{display:none}}
+@media(max-width:600px){.hero-video{object-position:58% center}}
