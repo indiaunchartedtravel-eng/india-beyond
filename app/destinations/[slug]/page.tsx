@@ -29,7 +29,7 @@ const jodhpurPlaceImages: Record<string, { image: string; alt: string }> = {
   "Clock Tower and Sardar Market": { image: travelPhotoSources.jodhpurMarket.url, alt: travelPhotoSources.jodhpurMarket.alt },
   "Blue City lanes": { image: travelPhotoSources.blueCity.url, alt: travelPhotoSources.blueCity.alt },
   "Mandore Gardens": { image: travelPhotoSources.mandore.url, alt: travelPhotoSources.mandore.alt },
-};;
+};
 
 const destinationImageFor = (slug: string) => travelPhotoForRegion(slug);
 
@@ -132,7 +132,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
   const getPlaceImage = (name: string) => {
     if (d.slug === "jodhpur") return jodhpurPlaceImages[name];
     const image = destinationImageFor(d.slug);
-    return image ? { image, alt: `${name}, a place to explore in ${d.name}, India` } : undefined;
+    return image ? { image, alt: `Destination overview photograph for ${d.name}, India` } : undefined;
   };
   const placeListJsonLd = d.slug === "jodhpur" ? {
     "@context": "https://schema.org",
