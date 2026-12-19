@@ -10,21 +10,21 @@ export const metadata: Metadata = {
 };
 
 const credits = [
-  ["Hawa Mahal, Jaipur", "Ajit Kumar Majhi", "https://commons.wikimedia.org/wiki/File:Hawa_Mahal._Jaipur.jpg"],
+  ["Hawa Mahal, Jaipur", "See original file page for author", "https://commons.wikimedia.org/wiki/File:Hawa_Mahal._Jaipur.jpg"],
   ["Mehrangarh Fort, Jodhpur", "Shitha Valsan", "https://commons.wikimedia.org/wiki/File:Mehrangarh_Fort_-_Jodhpur.jpg"],
   ["Jaswant Thada, Jodhpur", "Sougata Bhar", "https://commons.wikimedia.org/wiki/File:Jaswant_Thada_(Jodhpur).jpg"],
   ["Clock Tower, Sardar Market, Jodhpur", "Harshil s mehta", "https://commons.wikimedia.org/wiki/File:Clock_Tower_of_Sardar_Market,_Jodhpur.jpg"],
   ["Blue City, Jodhpur", "Patrick Barry", "https://commons.wikimedia.org/wiki/File:Jodhpur_-_the_%22blue_city%22_(5317224553).jpg"],
-  ["Mandore Gardens cenotaph", "Wikimedia Commons contributor", "https://commons.wikimedia.org/wiki/File:Royal_cenotaph,_Mandore_Gardens,_Jodhpur.jpg"],
+  ["Mandore Gardens cenotaph", "Reema Jalihal", "https://commons.wikimedia.org/wiki/File:Royal_cenotaph,_Mandore_Gardens,_Jodhpur.jpg"],
   ["Jaisalmer Fort", "Vatsalbk", "https://commons.wikimedia.org/wiki/File:Jaisalmerfort.jpg"],
-  ["Thar Desert", "Karan Dhawan India", "https://commons.wikimedia.org/wiki/File:TharDesert.jpg"],
-  ["City Palace, Udaipur", "Wikimedia Commons contributor", "https://commons.wikimedia.org/wiki/File:City_palace_(Udaipur).jpg"],
-  ["Tiger, Ranthambore", "TheLastCur8r", "https://commons.wikimedia.org/wiki/File:Tiger_Ranthambore.jpg"],
+  ["Thar Desert", "See original file page for author", "https://commons.wikimedia.org/wiki/File:TharDesert.jpg"],
+  ["City Palace, Udaipur", "Kshitiz Sikka", "https://commons.wikimedia.org/wiki/File:City_palace_(Udaipur).jpg"],
+  ["Tiger, Ranthambore", "Rana.choudhuri", "https://commons.wikimedia.org/wiki/File:A_tiger_at_Ranthambore_National_Park.jpg"],
   ["Goa beaches", "Vishalnagula", "https://commons.wikimedia.org/wiki/File:Goa_beaches.jpg"],
   ["Kerala backwaters houseboat", "heb", "https://commons.wikimedia.org/wiki/File:Kerala_backwaters_houseboat.jpg"],
-  ["Shikara on Dal Lake, Kashmir", "Wikimedia Commons contributor", "https://commons.wikimedia.org/wiki/File:Shikara_Dal_Lake.jpg"],
+  ["Shikara on Dal Lake, Kashmir", "See original file page for author", "https://commons.wikimedia.org/wiki/File:Shikara_Dal_Lake.jpg"],
   ["Pangong Lake, Ladakh", "Suriajay88", "https://commons.wikimedia.org/wiki/File:Pangong_lake,_Ladakh.jpg"],
-  ["Ghats at Varanasi", "Vimalinarc", "https://commons.wikimedia.org/wiki/File:View_of_the_ghats_at_Varanasi.jpg"],
+  ["Ghats at Varanasi", "See original file page for author", "https://commons.wikimedia.org/wiki/File:View_of_the_ghats_at_Varanasi.jpg"],
 ];
 
 export default function PhotoCreditsPage() {
