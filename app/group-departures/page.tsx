@@ -44,7 +44,7 @@ export default function GroupDeparturesPage() {
       </div>
     </section>
     <section className="group-intro">
-      <div><div className="eyebrow dark">UPCOMING GROUP JOURNEYS</div><h2>Choose the journey you would love to join.</h2><p>These are the first group-tour concepts planned for 2027. Departure dates, group size, final route, hotels and prices are being confirmed. Register your interest without payment or obligation.</p></div>
+      <div><div className="eyebrow dark">UPCOMING GROUP JOURNEYS</div><h2>Choose the journey you would love to join.</h2><p>These are proposed 2027 group-tour concepts. Each departure will have a shared itinerary and schedule. Dates, group size, hotels, per-person prices and seat availability will be published only after the operating arrangements are confirmed. Register your interest without payment or obligation.</p></div>
       <div className="group-notice"><CalendarDays size={21}/><div><b>2027 dates are being finalised</b><span>Join the interest list and we will contact you when the departure details are confirmed.</span></div></div>
     </section>
     <section className="group-grid">
@@ -52,7 +52,7 @@ export default function GroupDeparturesPage() {
         <div className="group-card-top"><span>2027 · {j.fit}</span><span className="group-status">Register interest</span></div>
         <div className="group-card-image" role="img" aria-label={j.name} style={{ backgroundImage: `url(${journeyPhotos[i]})` }} /><div className="group-card-body"><div className="group-card-number">0{i+1}</div><h2>{j.name}</h2><p className="group-route"><MapPin size={15}/>{j.route}</p><p>{j.note}</p>
           <div className="group-facts"><span><Clock3 size={15}/>{j.days}</span><span><CalendarDays size={15}/>{j.season}</span></div>
-          <div className="group-card-foot"><small>Price and final group size on confirmation</small><Link href="/#enquiry">Ask about this tour <ArrowRight size={15}/></Link></div>
+          <div className="group-card-foot"><small>Per-person price and seats confirmed before booking</small><Link href="/#enquiry">Ask about this tour <ArrowRight size={15}/></Link></div>
         </div>
       </article>)}
     </section>
@@ -63,6 +63,6 @@ export default function GroupDeparturesPage() {
       </div>
     </section>
     <section className="group-cta"><div><div className="eyebrow">YOUR INDIA, SHARED</div><h2>Prefer to travel on your own dates?</h2><p>We also arrange private journeys for couples, families, friends and special-interest groups.</p></div><Link href="/#enquiry" className="light-btn">Plan a private India trip <ArrowRight size={16}/></Link></section>
-    <p className="group-disclaimer">Important: The journeys on this page are planned 2027 group-tour concepts, not confirmed departures. No seats are currently being sold through this page. Final dates, minimum group size, price, hotels, transport, guides, permits and inclusions will be shared in a written quotation before any booking is accepted.</p>
+    <p className="group-disclaimer">Important: The journeys on this page are planned 2027 group-tour concepts, not confirmed departures. No seats are currently being sold through this page. Private tours are quoted separately around your dates and preferences. Final dates, minimum group size, price, hotels, transport, guides, permits and inclusions will be shared in a written quotation before any booking is accepted.</p>
   </main></SiteChrome>;
 }
