@@ -77,11 +77,13 @@ export default function RecordsPanel({ module }: { module: string }) {
     try {
       const record: Record<string, unknown> = {};
       for (const field of config.fields) {
-        const raw = values[field.key];
-        if (raw === undefined || raw.trim() === "") continue;
+        const raw = values[field.key] ?? "";
         if (field.kind === "boolean") {
           record[field.key] = raw === "true";
-        } else if (field.kind === "number") {
+          continue;
+        }
+        if (raw.trim() === "") continue;
+        if (field.kind === "number") {
           const numberValue = Number(raw);
           if (!Number.isFinite(numberValue)) throw new Error(field.label + " must be a valid number.");
           record[field.key] = numberValue;
