@@ -76,8 +76,12 @@ export function uniqueTravelPhoto(index: number, _width = 900): string {
   return photoPool[safeIndex];
 }
 
-export function travelPhotoForRegion(region: string, index = 0): string {
-  const value = region.toLowerCase();
+const valueForPhoto = (region: string) => region.toLowerCase().replace(/_/g, "-");\n\nexport function travelPhotoForRegion(region: string, index = 0): string {
+  // Distinct editorial images for Goa's principal destination pages.
+  if (valueForPhoto(region).includes("panaji")) return "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1400&q=85";
+  if (valueForPhoto(region).includes("old-goa") || valueForPhoto(region).includes("old goa")) return "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1400&q=85";
+  if (valueForPhoto(region).includes("south-goa") || valueForPhoto(region).includes("south goa")) return "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1400&q=85";
+  const value = valueForPhoto(region);
   if (value.includes("ranthambore") || value.includes("sawai madhopur") || value.includes("wildlife")) return travelPhotoSources.ranthambore.url;
   if (value.includes("jaisalmer") || value.includes("thar") || value.includes("desert")) return index % 2 ? travelPhotoSources.thar.url : travelPhotoSources.jaisalmer.url;
   if (value.includes("jodhpur") || value.includes("marwar")) return travelPhotoSources.jodhpur.url;
