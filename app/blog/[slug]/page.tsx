@@ -35,7 +35,16 @@ export default async function BlogArticle({ params }: Props) {
   if (!post) notFound();
   const related = [...blogPosts.filter((item) => item.slug !== post.slug && item.category === post.category), ...blogPosts.filter((item) => item.slug !== post.slug && item.category !== post.category)].slice(0, 4);
   const articleUrl = `https://indiauncharted.com/blog/${post.slug}`;
-  const breadcrumbSchema = {\n    '@context': 'https://schema.org',\n    '@type': 'BreadcrumbList',\n    itemListElement: [\n      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://indiauncharted.com' },\n      { '@type': 'ListItem', position: 2, name: 'Travel Blog', item: 'https://indiauncharted.com/blog' },\n      { '@type': 'ListItem', position: 3, name: post.title, item: articleUrl }\n    ]\n  };\n  const schema = {
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://indiauncharted.com' },
+      { '@type': 'ListItem', position: 2, name: 'Travel Blog', item: 'https://indiauncharted.com/blog' },
+      { '@type': 'ListItem', position: 3, name: post.title, item: articleUrl }
+    ]
+  };
+  const schema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
@@ -49,7 +58,8 @@ export default async function BlogArticle({ params }: Props) {
   };
   return (
     <main className="blog-article-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />\n      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <div className="blog-topbar"><Link href="/">← India Uncharted</Link><Link href="/blog">THE JOURNAL</Link></div>
       <header className="article-hero" style={{ backgroundImage: `linear-gradient(90deg,rgba(18,42,36,.82),rgba(18,42,36,.28)),url('${post.image}')` }}>
         <div className="article-hero-inner">
@@ -69,7 +79,12 @@ export default async function BlogArticle({ params }: Props) {
               {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
             </section>
           ))}
-          <section className="article-internal-links" aria-label="Related India Uncharted travel guides">\n            <h2>Related travel guides</h2>\n            <ul>{related.map((item) => <li key={item.slug}><Link href={`/blog/${item.slug}`}>{item.title}</Link></li>)}</ul>\n            <p>Planning the trip itself? Explore our <Link href="/destinations">India destinations</Link>, browse <Link href="/tours">private tours and holiday packages</Link>, or ask about <Link href="/taxi-services">private transport in India</Link>. For a coastal break, see our <Link href="/goa-wellness-retreats">Goa wellness holidays</Link>.</p>\n          </section>\n          <p className="article-disclaimer">Travel details, access, prices, opening arrangements and availability can change. Check current information with official authorities and confirmed local providers before departure.</p>
+          <section className="article-internal-links" aria-label="Related India Uncharted travel guides">
+            <h2>Related travel guides</h2>
+            <ul>{related.map((item) => <li key={item.slug}><Link href={`/blog/${item.slug}`}>{item.title}</Link></li>)}</ul>
+            <p>Planning the trip itself? Explore our <Link href="/destinations">India destinations</Link>, browse <Link href="/tours">private tours and holiday packages</Link>, or ask about <Link href="/taxi-services">private transport in India</Link>. For a coastal break, see our <Link href="/goa-wellness-retreats">Goa wellness holidays</Link>.</p>
+          </section>
+          <p className="article-disclaimer">Travel details, access, prices, opening arrangements and availability can change. Check current information with official authorities and confirmed local providers before departure.</p>
           <Link className="article-back" href="/blog"><ArrowLeft size={15}/> Back to all travel guides</Link>
         </article>
         <aside className="article-sidebar">
