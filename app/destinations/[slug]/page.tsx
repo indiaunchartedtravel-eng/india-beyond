@@ -139,7 +139,12 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
   const availableServices = serviceLinks[d.slug] || [];
   const businessInsight = destinationBusinessInsights[d.slug];
   const heroImage = destinationImages[d.slug];
-  const getPlaceImage = (name: string) => d.slug === "jodhpur" ? jodhpurPlaceImages[name] : undefined;
+  const getPlaceImage = (name: string) => {
+    if (d.slug === "jodhpur") return jodhpurPlaceImages[name];
+    const key = name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const image = destinationImages[key];
+    return image ? { image, alt: `${name}, ${d.name} travel destination in India` } : undefined;
+  };
   const placeListJsonLd = d.slug === "jodhpur" ? {
     "@context": "https://schema.org",
     "@type": "ItemList",
