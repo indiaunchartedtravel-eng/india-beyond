@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, MapPin, Compass } from "lucide-react";
 import { destinations } from "../../lib/travel-data";
 import SiteChrome from "../components/SiteChrome";
-import { uniqueTravelPhoto } from "../../lib/visual-assets";
+import { travelPhotoForRegion } from "../../lib/visual-assets";
 
 export const metadata: Metadata = {
   title: "Explore India Destinations | India Uncharted",
@@ -30,7 +30,7 @@ export default function DestinationsDirectoryPage() {
     <section className="destination-directory-grid">
       {[...destinations].sort((a,b)=>{const ai=destinationOrder.indexOf(a.slug);const bi=destinationOrder.indexOf(b.slug);return (ai<0?999:ai)-(bi<0?999:bi);}).map((d,index)=><article className="destination-directory-card" key={d.slug}>
         <Link href={"/destinations/"+d.slug} className="destination-directory-image-link" aria-label={`Explore ${d.name}`}>
-          <img src={uniqueTravelPhoto(index+16)} alt={`${d.name} travel destination in India`} loading="lazy"/>
+          <img src={travelPhotoForRegion(d.slug, index)} alt={`${d.name} travel destination in India`} loading="lazy"/>
           <span className="destination-directory-image-label">{d.region}</span>
         </Link>
         <div className="destination-directory-copy">
