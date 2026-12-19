@@ -3,37 +3,14 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { tours } from "../../../lib/travel-data";
+import { travelPhotoForRegion } from "../../../lib/visual-assets";
 import { experiences } from "../../../lib/experience-data";
 import TourRouteMap from "../../components/tour-route-map";
 
 import SiteChrome from "../../components/SiteChrome";
 const site = "https://indiauncharted.com";
 const money = (n:number) => n > 0 ? "₹" + n.toLocaleString("en-IN") : "Price on request";
-const tourHeroImages: Record<string, string> = {
-  rajasthan: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1800&q=85",
-  jaipur: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1800&q=85",
-  jodhpur: "https://images.unsplash.com/photo-1598434192043-71111c1c7c48?auto=format&fit=crop&w=1800&q=85",
-  jaisalmer: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1800&q=85",
-  udaipur: "https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1800&q=85",
-  goa: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1800&q=85",
-  kerala: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1800&q=85",
-  kashmir: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1800&q=85",
-  ladakh: "https://images.unsplash.com/photo-1566837497312-7be7830ae9b1?auto=format&fit=crop&w=1800&q=85",
-  varanasi: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1800&q=85",
-};
-const tourImageFor = (region: string) => {
-  const text = region.toLowerCase();
-  // Do not use a Jaipur/fort photograph as a substitute for a wildlife destination.
-  if (text.includes("ranthambore") || text.includes("sawai madhopur")) return undefined;
-  const aliases: Record<string, string[]> = {
-    kerala: ["kerala", "kochi", "munnar", "alleppey", "kollam", "munroe", "ashtamudi", "thenmala", "varkala", "kappil"],
-    kashmir: ["kashmir", "srinagar", "pahalgam", "gulmarg"],
-    ladakh: ["ladakh", "leh", "nubra", "pangong"],
-  };
-  const direct = ["rajasthan","jaipur","jodhpur","jaisalmer","udaipur","goa","kerala","kashmir","ladakh","varanasi"].find((place) => text.includes(place));
-  const key = direct || Object.entries(aliases).find(([, terms]) => terms.some((term) => text.includes(term)))?.[0];
-  return key ? tourHeroImages[key] : undefined;
-};
+const tourImageFor = (region: string) => travelPhotoForRegion(region);
 export function generateStaticParams() { return tours.map((t) => ({ slug: t.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
