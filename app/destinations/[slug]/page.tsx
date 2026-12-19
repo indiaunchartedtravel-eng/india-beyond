@@ -147,10 +147,10 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
     >
       <div className="destination-hero-copy">
         <div className="eyebrow">DESTINATION GUIDE · {d.region.toUpperCase()}</div>
-        <h1>Discover {d.name}</h1>
+        <h1>{d.slug === "rajasthan" ? "Rajasthan, beyond the ordinary." : `Discover ${d.name}`}</h1>
         <p>{d.intro}</p>
         <div className="editorial-hero-meta"><span>Suggested time: {d.suggestedDays}</span><span>Best time: {d.bestTime}</span></div>
-        <a className="search-btn editorial-cta" href={`/?destination=${encodeURIComponent(d.name)}#enquiry`}>Plan a {d.name} trip <span>→</span></a>
+        <a className="search-btn editorial-cta" href={`/?destination=${encodeURIComponent(d.name)}#enquiry`}>{d.slug === "rajasthan" ? "Design your Rajasthan journey" : `Plan a ${d.name} trip`} <span>→</span></a>
       </div>
     </header>
     {d.slug === "rajasthan" && <section className="rajasthan-photo-story" aria-label="Explore Rajasthan destinations">
