@@ -79,23 +79,37 @@ export default function HostARetreatPage() {
     </section>
 
     <section style={{ maxWidth: 1160, margin: "0 auto", padding: "74px 24px" }}>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: 40, alignItems: "center" }}>
-        <div><div style={{ color: "#b18b58", letterSpacing: 2, fontSize: 11, fontWeight: 700 }}>A GOA VENUE TO EXPLORE</div><h2 style={{ fontFamily: "Georgia,serif", fontSize: "clamp(32px,4vw,44px)", fontWeight: 500, margin: "14px 0" }}>Alpa Viram Retreat</h2>
-          <p style={{ color: "#66766e", fontSize: 15, lineHeight: 1.85 }}>Alpa Viram Retreat is one of the Goa properties we can discuss for retreat hosting. It has 16 rooms across Deluxe and Family categories, three yoga shalas, a swimming pool and Ayurveda treatment facilities.</p>
-          <p style={{ color: "#66766e", fontSize: 14, lineHeight: 1.8 }}>Room allocation, group capacity, practice-space use, meals, treatment options and any additional requirements are discussed for each enquiry and confirmed in writing before you commit.</p>
-          <Link href="/alpa-viram-retreat-goa" style={{ display: "inline-flex", color: "#244c43", fontWeight: 700, fontSize: 13, marginTop: 9, textDecoration: "none" }}>Discover Alpa Viram Retreat →</Link>
-        </div>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=85" alt="Yoga practice" style={{ width: "100%", height: 220, objectFit: "cover", borderRadius: 7 }}/>
-          <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=85" alt="Meditation practice" style={{ width: "100%", height: 220, objectFit: "cover", borderRadius: 7, marginTop: 28 }}/>
-          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=85" alt="Wellness retreat" style={{ width: "100%", height: 185, objectFit: "cover", borderRadius: 7 }}/>
-          <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85" alt="Coastal setting" style={{ width: "100%", height: 185, objectFit: "cover", borderRadius: 7, marginTop: 22 }}/>
-        </div>
+      <div style={{ maxWidth: 780, margin: "0 auto 38px", textAlign: "center" }}>
+        <div style={{ color: "#b18b58", letterSpacing: 2, fontSize: 11, fontWeight: 700 }}>TWO GOA VENUES TO EXPLORE</div>
+        <h2 style={{ fontFamily: "Georgia,serif", fontSize: "clamp(32px,4vw,46px)", lineHeight: 1.15, fontWeight: 500, margin: "15px 0" }}>Find a setting that suits your retreat.</h2>
+        <p style={{ color: "#66766e", lineHeight: 1.85, fontSize: 15 }}>We can discuss retreat hosting at Alpa Viram Retreat and Nalanda Retreat in Goa. Share your dates, group size and programme so we can check which venue may suit your plans.</p>
       </div>
-      <div style={{ marginTop: 38, padding: 24, border: "1px solid #e7e4dc", borderRadius: 8, background: "#fff", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 18 }}>
-        {[["16","Rooms"],["3","Yoga shalas"],["2","Room categories"],["Goa","Coastal setting"]].map(([value,label]) => <div key={label}><div style={{ color: "#b18b58", fontFamily: "Georgia,serif", fontSize: 30 }}>{value}</div><div style={{ color: "#66766e", fontSize: 12 }}>{label}</div></div>)}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: 24 }}>
+        <article style={{ background: "#fff", border: "1px solid #e9e6df", borderRadius: 9, overflow: "hidden" }}>
+          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=85" alt="Wellness retreat setting at Alpa Viram Retreat in Goa" loading="lazy" style={{ width: "100%", height: 245, objectFit: "cover", display: "block" }}/>
+          <div style={{ padding: 25 }}>
+            <div style={{ color: "#b18b58", letterSpacing: 1.6, fontSize: 10, fontWeight: 700 }}>MANDREM · NORTH GOA</div>
+            <h3 style={{ fontFamily: "Georgia,serif", fontSize: 28, fontWeight: 500, margin: "12px 0" }}>Alpa Viram Retreat</h3>
+            <p style={{ color: "#66766e", fontSize: 14, lineHeight: 1.8 }}>A retreat setting with 16 rooms across Deluxe and Family categories, three yoga shalas, a swimming pool and Ayurveda treatment facilities. A good option to discuss for groups seeking dedicated practice spaces and wellness experiences.</p>
+            <p style={{ color: "#66766e", fontSize: 13, lineHeight: 1.75 }}>Room allocation, group capacity, meals, practice-space use and treatment options are checked for the requested dates.</p>
+            <Link href="/alpa-viram-retreat-goa" style={{ display: "inline-flex", color: "#244c43", fontWeight: 700, fontSize: 13, marginTop: 8, textDecoration: "none" }}>Explore Alpa Viram Retreat →</Link>
+          </div>
+        </article>
+        <article style={{ background: "#fff", border: "1px solid #e9e6df", borderRadius: 9, overflow: "hidden" }}>
+          <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85" alt="Coastal retreat atmosphere at Nalanda Retreat in Goa" loading="lazy" style={{ width: "100%", height: 245, objectFit: "cover", display: "block" }}/>
+          <div style={{ padding: 25 }}>
+            <div style={{ color: "#b18b58", letterSpacing: 1.6, fontSize: 10, fontWeight: 700 }}>MANDREM · NORTH GOA</div>
+            <h3 style={{ fontFamily: "Georgia,serif", fontSize: 28, fontWeight: 500, margin: "12px 0" }}>Nalanda Retreat</h3>
+            <p style={{ color: "#66766e", fontSize: 14, lineHeight: 1.8 }}>A coastal retreat property with accommodation, daily yoga and Ayurveda and Panchakarma wellness options. Groups can enquire about a complete stay with meals and retreat arrangements.</p>
+            <p style={{ color: "#66766e", fontSize: 13, lineHeight: 1.75 }}>Room categories, practice areas, programme suitability, group capacity and all inclusions must be confirmed for the requested dates.</p>
+            <Link href="https://nalandaretreat.com" target="_blank" rel="noreferrer" style={{ display: "inline-flex", color: "#244c43", fontWeight: 700, fontSize: 13, marginTop: 8, textDecoration: "none" }}>Discover Nalanda Retreat →</Link>
+          </div>
+        </article>
       </div>
-      <p style={{ color: "#7a857e", fontSize: 11, lineHeight: 1.7, marginTop: 12 }}>These figures refer to Alpa Viram Retreat. They do not represent a guaranteed group allotment. Availability, capacity, facilities, services and commercial terms are confirmed for each requested date.</p>
+      <div style={{ marginTop: 30, padding: 24, border: "1px solid #e7e4dc", borderRadius: 8, background: "#f5f3ed" }}>
+        <h3 style={{ fontFamily: "Georgia,serif", fontWeight: 500, fontSize: 23, margin: "0 0 10px" }}>What we can help coordinate</h3>
+        <p style={{ color: "#66766e", fontSize: 14, lineHeight: 1.8, margin: 0 }}>Venue selection · Rooming plans · Meals · Yoga and practice spaces · Ayurveda and wellness options · Local transfers · Group arrival arrangements · Enquiry and booking coordination. Each service is subject to venue availability and written confirmation.</p>
+      </div>
     </section>
 
     <section style={{ background: "#173d35", color: "#fff", padding: "68px 24px" }}>
