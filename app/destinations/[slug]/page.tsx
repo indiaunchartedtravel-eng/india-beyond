@@ -6,6 +6,22 @@ import { destinations, destinationBusinessInsights, tours } from "../../../lib/t
 import SiteChrome from "../../components/SiteChrome";
 const site = "https://indiauncharted.com";
 
+const rajasthanPhotoStory = [
+  { name: "Jaipur", caption: "Palaces, forts & the Pink City", image: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1100&q=88", href: "/destinations/jaipur" },
+  { name: "Jodhpur", caption: "The Blue City beneath Mehrangarh", image: "https://images.unsplash.com/photo-1598434192043-71111c1c7c48?auto=format&fit=crop&w=1100&q=88", href: "/destinations/jodhpur" },
+  { name: "Jaisalmer", caption: "Golden sandstone & the Thar", image: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1100&q=88", href: "/destinations/jaisalmer" },
+  { name: "Udaipur", caption: "Lakeside palaces & old lanes", image: "https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1100&q=88", href: "/destinations/udaipur" },
+  { name: "Ranthambore", caption: "A wild Rajasthan extension", image: "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=1100&q=88", href: "/tours/ranthambore-wildlife-escape" },
+];
+const tourImages: Record<string, string> = {
+  "royal-rajasthan-discovery": "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1000&q=85",
+  "jaisalmer-desert-discovery-3-days": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1000&q=85",
+  "rajasthan-wildlife-trail-6-days": "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=1000&q=85",
+  "ranthambore-wildlife-escape": "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=1000&q=85",
+  "golden-triangle-wildlife-tour-8-days": "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1000&q=85",
+  "golden-triangle-tour": "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1000&q=85",
+};
+
 const destinationImages: Record<string, string> = {
   rajasthan: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1200&q=85",
   jaipur: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1200&q=85",
@@ -137,6 +153,14 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
         <a className="search-btn editorial-cta" href={`/?destination=${encodeURIComponent(d.name)}#enquiry`}>Plan a {d.name} trip <span>→</span></a>
       </div>
     </header>
+    {d.slug === "rajasthan" && <section className="rajasthan-photo-story" aria-label="Explore Rajasthan destinations">
+      <div className="rajasthan-photo-story-heading"><div><span className="eyebrow dark">FIVE DISTINCT PLACES · ONE REMARKABLE STATE</span><h2>Find your Rajasthan</h2></div><p>Choose the cities, desert landscapes and wildlife experiences that speak to you. We’ll help connect them into one well-paced journey.</p></div>
+      <div className="rajasthan-photo-grid">{rajasthanPhotoStory.map((place, index) => <Link href={place.href} className={index === 0 ? "rajasthan-photo-card rajasthan-photo-card-large" : "rajasthan-photo-card"} key={place.name}>
+        <img src={place.image} alt={`${place.name} Rajasthan travel experience`} loading={index < 2 ? "eager" : "lazy"} />
+        <span className="rajasthan-photo-card-shade" />
+        <span className="rajasthan-photo-card-copy"><small>{place.caption}</small><strong>{place.name}</strong><b>Explore place <span>↗</span></b></span>
+      </Link>)}</div>
+    </section>}
     <div className="editorial-layout"><article className="editorial-content">
       <section><div className="eyebrow dark">WHY VISIT</div><h2>A region with many ways to travel</h2><p>{d.intro}</p><div className="editorial-chip-list">{d.idealFor.map(x=><span key={x}>{x}</span>)}</div></section>
       <section><div className="eyebrow dark">EXPERIENCES TO LOOK FOR</div><h2>Highlights of {d.name}</h2><ul className="editorial-check-list">{d.highlights.map(x=><li key={x}>{x}</li>)}</ul></section>
@@ -145,7 +169,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
       {businessInsight&&<section><div className="eyebrow dark">INDIA UNCHARTED · TRIP IDEAS</div><h2>How we can arrange a {d.name} holiday</h2><p>{businessInsight.opportunity}</p><h3>Trip ideas to enquire about</h3><ul className="editorial-check-list">{businessInsight.products.map(x=><li key={x}>{x}</li>)}</ul><h3>Who this destination suits</h3><p>{businessInsight.customers}</p><h3>What we check before confirming</h3><p>{businessInsight.operatingFocus}</p><p>India Uncharted plans and coordinates the booking. The exact itinerary, local delivery partners where used, inclusions, operating dates and price are confirmed in writing before booking.</p></section>}
       <section><div className="eyebrow dark">WHEN TO TRAVEL</div><h2>Best time to visit</h2><p>{d.bestTime}</p></section>
       <section><div className="eyebrow dark">TRAVEL SMART</div><h2>Practical notes before you go</h2><ul className="editorial-check-list">{d.travelNotes.map(x=><li key={x}>{x}</li>)}</ul></section>
-      {related.length>0&&<section><div className="eyebrow dark">SUGGESTED ITINERARIES</div><h2>Explore {d.name} tours</h2><div className="editorial-tour-grid">{related.map(t=><Link className="editorial-tour-card" href={`/tours/${t.slug}`} key={t.slug}><span>{t.days} days · {t.category}</span><h3>{t.name}</h3><p>{t.summary}</p><b>View itinerary →</b></Link>)}</div></section>}
+      {related.length>0&&<section><div className="eyebrow dark">SUGGESTED ITINERARIES</div><h2>Explore {d.name} tours</h2><div className="editorial-tour-grid">{related.map(t=><Link className="editorial-tour-card editorial-tour-card-visual" href={`/tours/${t.slug}`} key={t.slug}>{tourImages[t.slug] && <img src={tourImages[t.slug]} alt={`${t.name} travel experience`} loading="lazy" />}<div className="editorial-tour-card-copy"><span>{t.days} days · {t.category}</span><h3>{t.name}</h3><p>{t.summary}</p><b>View itinerary →</b></div></Link>)}</div></section>}
       <section><div className="eyebrow dark">FREQUENTLY ASKED QUESTIONS</div><h2>Planning a trip to {d.name}</h2>
         <div className="editorial-faq-list">
           <details><summary>How many days should I spend in {d.name}?</summary><p>{d.suggestedDays} is a useful starting point, but the right duration depends on your arrival point, travel pace and the places you want to include.</p></details>
