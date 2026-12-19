@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowRight, CheckCircle2, Compass, MapPin, ShieldCheck } from "lucide-react";
 import SiteChrome from "./SiteChrome";
+import { travelPhotoForRegion, uniqueTravelPhoto } from "../../lib/visual-assets";
 
 type DivisionCard = { title: string; description: string; href: string; label?: string };
 type DivisionLandingProps = {
@@ -12,17 +13,28 @@ type DivisionLandingProps = {
 
 const shell: CSSProperties = { maxWidth: 1180, margin: "0 auto", padding: "0 24px" };
 const card: CSSProperties = { border: "1px solid #e3e8e3", borderRadius: 12, padding: 24, background: "#fff" };
-const photoFor = (text: string) => {
+const photoFor = (text: string, index = 0) => {
   const value = text.toLowerCase();
-  if (/taxi|transport|transfer|outstation|one-way|sightseeing/.test(value)) return "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85";
-  if (/bike|motorcycle|cycling/.test(value)) return "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=2000&q=85";
-  if (/wellness|yoga|ayurveda|retreat/.test(value)) return "https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=2000&q=85";
-  if (/experience|culture|food|heritage|walk/.test(value)) return "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=2000&q=85";
-  return "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=2000&q=85";
+  if (/jaipur|pink city/.test(value)) return travelPhotoForRegion("jaipur");
+  if (/jodhpur|blue city|mehrangarh/.test(value)) return travelPhotoForRegion("jodhpur");
+  if (/jaisalmer|thar|desert/.test(value)) return travelPhotoForRegion("jaisalmer", index);
+  if (/udaipur|mewar/.test(value)) return travelPhotoForRegion("udaipur");
+  if (/ranthambore|tiger|wildlife/.test(value)) return travelPhotoForRegion("ranthambore");
+  if (/goa|beach|coast/.test(value)) return travelPhotoForRegion("goa", index);
+  if (/kerala|backwater/.test(value)) return travelPhotoForRegion("kerala", index);
+  if (/kashmir|srinagar/.test(value)) return travelPhotoForRegion("kashmir");
+  if (/ladakh|leh/.test(value)) return travelPhotoForRegion("ladakh");
+  if (/varanasi|kashi/.test(value)) return travelPhotoForRegion("varanasi");
+  if (/rishikesh|yoga|wellness|ayurveda|retreat/.test(value)) return uniqueTravelPhoto(28 + index);
+  if (/bike|motorcycle|cycling/.test(value)) return uniqueTravelPhoto(34 + index);
+  if (/taxi|transport|transfer|outstation|one-way|sightseeing/.test(value)) return uniqueTravelPhoto(25 + index);
+  if (/agra|taj mahal|golden triangle/.test(value)) return travelPhotoForRegion("agra");
+  if (/heritage|culture|food|walk|experience/.test(value)) return uniqueTravelPhoto(38 + index);
+  return uniqueTravelPhoto(index);
 };
 
 export default function DivisionLanding(props: DivisionLandingProps) {
-  const heroImage = photoFor(props.eyebrow + " " + props.title);
+  const heroImage = photoFor(props.eyebrow + " " + props.title, 0);
   return <SiteChrome><main className="editorial-page">
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><span>{props.eyebrow}</span></nav>
     <header className="editorial-hero">
@@ -46,7 +58,7 @@ export default function DivisionLanding(props: DivisionLandingProps) {
       <h2 style={{fontSize:"clamp(27px,4vw,40px)",margin:"12px 0 24px"}}>Choose the next step</h2>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))",gap:18}}>
         {props.cards.map((item,i)=><article key={item.title} style={{...card,padding:0,overflow:"hidden"}}>
-          <div role="img" aria-label={item.title} style={{height:145,backgroundImage:`linear-gradient(0deg,rgba(17,37,30,.08),rgba(17,37,30,.02)),url('${photoFor(item.title+" "+item.label)}')`,backgroundSize:"cover",backgroundPosition:"center"}}/>
+          <div role="img" aria-label={item.title} style={{height:145,backgroundImage:`linear-gradient(0deg,rgba(17,37,30,.08),rgba(17,37,30,.02)),url('${photoFor(item.title+" "+item.label, i + 1)}')`,backgroundSize:"cover",backgroundPosition:"center"}}/>
           <div style={{padding:24}}><div className="eyebrow dark">{item.label || "INDIA UNCHARTED"}</div><h3 style={{fontSize:22,margin:"12px 0"}}>{item.title}</h3>
           <p style={{fontSize:14,lineHeight:1.75,color:"#64736b"}}>{item.description}</p>
           <Link className="deals-view-all" href={item.href}>Explore <ArrowRight size={15}/></Link></div>
