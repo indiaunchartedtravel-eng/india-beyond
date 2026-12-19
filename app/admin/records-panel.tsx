@@ -79,13 +79,16 @@ export default function RecordsPanel({ module }: { module: string }) {
       for (const field of config.fields) {
         const raw = values[field.key];
         if (raw === undefined || raw.trim() === "") continue;
-        if (field.kind === "boolean") {\n          record[field.key] = raw === "true";\n        } else if (field.kind === "number") {
+        if (field.kind === "boolean") {
+          record[field.key] = raw === "true";
+        } else if (field.kind === "number") {
           const numberValue = Number(raw);
           if (!Number.isFinite(numberValue)) throw new Error(field.label + " must be a valid number.");
           record[field.key] = numberValue;
         } else if (field.kind === "json") {
           try { record[field.key] = JSON.parse(raw); } catch { throw new Error(field.label + " must contain valid JSON."); }
-        } else if (field.key === "due_at" && field.kind === "date") record[field.key] = new Date(raw + "T12:00:00").toISOString();\n        else record[field.key] = raw.trim();
+        } else if (field.key === "due_at" && field.kind === "date") record[field.key] = new Date(raw + "T12:00:00").toISOString();
+        else record[field.key] = raw.trim();
       }
       const response = await fetch("/api/admin/records", { method: editingId ? "PATCH" : "POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(editingId ? {table:tableFor[module],id:editingId,record} : {table:tableFor[module],record}) });
       const data = await response.json();
