@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 
 export default function ContactEnquiryForm({ defaultService = 'India Tours' }: { defaultService?: string }) {
-  const [form, setForm] = useState({ name: '', email: '', phone: '', country: '', destination: '', date: '', departure: '', travellers: '2', budget: '', package: '', centre: '', interests: '', message: '', service: defaultService });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', country: '', destination: '', date: '', departure: '', travellers: '2', budget: '', package: '', centre: '', interests: '', message: '', website: '', service: defaultService });
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
     setForm(current => ({ ...current, destination: query.get('destination') || current.destination, package: query.get('package') || current.package, centre: query.get('centre') || current.centre, interests: query.get('interests') || current.interests, service: query.get('service') || defaultService }));
@@ -28,7 +28,7 @@ export default function ContactEnquiryForm({ defaultService = 'India Tours' }: {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'We could not submit your enquiry. Please try again.');
       setSent(true);
-      setForm({ name: '', email: '', phone: '', country: '', destination: '', date: '', departure: '', travellers: '2', budget: '', package: '', centre: '', interests: '', message: '', service: defaultService });
+      setForm({ name: '', email: '', phone: '', country: '', destination: '', date: '', departure: '', travellers: '2', budget: '', package: '', centre: '', interests: '', message: '', website: '', service: defaultService });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     } finally {
@@ -41,6 +41,7 @@ export default function ContactEnquiryForm({ defaultService = 'India Tours' }: {
   if (sent) return <div role="status" className="wellness-detail-note"><CheckCircle2 /><div><b>Thank you. Your enquiry has been received.</b><p>Our team will review your travel details and get back to you. This is an enquiry, not a confirmed booking.</p></div></div>;
 
   return <form onSubmit={submit} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(230px,1fr))', gap: 16, border: '1px solid #e3e8e3', borderRadius: 10, padding: 24, background: '#fff' }}>
+    <div aria-hidden="true" style={{ position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap', border: 0 }}><label>Leave this field empty<input tabIndex={-1} autoComplete="off" name="website" value={form.website} onChange={e => update('website', e.target.value)} /></label></div>
     <label>Full name *<input required autoComplete="name" value={form.name} onChange={e => update('name', e.target.value)} style={fieldStyle} /></label>
     <label>Email address<input type="email" autoComplete="email" value={form.email} onChange={e => update('email', e.target.value)} style={fieldStyle} /></label>
     <label>WhatsApp / phone<input type="tel" autoComplete="tel" value={form.phone} onChange={e => update('phone', e.target.value)} style={fieldStyle} /></label>
@@ -57,6 +58,6 @@ export default function ContactEnquiryForm({ defaultService = 'India Tours' }: {
     <label style={{ gridColumn: '1 / -1' }}>Tell us about your trip<textarea rows={5} value={form.message} onChange={e => update('message', e.target.value)} placeholder="Interests, preferred pace, destinations or special requests…" style={fieldStyle} /></label>
     <button type="submit" disabled={busy} className="search-btn" style={{ border: 0, cursor: busy ? 'wait' : 'pointer', justifySelf: 'start' }}>{busy ? 'Sending enquiry…' : <>Send travel enquiry <ArrowRight size={16} /></>}</button>
     {error && <p role="alert" style={{ color: '#a32626', gridColumn: '1 / -1' }}>{error}</p>}
-    <small style={{ gridColumn: '1 / -1', color: '#64736c' }}>Please provide at least one contact method: email or WhatsApp / phone. Your details will be used to respond to this request. Sending this form does not confirm a reservation. Prices and availability are confirmed in writing.</small>
+    <small style={{ gridColumn: '1 / -1', color: '#64736c' }}>Please provide at least one contact method: email or WhatsApp / phone. Your details will be used to respond to this request. Read our <a href="/privacy-policy" style={{ color: '#19332d', textDecoration: 'underline' }}>Privacy Policy</a>. Sending this form does not confirm a reservation. Prices and availability are confirmed in writing.</small>
   </form>;
 }
