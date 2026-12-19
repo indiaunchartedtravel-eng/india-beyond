@@ -22,8 +22,7 @@ export default function HostARetreatPage() {
     event.preventDefault();
     if (!form.email.trim() && !form.phone.trim()) { setError("Please provide either an email address or a WhatsApp / phone number."); return; }
     setSending(true); setSent(false); setError("");
-    const message = ["HOST A RETREAT ENQUIRY", `Destination: ${form.destination}`, `Venue preference: ${form.venue}`, `Retreat format: ${form.format}`, `Expected group size: ${form.group}`, `Room plan: ${form.roomPlan}`, `Venue requirement: ${form.requirement}`, `Transport: ${form.transport}`, form.website ? `Organiser website/social: ${form.website}` : "", form.details ? `Additional details: ${form.details}` : ""].filter(Boolean).join("
-");
+    const message = ["HOST A RETREAT ENQUIRY", `Destination: ${form.destination}`, `Venue preference: ${form.venue}`, `Retreat format: ${form.format}`, `Expected group size: ${form.group}`, `Room plan: ${form.roomPlan}`, `Venue requirement: ${form.requirement}`, `Transport: ${form.transport}`, form.website ? `Organiser website/social: ${form.website}` : "", form.details ? `Additional details: ${form.details}` : ""].filter(Boolean).join("\n");
     try {
       const response = await fetch("/api/enquiries", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
         name: form.name, email: form.email, phone: form.phone, country: form.country, destination: `${form.destination}, India`,
