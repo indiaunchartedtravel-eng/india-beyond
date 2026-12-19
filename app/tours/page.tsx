@@ -17,17 +17,17 @@ export default function ToursDirectoryPage() {
   return <SiteChrome><main className="editorial-page tours-directory">
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><span>India tours</span></nav>
     <header className="editorial-hero">
-      <div className="eyebrow">INDIA UNCHARTED · PRIVATE & TAILOR-MADE TRAVEL</div>
+      <div className="eyebrow">INDIA UNCHARTED · PRIVATE & GROUP JOURNEYS</div>
       <h1>Discover India. One journey, many possibilities.</h1>
-      <p>From royal cities and Himalayan landscapes to tropical coastlines, wildlife reserves and living cultural traditions, explore India through private journeys shaped around your dates, interests and pace. Combine destinations across states in one tailor-made holiday.</p>
+      <p>From royal cities and Himalayan landscapes to tropical coastlines, wildlife reserves and living cultural traditions, choose a private journey built around your dates or a planned group departure with a shared itinerary. Combine destinations across states in one tailor-made holiday.</p>
       <div className="editorial-hero-meta"><span>{tours.length} suggested itineraries</span><span>Journeys across India</span><span>Prices confirmed by quotation</span></div>
-      <Link className="search-btn editorial-cta" href="/#enquiry">Plan my India journey <ArrowRight size={16}/></Link>
+      <div className="editorial-hero-actions"><Link className="search-btn editorial-cta" href="/#enquiry">Plan a private journey <ArrowRight size={16}/></Link><Link className="search-btn" href="/group-departures">Explore 2027 group departures <ArrowRight size={16}/></Link></div>
     </header>
     {featured&&<section className="tours-featured">
       <img src={travelPhotoForRegion(featured.region,12)} alt="North India heritage journey" loading="lazy" />
       <div className="tours-featured-copy"><span className="eyebrow dark">A FIRST JOURNEY THROUGH INDIA</span><h2>{featured.name}</h2><p>{featured.summary}</p><div className="tours-featured-meta"><span><CalendarDays size={14}/>{featured.days} days / {featured.days-1} nights</span><span><MapPin size={14}/>{featured.region}</span></div><Link className="search-btn" href={"/tours/"+featured.slug}>Explore this itinerary <ArrowRight size={16}/></Link></div>
     </section>}
-    <section className="tours-directory-heading"><div><span className="eyebrow dark">EXPLORE INDIA</span><h2>Choose a journey, or create your own route.</h2></div><p>Browse suggested itineraries across India. Each route is a starting point: accommodation, transport, guides, activities, inclusions and final prices are checked for your requested dates before confirmation. You can also combine multiple states in one trip.</p></section>
+    <section className="tours-directory-heading"><div className="eyebrow dark">TWO WAYS TO TRAVEL</div><h2>Choose a private journey or a fixed-date group tour.</h2><p>Private journeys are quoted around your dates, interests and party size. Group departures follow a shared itinerary and schedule, with confirmed dates, per-person prices and seats published only when arrangements are ready.</p><p><Link href="/#enquiry">Request a private tour quote <ArrowRight size={14}/></Link> · <Link href="/group-departures">Explore group departures <ArrowRight size={14}/></Link></p><div><span className="eyebrow dark">EXPLORE INDIA</span><h2>Choose a journey, or create your own route.</h2></div><p>Browse suggested itineraries across India. Each route is a starting point: accommodation, transport, guides, activities, inclusions and final prices are checked for your requested dates before confirmation. You can also combine multiple states in one trip.</p></section>
     <section className="tours-directory-grid">
       {tours.map((t,index)=><article key={t.slug} className="tour-directory-card">
         <Link href={"/tours/"+t.slug} className="tour-directory-image-link" aria-label={`View ${t.name} itinerary`}><img className="tour-directory-image" src={travelPhotoForRegion(t.region,index)} alt={`${t.name} travel experience in India`} loading="lazy" /><span>{t.category}</span></Link>
