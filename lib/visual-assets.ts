@@ -19,6 +19,9 @@ export const travelPhotoSources = {
   kashmir: { url: commons("Shikara Dal Lake.jpg"), alt: "Shikara boat on Dal Lake in Srinagar, Kashmir" },
   ladakh: { url: commons("Pangong lake, Ladakh.jpg"), alt: "Pangong Lake in Ladakh" },
   varanasi: { url: commons("View of the ghats at Varanasi.jpg"), alt: "Ghats along the Ganges in Varanasi" },
+  rishikesh: { url: commons("Ganga at Rishikesh.jpg"), alt: "The Ganges and Lakshman Jhula bridge in Rishikesh" },
+  hampi: { url: commons("Virupaksha Temple, Hampi.jpg"), alt: "Virupaksha Temple in the heritage landscape of Hampi, Karnataka" },
+  varkala: { url: commons("Varkala beach Kerala.jpg"), alt: "Varkala beach on the Kerala coast" },
 } as const;
 
 const photoPool = [
@@ -36,7 +39,7 @@ const photoPool = [
   travelPhotoSources.kerala.url,
   travelPhotoSources.kashmir.url,
   travelPhotoSources.ladakh.url,
-  travelPhotoSources.varanasi.url,
+  travelPhotoSources.varanasi.url,\n  travelPhotoSources.rishikesh.url,\n  travelPhotoSources.hampi.url,\n  travelPhotoSources.varkala.url,
 ];
 
 export function uniqueTravelPhoto(index: number, _width = 900): string {
@@ -55,7 +58,10 @@ export function travelPhotoForRegion(region: string, index = 0): string {
   if (value.includes("kerala") || value.includes("kochi") || value.includes("munnar") || value.includes("alleppey") || value.includes("backwater")) return travelPhotoSources.kerala.url;
   if (value.includes("kashmir") || value.includes("srinagar") || value.includes("pahalgam") || value.includes("gulmarg")) return travelPhotoSources.kashmir.url;
   if (value.includes("ladakh") || value.includes("leh") || value.includes("pangong") || value.includes("nubra")) return travelPhotoSources.ladakh.url;
-  if (value.includes("varanasi") || value.includes("ganges") || value.includes("kashi")) return travelPhotoSources.varanasi.url;
+  if (value.includes("varanasi") || value.includes("kashi")) return travelPhotoSources.varanasi.url;
+  if (value.includes("rishikesh") || value.includes("haridwar") || value.includes("uttarakhand") || value.includes("ganga")) return travelPhotoSources.rishikesh.url;
+  if (value.includes("hampi") || value.includes("karnataka") || value.includes("badami")) return travelPhotoSources.hampi.url;
+  if (value.includes("varkala") || value.includes("kollam") || value.includes("munroe island")) return travelPhotoSources.varkala.url;
   if (value.includes("rajasthan")) return photoPool[index % 5];
   return photoPool[index % photoPool.length];
 }
