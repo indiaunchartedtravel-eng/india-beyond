@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import SiteChrome from "../components/SiteChrome";
+import RetreatPlanningTools from "./RetreatPlanningTools";
 import { ArrowRight, CheckCircle2, CalendarDays, Users, MapPin } from "lucide-react";
 
 type FormState = { name: string; email: string; phone: string; country: string; arrival: string; departure: string; group: string; format: string; requirement: string; details: string };
@@ -172,6 +173,8 @@ export default function HostARetreatPage() {
         </div>
       </div>
     </section>
+
+    <RetreatPlanningTools />
 
     <section style={{ maxWidth: 1160, margin: "0 auto", padding: "70px 24px" }}>
       <div style={{ maxWidth: 760, marginBottom: 30 }}><div style={{ color: "#b18b58", letterSpacing: 2, fontSize: 11, fontWeight: 700 }}>EXPLORE INDIA</div><h2 style={{ fontFamily: "Georgia,serif", fontSize: "clamp(32px,4vw,44px)", fontWeight: 500, margin: "13px 0" }}>Choose a destination for your retreat</h2><p style={{ color: "#66766e", lineHeight: 1.8 }}>Explore the character of each region and tell us where you would like to host your group. Venue options are researched and confirmed based on your requirements.</p></div>
