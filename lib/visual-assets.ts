@@ -13,7 +13,7 @@ export const travelPhotoSources = {
   jaisalmer: { url: commons("Jaisalmerfort.jpg"), alt: "Jaisalmer Fort in the Thar Desert, Rajasthan" },
   thar: { url: commons("TharDesert.jpg"), alt: "Sam Sand Dunes in the Thar Desert near Jaisalmer" },
   udaipur: { url: commons("City palace (Udaipur).jpg"), alt: "City Palace on Lake Pichola in Udaipur" },
-  ranthambore: { url: commons("Tiger Ranthambore.jpg"), alt: "Tiger photographed in Ranthambore National Park" },
+  ranthambore: { url: commons("A tiger at Ranthambore National Park.jpg"), alt: "Tiger photographed in Ranthambore National Park" },
   goa: { url: commons("Goa beaches.jpg"), alt: "Coastal beach scenery in Goa, India" },
   kerala: { url: commons("Kerala backwaters houseboat.jpg"), alt: "Traditional houseboat on Kerala backwaters" },
   kashmir: { url: commons("Shikara Dal Lake.jpg"), alt: "Shikara boat on Dal Lake in Srinagar, Kashmir" },
