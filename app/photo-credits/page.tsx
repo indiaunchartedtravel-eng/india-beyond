@@ -28,6 +28,9 @@ const credits = [
   ["Ganga and Lakshman Jhula, Rishikesh", "ShashwatJain99", "https://commons.wikimedia.org/wiki/File:Ganga_at_Rishikesh.jpg"],
   ["Virupaksha Temple, Hampi", "Arun Varadarajan", "https://commons.wikimedia.org/wiki/File:Virupaksha_Temple,_Hampi.jpg"],
   ["Varkala Beach, Kerala", "Taranis-iuppiter", "https://commons.wikimedia.org/wiki/File:Varkala_beach_Kerala.jpg"],
+  ["Taj Mahal, Agra", "Rayankpp", "https://commons.wikimedia.org/wiki/File:Taj_Mahal_in_Agra,India.jpg"],
+  ["Golden Temple, Amritsar", "See original file page for author", "https://commons.wikimedia.org/wiki/File:Golden_Temple_(Amritsar).jpg"],
+  ["Meenakshi Temple, Madurai", "Vyacheslav Argenberg", "https://commons.wikimedia.org/wiki/File:Meenakshi_Temple,_Madurai,_India.jpg"],
 ];
 
 export default function PhotoCreditsPage() {
