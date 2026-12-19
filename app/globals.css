@@ -653,8 +653,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 }
 
 /* Tour-detail hero photography */
-.tour-visual-hero{background-size:cover;background-position:center 48%;isolation:isolate;min-height:490px;display:flex;align-items:center}
-.tour-visual-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,31,27,.9) 0%,rgba(13,31,27,.72) 52%,rgba(13,31,27,.24) 100%);z-index:-1}
+.tour-visual-hero{position:relative;overflow:hidden;background:#263a32;background-size:cover;background-position:center 48%;isolation:isolate;min-height:490px;display:flex;align-items:center}\n.tour-hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:-2}
+.tour-visual-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,31,27,.9) 0%,rgba(13,31,27,.72) 52%,rgba(13,31,27,.24) 100%);z-index:-1;pointer-events:none}
 .tour-visual-hero:after{z-index:-1}
 .tour-hero-copy{position:relative;max-width:850px}
 .tour-hero-copy .tour-hero-price{margin-top:24px}
