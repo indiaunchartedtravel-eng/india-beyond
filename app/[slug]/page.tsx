@@ -23,6 +23,7 @@ function parseCmsBlocks(content: string): CmsBlock[] | null {
       item && typeof item === "object" &&
       allowed.has(String((item as { type?: unknown }).type)) &&
       (typeof (item as { text?: unknown }).text === "string" ||
+        typeof (item as { url?: unknown }).url === "string" ||
         Array.isArray((item as { items?: unknown }).items))
     ));
   } catch {
