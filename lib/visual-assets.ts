@@ -76,7 +76,9 @@ export function uniqueTravelPhoto(index: number, _width = 900): string {
   return photoPool[safeIndex];
 }
 
-const valueForPhoto = (region: string) => region.toLowerCase().replace(/_/g, "-");\n\nexport function travelPhotoForRegion(region: string, index = 0): string {
+const valueForPhoto = (region: string) => region.toLowerCase().replace(/_/g, "-");
+
+export function travelPhotoForRegion(region: string, index = 0): string {
   // Distinct editorial images for Goa's principal destination pages.
   if (valueForPhoto(region).includes("panaji")) return "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1400&q=85";
   if (valueForPhoto(region).includes("old-goa") || valueForPhoto(region).includes("old goa")) return "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1400&q=85";
