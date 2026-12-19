@@ -41,7 +41,17 @@ export default function HostARetreatPage() {
     { title: "Movement & wellbeing", body: "Discuss retreats centred on movement, breathwork, fitness, holistic wellbeing or a combination of practices.", image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=85" }
   ];
 
-  return <SiteChrome><main style={{ background: "#fbfaf7", color: "#203a32" }}>
+  return <SiteChrome><main style={{ background: "#fbfaf7", color: "#203a32" }}>\n    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Can I bring my own yoga teacher or retreat facilitator?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Organisers can bring and lead their own community and programme. Share facilitator and session requirements so venue arrangements can be discussed." } },
+        { "@type": "Question", "name": "Which venues can I enquire about?", "acceptedAnswer": { "@type": "Answer", "text": "You can enquire about Alpa Viram Retreat and Nalanda Retreat in Goa. Suitability, room inventory, facilities and availability are checked individually." } },
+        { "@type": "Question", "name": "Can accommodation and meals be included?", "acceptedAnswer": { "@type": "Answer", "text": "Accommodation and meals can be discussed in a group proposal. Meal plans, room types, rates and inclusions depend on the selected property and are confirmed in writing." } },
+        { "@type": "Question", "name": "Can you arrange airport transfers for retreat participants?", "acceptedAnswer": { "@type": "Answer", "text": "Group and individual transfers can be discussed as an additional travel requirement." } }
+      ]
+    }) }} />
+
     <section style={{ minHeight: 550, display: "flex", alignItems: "center", padding: "76px 7%", color: "#fff", background: "linear-gradient(90deg,rgba(13,35,29,.9),rgba(13,35,29,.5) 65%,rgba(13,35,29,.15)),url('https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=2000&q=88') center/cover" }}>
       <div style={{ maxWidth: 790, margin: "0 auto", width: "100%" }}>
         <div style={{ color: "#e8cda2", letterSpacing: 2.3, fontSize: 11, fontWeight: 700 }}>HOST YOUR RETREAT · GOA, INDIA</div>
@@ -109,6 +119,49 @@ export default function HostARetreatPage() {
       <div style={{ marginTop: 30, padding: 24, border: "1px solid #e7e4dc", borderRadius: 8, background: "#f5f3ed" }}>
         <h3 style={{ fontFamily: "Georgia,serif", fontWeight: 500, fontSize: 23, margin: "0 0 10px" }}>What we can help coordinate</h3>
         <p style={{ color: "#66766e", fontSize: 14, lineHeight: 1.8, margin: 0 }}>Venue selection · Rooming plans · Meals · Yoga and practice spaces · Ayurveda and wellness options · Local transfers · Group arrival arrangements · Enquiry and booking coordination. Each service is subject to venue availability and written confirmation.</p>
+      </div>
+    </section>
+
+    <section style={{ maxWidth: 1080, margin: "0 auto", padding: "72px 24px" }}>
+      <div style={{ maxWidth: 780 }}>
+        <div style={{ color: "#b18b58", letterSpacing: 2, fontSize: 11, fontWeight: 700 }}>RETREAT PLANNING IN GOA</div>
+        <h2 style={{ fontFamily: "Georgia,serif", fontSize: "clamp(30px,4vw,43px)", fontWeight: 500, lineHeight: 1.18, margin: "14px 0" }}>A practical guide to hosting a retreat in Goa</h2>
+        <p style={{ color: "#66766e", lineHeight: 1.9, fontSize: 15 }}>Goa is a popular setting for group retreats because organisers can combine a coastal environment with yoga, movement, mindful time and local experiences. The right venue depends on the purpose of your programme: some groups need quiet practice areas and a simple daily routine, while others need a full stay with meals, wellness facilities and help coordinating arrivals.</p>
+        <p style={{ color: "#66766e", lineHeight: 1.9, fontSize: 15 }}>India Uncharted helps retreat leaders explore venue and travel arrangements in Goa. You remain responsible for your teaching, participants and retreat programme. We discuss the practical stay requirements with the property and help clarify what can be provided for your dates before you make a commitment.</p>
+        <h3 style={{ fontFamily: "Georgia,serif", fontSize: 25, fontWeight: 500, margin: "30px 0 10px" }}>What should you plan before choosing a retreat venue?</h3>
+        <p style={{ color: "#66766e", lineHeight: 1.9, fontSize: 15 }}>Start with your expected group size, preferred dates and the number of nights you want to stay. Consider whether participants need single, twin or shared rooms, whether meals should be included, and how much dedicated practice space your daily schedule requires. If your retreat includes Ayurveda or other specialist wellness services, list those requirements separately so the property can confirm availability and suitability.</p>
+        <ul style={{ color: "#66766e", lineHeight: 2, paddingLeft: 22, fontSize: 14 }}>
+          <li>Approximate number of participants and room-sharing preferences.</li>
+          <li>Arrival and departure dates, including flexibility around the dates.</li>
+          <li>Daily session timings and the type of practice space required.</li>
+          <li>Meal preferences, dietary needs and any planned group dinners.</li>
+          <li>Transfers from the airport or railway station and local transport needs.</li>
+          <li>Any optional Ayurveda, wellness or local experiences you want to discuss.</li>
+        </ul>
+        <h3 style={{ fontFamily: "Georgia,serif", fontSize: 25, fontWeight: 500, margin: "30px 0 10px" }}>What can India Uncharted help coordinate?</h3>
+        <p style={{ color: "#66766e", lineHeight: 1.9, fontSize: 15 }}>Depending on the venue and availability, we can discuss accommodation, room allocation, meals, yoga or activity spaces, wellness options, group transfers and local arrangements. We can also help you compare the two featured Goa properties for your dates. The final scope, rates, inclusions and responsibilities are set out in the written proposal so that organisers and participants know what is included.</p>
+        <p style={{ color: "#66766e", lineHeight: 1.9, fontSize: 15 }}>If you are still shaping your itinerary, you can also explore our <a href="/goa-wellness-holidays" style={{ color: "#244c43", fontWeight: 700 }}>Goa wellness holidays</a> and <a href="/experiences" style={{ color: "#244c43", fontWeight: 700 }}>local experiences</a> for ideas that may complement your group programme.</p>
+      </div>
+    </section>
+
+    <section style={{ background: "#f0eee7", padding: "68px 24px" }}>
+      <div style={{ maxWidth: 1080, margin: "0 auto" }}>
+        <div style={{ maxWidth: 760, marginBottom: 28 }}>
+          <div style={{ color: "#b18b58", letterSpacing: 2, fontSize: 11, fontWeight: 700 }}>HOSTING QUESTIONS</div>
+          <h2 style={{ fontFamily: "Georgia,serif", fontSize: "clamp(30px,4vw,42px)", fontWeight: 500, margin: "13px 0" }}>Frequently asked questions about hosting a retreat in Goa</h2>
+        </div>
+        <div style={{ display: "grid", gap: 16 }}>
+          {[
+            ["Can I bring my own yoga teacher or retreat facilitator?", "Yes. The page is designed for organisers who bring and lead their own community and programme. Share the facilitator and session requirements so the venue arrangements can be discussed."],
+            ["Which venues can I enquire about?", "You can enquire about Alpa Viram Retreat and Nalanda Retreat in Goa. Suitability, room inventory, facilities and availability are checked individually for your dates."],
+            ["What is the minimum group size?", "There is no fixed minimum published here. Tell us your expected group size and we will check whether a suitable arrangement is possible."],
+            ["Can accommodation and meals be included?", "They can be discussed as part of a group proposal. Meal plans, room types, rates and inclusions depend on the selected property and must be confirmed in writing."],
+            ["Can you arrange airport transfers for retreat participants?", "Group and individual transfers can be discussed as an additional travel requirement. Share arrival details and approximate passenger numbers in your enquiry."],
+            ["How far in advance should I enquire?", "Earlier enquiries generally allow more time to check dates, room allocations and practice-space requirements. If your dates are flexible, mention alternative weeks in the enquiry."],
+            ["Do I need to pay a deposit to hold the venue?", "A booking is not confirmed by submitting the enquiry. Any deposit, payment schedule, cancellation conditions and confirmation deadline will be provided in the proposal before you commit."],
+            ["Can you help with Ayurveda or wellness activities?", "You can request information about available wellness options at the selected property. Specific treatments, practitioners, schedules and suitability must be confirmed directly for the dates requested."]
+          ].map(([question,answer]) => <article key={question} style={{ background: "#fff", border: "1px solid #e6e2d9", borderRadius: 7, padding: "19px 21px" }}><h3 style={{ fontSize: 16, margin: "0 0 8px", color: "#203a32" }}>{question}</h3><p style={{ color: "#66766e", fontSize: 14, lineHeight: 1.8, margin: 0 }}>{answer}</p></article>)}
+        </div>
       </div>
     </section>
 
