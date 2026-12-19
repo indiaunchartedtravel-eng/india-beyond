@@ -31,6 +31,10 @@ const credits = [
   ["Taj Mahal, Agra", "Rayankpp", "https://commons.wikimedia.org/wiki/File:Taj_Mahal_in_Agra,India.jpg"],
   ["Golden Temple, Amritsar", "See original file page for author", "https://commons.wikimedia.org/wiki/File:Golden_Temple_(Amritsar).jpg"],
   ["Meenakshi Temple, Madurai", "Vyacheslav Argenberg", "https://commons.wikimedia.org/wiki/File:Meenakshi_Temple,_Madurai,_India.jpg"],
+  ["Radhanagar Beach, Andaman", "Amey Ghule", "https://commons.wikimedia.org/wiki/File:Radhanagar_Beach,_Havelock_Island,Andaman.jpg"],
+  ["Darjeeling Tea Gardens", "Royroydeb", "https://commons.wikimedia.org/wiki/File:DarjeelingTeaGardens.jpg"],
+  ["Khajuraho temples", "See original file page for author", "https://commons.wikimedia.org/wiki/File:Khajuraho_temples.jpg"],
+  ["Konark Sun Temple, Odisha", "C Ajay Karthikeyan", "https://commons.wikimedia.org/wiki/File:Konark_Sun_Temple_in_Odisha.jpg"],
 ];
 
 export default function PhotoCreditsPage() {
