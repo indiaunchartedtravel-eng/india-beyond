@@ -13,7 +13,8 @@ const departments = [
   {name:"Customer Support",desc:"Customer questions and after-sales tasks",icon:Headset},
   {name:"Operations",desc:"Delivery checklists, suppliers and service quality",icon:Workflow},
 ];
-const departmentModule: Record<string,string> = { "Sales & CRM":"enquiries", "Travel Planning":"tours", "Bookings":"bookings", "Accounts":"finance", "Marketing":"pages", "Customer Support":"tasks", "Operations":"tasks" };\nconst modules = [
+const departmentModule: Record<string,string> = { "Sales & CRM":"enquiries", "Travel Planning":"tours", "Bookings":"bookings", "Accounts":"finance", "Marketing":"pages", "Customer Support":"tasks", "Operations":"tasks" };
+const modules = [
   {key:"pages",label:"Website CMS",icon:FileText,desc:"Edit page copy, introductions and SEO fields"},
   {key:"enquiries",label:"Website enquiries",icon:Mail,desc:"Retreat and travel enquiries awaiting follow-up"},
   {key:"customers",label:"Customers",icon:Users,desc:"Customer profiles and lead history"},
