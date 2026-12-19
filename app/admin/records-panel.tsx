@@ -62,7 +62,7 @@ export default function RecordsPanel({ module }: { module: string }) {
     const next: Record<string, string> = {};
     for (const field of config.fields) {
       const value = row[field.key];
-      next[field.key] = value === null || value === undefined ? "" : field.kind === "json" ? JSON.stringify(value, null, 2) : String(value);
+      next[field.key] = value === null || value === undefined ? "" : field.kind === "json" ? JSON.stringify(value, null, 2) : field.kind === "date" ? String(value).slice(0, 10) : String(value);
     }
     setValues(next);
     setEditingId(row.id);
