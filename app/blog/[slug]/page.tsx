@@ -77,7 +77,7 @@ export default async function BlogArticle({ params }: Props) {
           <h3>Make this journey your own.</h3>
           <p>Our team can help shape a private route around your dates, interests and preferred pace.</p>
           <Link href="/#enquiry">Talk to our team <ArrowRight size={14}/></Link>
-          <div className="article-related"><b>Explore with India Uncharted</b><Link href="/destinations">Explore destinations <ArrowRight size={13}/></Link><Link href="/tours">Browse tours and holidays <ArrowRight size={13}/></Link><Link href="/wellness">Discover wellness holidays <ArrowRight size={13}/></Link><Link href="/taxi-services">Explore taxi services <ArrowRight size={13}/></Link><Link href="/contact">Plan a journey with our team <ArrowRight size={13}/></Link><b>More from the journal</b>{related.map((item) => <Link key={item.slug} href={`/blog/${item.slug}`}>{item.title}<ArrowRight size={13}/></Link>)}</div>
+          <div className="article-related"><b>Explore with India Uncharted</b><Link href="/destinations">Explore destinations <ArrowRight size={13}/></Link><Link href="/tours">Browse tours and holidays <ArrowRight size={13}/></Link><Link href="/goa-wellness-retreats">Discover wellness holidays <ArrowRight size={13}/></Link><Link href="/taxi-services">Explore taxi services <ArrowRight size={13}/></Link><Link href="/contact">Plan a journey with our team <ArrowRight size={13}/></Link><b>More from the journal</b>{related.map((item) => <Link key={item.slug} href={`/blog/${item.slug}`}>{item.title}<ArrowRight size={13}/></Link>)}</div>
         </aside>
       </div>
       <footer className="blog-footer"><Link href="/">India Uncharted</Link><Link href="/blog">More travel guides</Link></footer>
