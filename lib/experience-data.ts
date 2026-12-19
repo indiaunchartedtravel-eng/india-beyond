@@ -16,12 +16,12 @@ export type Experience = {
 };
 
 export const experienceCategories = [
-  { title: "Desert & Adventure", description: "Explore desert landscapes and outdoor activities." },
-  { title: "Heritage & Culture", description: "Discover historic places, architecture and living traditions." },
-  { title: "Spiritual Journeys", description: "Experience India's spiritual places and local traditions respectfully." },
-  { title: "Nature & Wildlife", description: "Explore forests, landscapes and wildlife with responsible local operators." },
-  { title: "Food & Local Experiences", description: "Meet local food traditions, markets and everyday culture." },
-  { title: "Yoga & Wellness", description: "Add a yoga, meditation or wellness session to your journey." },
+  { title: "Desert & Adventure", description: "Explore desert landscapes and outdoor activities.", image: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85" },
+  { title: "Heritage & Culture", description: "Discover historic places, architecture and living traditions.", image: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1200&q=85" },
+  { title: "Spiritual Journeys", description: "Experience India’s spiritual places and local traditions respectfully.", image: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1200&q=85" },
+  { title: "Nature & Wildlife", description: "Explore forests, landscapes and wildlife with responsible local operators.", image: "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=1200&q=85" },
+  { title: "Food & Local Experiences", description: "Meet local food traditions, markets and everyday culture.", image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85" },
+  { title: "Yoga & Wellness", description: "Add a yoga, meditation or wellness session to your journey.", image: "https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=1200&q=85" },
 ];
 
 export const experiences: Experience[] = [
