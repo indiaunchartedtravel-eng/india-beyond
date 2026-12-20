@@ -7,11 +7,11 @@ import { uniqueTravelPhoto } from "../../../lib/visual-assets";
 
 const wellnessPhotoFor = (slug: string) => {
   const photos: Record<string, string> = {
-    "yoga-ayurveda-holiday-goa": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1800&q=85",
-    "ayurveda-rejuvenation-goa": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1800&q=85",
-    "7-day-panchakarma-goa": "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1800&q=85",
-    "14-day-panchakarma-goa": "https://images.unsplash.com/photo-1540555700478-4be289fbeeef?auto=format&fit=crop&w=1800&q=85",
-    "beach-yoga-holiday-goa": "https://images.unsplash.com/photo-1599447292180-45fd84092ef4?auto=format&fit=crop&w=1800&q=85",
+    "yoga-ayurveda-holiday-goa": "https://commons.wikimedia.org/wiki/Special:FilePath/Yoga%20Teacher%20Training%20in%20India.jpg?width=1800",
+    "ayurveda-rejuvenation-goa": "https://commons.wikimedia.org/wiki/Special:FilePath/Ayurveda%20kerala%20healthcare.jpg?width=1800",
+    "7-day-panchakarma-goa": "https://commons.wikimedia.org/wiki/Special:FilePath/Goa%20beaches.jpg?width=1800",
+    "14-day-panchakarma-goa": "https://commons.wikimedia.org/wiki/Special:FilePath/Kerala%20backwaters%20houseboat.jpg?width=1800",
+    "beach-yoga-holiday-goa": "https://commons.wikimedia.org/wiki/Special:FilePath/Goa%20beaches.jpg?width=1800",
   };
   return photos[slug] ?? uniqueTravelPhoto(28);
 };
