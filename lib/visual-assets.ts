@@ -35,6 +35,7 @@ export const travelPhotoSources = {
   blockPrinting: { url: commons("Hand-carved teak wood printing block used in Bagru Rajasthan.jpg"), alt: "Traditional hand-carved block used by Bagru textile printers in Rajasthan" },
   yogaGoa: { url: commons("Yoga Teacher Training in India.jpg"), alt: "Yoga practitioners training in Goa, India" },
   ayurvedaKerala: { url: commons("Ayurveda kerala healthcare.jpg"), alt: "Traditional Ayurveda healthcare in Kerala" },
+  indiaTaxi: { url: commons("Mumbai, India, Mumbai taxi (taxicab).jpg"), alt: "A traditional taxi on a city street in India" },
 } as const;
 
 const photoPool = [
