@@ -40,8 +40,8 @@ export const travelPhotoSources = {
 
 const photoPool = [
   travelPhotoSources.jodhpur.url, travelPhotoSources.jaisalmer.url, travelPhotoSources.jaipur.url,
-  travelPhotoSources.udaipur.url, travelPhotoSources.agra.url, travelPhotoSources.delhi.url,
-  travelPhotoSources.pushkar.url, travelPhotoSources.ranthambore.url, travelPhotoSources.goa.url,
+  travelPhotoSources.udaipur.url, travelPhotoSources.pushkar.url, travelPhotoSources.agra.url,
+  travelPhotoSources.delhi.url, travelPhotoSources.ranthambore.url, travelPhotoSources.goa.url,
   travelPhotoSources.kerala.url, travelPhotoSources.kashmir.url, travelPhotoSources.ladakh.url,
   travelPhotoSources.varanasi.url, travelPhotoSources.rishikesh.url, travelPhotoSources.hampi.url,
   travelPhotoSources.varkala.url, travelPhotoSources.amritsar.url, travelPhotoSources.tamilNadu.url,
