@@ -5,22 +5,22 @@ export type Experience = {
 };
 
 export const experienceCategories = [
-  { title: "Heritage & Culture", description: "Explore forts, palaces, old cities and living traditions.", image: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1200&q=85" },
-  { title: "Food & Local Life", description: "Taste regional specialities and meet the people behind local traditions.", image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85" },
-  { title: "Desert & Outdoors", description: "Discover desert landscapes, village life and open-air adventures.", image: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85" },
-  { title: "Art, Craft & Workshops", description: "Spend time with artisans and explore regional craft traditions.", image: "https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=1200&q=85" },
-  { title: "Nature & Scenic Views", description: "Enjoy lakes, gardens, viewpoints and quieter corners of each city.", image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85" },
-  { title: "Spiritual & Living Traditions", description: "Understand sacred places and local customs with sensitivity.", image: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1200&q=85" },
+  { title: "Heritage & Culture", description: "Explore forts, palaces, old cities and living traditions.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal%2C%20Jaipur%2C%20Rajasthan.JPG?width=1200" },
+  { title: "Food & Local Life", description: "Taste regional specialities and meet the people behind local traditions.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Indian%20food%20thali.jpg?width=1200" },
+  { title: "Desert & Outdoors", description: "Discover desert landscapes, village life and open-air adventures.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Jaisalmer%20Sam%20Sand%20Dunes.jpg?width=1200" },
+  { title: "Art, Craft & Workshops", description: "Spend time with artisans and explore regional craft traditions.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hand-carved%20teak%20wood%20printing%20block%20used%20in%20Bagru%20Rajasthan.jpg?width=1200" },
+  { title: "Nature & Scenic Views", description: "Enjoy lakes, gardens, viewpoints and quieter corners of each city.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Lake%20view%20of%20City%20Palace%20(Udaipur)%2C%20Rajasthan%2C%20India%20ni20-25.jpg?width=1200" },
+  { title: "Spiritual & Living Traditions", description: "Understand sacred places and local customs with sensitivity.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Pushkar%2C%20India%2C%20Pushkar%20Lake%20Ghats.jpg?width=1200" },
 ];
 
 const cityImages: Record<string,string> = {
-  Jodhpur:"https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1400&q=85",
-  Jaisalmer:"https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1400&q=85",
-  Jaipur:"https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1400&q=85",
-  Udaipur:"https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1400&q=85",
-  Agra:"https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1400&q=85",
-  Delhi:"https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1400&q=85",
-  Pushkar:"https://images.unsplash.com/photo-1609947017136-9dabf2f6b7d8?auto=format&fit=crop&w=1400&q=85",
+  Jodhpur:"https://commons.wikimedia.org/wiki/Special:FilePath/The%20city%20of%20blue%20-%20Jodhpur.jpg?width=1400",
+  Jaisalmer:"https://commons.wikimedia.org/wiki/Special:FilePath/Jaisalmer%20Fort%20-%20Rajasthan.jpg?width=1400",
+  Jaipur:"https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal%2C%20Jaipur%2C%20Rajasthan.JPG?width=1400",
+  Udaipur:"https://commons.wikimedia.org/wiki/Special:FilePath/Lake%20view%20of%20City%20Palace%20(Udaipur)%2C%20Rajasthan%2C%20India%20ni20-25.jpg?width=1400",
+  Agra:"https://commons.wikimedia.org/wiki/Special:FilePath/View%20of%20Taj%20Mahal%2C%20Agra.jpg?width=1400",
+  Delhi:"https://commons.wikimedia.org/wiki/Special:FilePath/Humayun%27s%20Tomb%20in%20Delhi%2C%20India.jpg?width=1400",
+  Pushkar:"https://commons.wikimedia.org/wiki/Special:FilePath/Pushkar%2C%20India%2C%20Pushkar%20Lake%20Ghats.jpg?width=1400",
 };
 
 type Seed = { city:string; slug:string; title:string; category:string; duration:string; summary:string; highlights:string[]; note:string };
