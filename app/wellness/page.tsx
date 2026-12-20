@@ -5,13 +5,14 @@ import { ArrowRight, Search, Leaf, Waves, Flower2, Heart, Users, Sparkles, Shiel
 import { wellnessPackages, wellnessCategories } from '@/lib/wellness-data';
 import WellnessHeader from '@/components/wellness/WellnessHeader';
 import WellnessFooter from '@/components/wellness/WellnessFooter';
+import { travelPhotoSources } from '@/lib/visual-assets';
 
 const photos = {
-  hero: 'https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=2200&q=88',
-  yoga: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=85',
-  ayurveda: 'https://images.unsplash.com/photo-1540555700478-4be289fbeeef?auto=format&fit=crop&w=900&q=85',
-  beach: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=85',
-  retreat: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=85'
+  hero: travelPhotoSources.yogaGoa.url,
+  yoga: travelPhotoSources.yogaGoa.url,
+  ayurveda: travelPhotoSources.ayurvedaKerala.url,
+  beach: travelPhotoSources.goa.url,
+  retreat: travelPhotoSources.kerala.url
 };
 const categories = ['All programmes', ...Array.from(new Set(wellnessPackages.map(p => p.category)))];
 
