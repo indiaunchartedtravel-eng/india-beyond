@@ -19,7 +19,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "How to choose destinations, set a comfortable pace, plan transport and build an India itinerary that feels right for you.",
     readTime: "8 min read",
     published: "2026-11-29",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/View%20of%20Taj%20Mahal%2C%20Agra.jpg?width=1400?auto=format&fit=crop&w=1200&q=85",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/View%20of%20Taj%20Mahal%2C%20Agra.jpg?width=1400",
     keywords: ["plan India holiday", "India travel itinerary", "first time India travel"],
     intro: "India rewards thoughtful planning. Distances are larger than they can look on a map, each region has its own rhythm, and the best trip is rarely the one that tries to see everything. Start with the experiences that matter most, then build a route around them.",
     sections: [
@@ -37,7 +37,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "A balanced one-week Rajasthan route with royal architecture, blue-city lanes and a night in the Thar Desert.",
     readTime: "7 min read",
     published: "2026-11-29",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal%2C%20Jaipur%2C%20Rajasthan.JPG?width=1400?auto=format&fit=crop&w=1200&q=85",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal%2C%20Jaipur%2C%20Rajasthan.JPG?width=1400",
     keywords: ["Rajasthan tour 7 days", "Jaipur Jodhpur Jaisalmer itinerary", "Rajasthan holiday"],
     intro: "Seven days is enough for a memorable introduction to Rajasthan if you keep the route focused. Jaipur, Jodhpur and Jaisalmer offer a rewarding mix of forts, old-city neighbourhoods, desert scenery and regional food.",
     sections: [
@@ -55,7 +55,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "Understand the differences between yoga holidays, Ayurveda stays and beach escapes before choosing a Goa retreat.",
     readTime: "6 min read",
     published: "2026-11-29",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Yoga%20Teacher%20Training%20in%20India.jpg?width=1400?auto=format&fit=crop&w=1200&q=85",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Yoga%20Teacher%20Training%20in%20India.jpg?width=1400",
     keywords: ["Goa yoga retreat", "wellness holiday Goa", "Ayurveda retreat Goa"],
     intro: "Goa can be more than a beach break. A well-chosen retreat can combine daily yoga, time outdoors, nourishing food and space to slow down. The right option depends on whether you want a practice-led holiday, a wellness programme or simply a restorative stay by the coast.",
     sections: [
@@ -73,7 +73,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "Plan a Kerala holiday that balances Kochi heritage, Munnar landscapes and the backwaters without rushing.",
     readTime: "7 min read",
     published: "2026-11-29",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Kerala%20backwaters%20houseboat.jpg?width=1400?auto=format&fit=crop&w=1200&q=85",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Kerala%20backwaters%20houseboat.jpg?width=1400",
     keywords: ["Kerala travel guide", "Kerala holiday itinerary", "Kerala backwaters Munnar"],
     intro: "Kerala brings together historic port towns, green hill country, waterways and a distinctive food culture. A first trip can combine Kochi, Munnar and the backwaters, with the exact route shaped around arrival and departure points.",
     sections: [
@@ -91,7 +91,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "What to see, how long to stay and how to connect India's best-known first-time visitor route.",
     readTime: "6 min read",
     published: "2026-11-29",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal%2C%20Jaipur%2C%20Rajasthan.JPG?width=1400?auto=format&fit=crop&w=1200&q=85",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal%2C%20Jaipur%2C%20Rajasthan.JPG?width=1400",
     keywords: ["Golden Triangle India tour", "Delhi Agra Jaipur itinerary", "India first trip"],
     intro: "The Golden Triangle links Delhi, Agra and Jaipur into one of India's best-known travel routes. It is a practical introduction to historic architecture, lively markets, food and the contrasts between three major North Indian cities.",
     sections: [
@@ -109,7 +109,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "India's climate changes dramatically by region. Use this guide to think about seasons before choosing your route.",
     readTime: "7 min read",
     published: "2026-11-29",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Pangong%20lake%2C%20Ladakh.jpg?width=1400?auto=format&fit=crop&w=1200&q=85",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Pangong%20lake%2C%20Ladakh.jpg?width=1400",
     keywords: ["best time to visit India", "India weather by region", "India travel seasons"],
     intro: "The best time to visit India depends on where you are going and what you want to do. Desert cities, tropical coasts, Himalayan regions and wildlife parks follow different seasonal patterns, so plan around your actual route rather than one national calendar.",
     sections: [
@@ -127,7 +127,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "Compare a sunset dune visit, camel ride, jeep excursion and overnight desert stay, with practical questions to ask before booking.",
     readTime: "8 min read",
     published: "2026-11-29",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Jaisalmer%20Sam%20Sand%20Dunes.jpg?width=1400?auto=format&fit=crop&w=1200&q=85",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Jaisalmer%20Sam%20Sand%20Dunes.jpg?width=1400",
     keywords: ["Jaisalmer desert safari", "Sam dunes Jaisalmer", "Jaisalmer overnight desert camp"],
     intro: "A desert experience is often the highlight of a Jaisalmer visit, but the options are not all the same. Some travellers want a short sunset outing, while others prefer a camel ride, a jeep excursion or a night in the desert. Decide what kind of experience you want before comparing prices.",
     sections: [
@@ -145,7 +145,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "How to plan a rewarding Jodhpur visit, from the fort and old city to markets, food and day trips.",
     readTime: "7 min read",
     published: "2026-11-29",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Mehrangarh%20Fort%20-%20Jodhpur.jpg?width=1400?auto=format&fit=crop&w=1200&q=85",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Mehrangarh%20Fort%20-%20Jodhpur.jpg?width=1400",
     keywords: ["Jodhpur travel guide", "Jodhpur sightseeing", "things to do in Jodhpur"],
     intro: "Jodhpur is best enjoyed at a pace that leaves room for its scale and detail. Mehrangarh Fort dominates the skyline, while the old city is a network of lanes, markets, homes and small places to eat. One full day can cover the main sights, but an overnight stay gives you more time to explore.",
     sections: [
@@ -163,7 +163,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "A balanced two-day plan for Jaipur that combines Amber Fort, the old city, markets and time for local food.",
     readTime: "7 min read",
     published: "2026-11-29",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Mehrangarh%20Fort%20-%20Jodhpur.jpg?width=1400?auto=format&fit=crop&w=1200&q=85",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Mehrangarh%20Fort%20-%20Jodhpur.jpg?width=1400",
     keywords: ["Jaipur 2 day itinerary", "Jaipur travel guide", "Pink City sightseeing"],
     intro: "Two days in Jaipur can cover several of the city's best-known sights without turning the visit into a race. Group nearby places together, allow time for traffic and decide in advance whether you want a guided heritage visit, shopping time or a slower food-focused experience.",
     sections: [
@@ -181,7 +181,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "Compare the pace, beaches, food and travel logistics of North and South Goa before choosing your base.",
     readTime: "6 min read",
     published: "2026-11-29",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Goa%20beaches.jpg?width=1400?auto=format&fit=crop&w=1200&q=85",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Goa%20beaches.jpg?width=1400",
     keywords: ["North Goa or South Goa", "where to stay in Goa", "Goa beach holiday"],
     intro: "Choosing where to stay in Goa shapes the feel of your holiday. North Goa has a mix of lively areas, quieter villages and well-known beaches. South Goa is often chosen by travellers looking for longer stretches of beach and a slower pace. Neither is automatically better; the right base depends on what you want to do.",
     sections: [
@@ -199,7 +199,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "Understand when a private car, train or domestic flight makes sense for your India itinerary.",
     readTime: "7 min read",
     published: "2026-11-29",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/A%20tiger%20at%20Ranthambore%20National%20Park.jpg?width=1400?auto=format&fit=crop&w=1200&q=85",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/A%20tiger%20at%20Ranthambore%20National%20Park.jpg?width=1400",
     keywords: ["India private driver vs train", "India transport planning", "hire car in India"],
     intro: "Transport can shape the whole experience of an India holiday. A private vehicle offers flexibility between stops, trains connect many major cities and domestic flights can save time over long distances. The best choice depends on the route, luggage, group size, budget and how much flexibility you want.",
     sections: [
@@ -217,7 +217,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "A season-by-season overview to help plan Jaipur, Jodhpur, Udaipur and Jaisalmer.",
     readTime: "6 min read",
     published: "2026-11-29",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal%2C%20Jaipur%2C%20Rajasthan.JPG?width=1400?auto=format&fit=crop&w=1200&q=85",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal%2C%20Jaipur%2C%20Rajasthan.JPG?width=1400",
     keywords: ["best time to visit Rajasthan", "Rajasthan weather by month", "Rajasthan holiday season"],
     intro: "Rajasthan has hot summers, a variable monsoon and a popular cooler season for sightseeing. The best time for your trip depends on the cities you plan to visit, your tolerance for heat, festival dates and whether desert activities are a priority.",
     sections: [
@@ -235,7 +235,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "A practical checklist for multi-generational travel, including hotel access, transport, rest days and sightseeing pace.",
     readTime: "7 min read",
     published: "2026-11-29",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Pushkar%2C%20India%2C%20Pushkar%20Lake%20Ghats.jpg?width=1400?auto=format&fit=crop&w=1200&q=85",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Pushkar%2C%20India%2C%20Pushkar%20Lake%20Ghats.jpg?width=1400",
     keywords: ["India trip with parents", "senior friendly India tour", "India family travel planning"],
     intro: "Travelling with parents can be a wonderful way to share a destination, but the itinerary should be designed around the people taking the trip. Comfortable transfers, manageable walking distances, suitable rooms and enough rest often matter more than fitting in every famous sight.",
     sections: [
@@ -253,7 +253,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "A clear checklist for checking practitioner qualifications, programme suitability, treatment details and what your retreat price includes.",
     readTime: "7 min read",
     published: "2026-11-29",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Ayurveda%20kerala%20healthcare.jpg?width=1400?auto=format&fit=crop&w=1200&q=85",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Ayurveda%20kerala%20healthcare.jpg?width=1400",
     keywords: ["Ayurveda retreat Goa", "Ayurveda centre Goa", "choose Panchakarma retreat"],
     intro: "Ayurveda retreats in Goa can differ considerably. Some are relaxation-focused stays, while others offer traditional services under the direction of a qualified practitioner. Before choosing a programme, understand who is responsible for care, how suitability is assessed and exactly what the quoted price covers.",
     sections: [
