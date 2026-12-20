@@ -47,6 +47,7 @@ const credits = [
   ["Yoga teacher training in Goa", "Pinkpanther0", "https://commons.wikimedia.org/wiki/File:Yoga_Teacher_Training_in_India.jpg"],
   ["Ayurveda healthcare in Kerala", "Anandaveda", "https://commons.wikimedia.org/wiki/File:Ayurveda_kerala_healthcare.jpg"],
   ["Mumbai taxi", "Vyacheslav Argenberg", "https://commons.wikimedia.org/wiki/File:Mumbai,_India,_Mumbai_taxi_(taxicab).jpg"],
+  ["Himachal Pradesh mountains", "Abhishekkanwar618", "https://commons.wikimedia.org/wiki/File:Himachal_Pradesh_mountains.jpg"],
   ["Mehrangarh Fort interior", "See original file page for author", "https://commons.wikimedia.org/wiki/File:Inside_Mehrangarh_Fort.jpg"],
   ["Toorji Ka Jhalra stepwell", "Ramesh Deuba", "https://commons.wikimedia.org/wiki/File:Toorji_Ka_Jhalra.jpg"],
   ["Mandore Gardens, Jodhpur", "See original file page for author", "https://commons.wikimedia.org/wiki/File:Jodhpur_Mandore_Gardens.jpg"],
