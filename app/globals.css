@@ -804,3 +804,66 @@ img{max-width:100%}
 .experience-category-number,.experience-category-grid b,.experience-category-grid p,.experience-category-grid>a>svg{margin-left:20px;margin-right:20px}
 .experience-category-grid b{margin-top:10px}
 @media(max-width:700px){.experience-category-grid{grid-template-columns:1fr}.experience-category-image{height:185px}}
+
+
+/* India Uncharted homepage finishing pass */
+.header{padding-left:clamp(20px,5.5vw,88px);padding-right:clamp(20px,5.5vw,88px)}
+.nav a{font-size:12px;white-space:nowrap}
+.hero{min-height:650px}
+.hero-content{max-width:700px}
+.hero-content>p{max-width:560px}
+.hero-actions{display:flex;align-items:center;gap:13px;margin-top:28px;flex-wrap:wrap}
+.hero-primary,.hero-secondary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.02em;transition:background .2s ease,color .2s ease,transform .2s ease}
+.hero-primary{background:#d7bd94;color:#263a32}
+.hero-primary:hover{background:#fff;transform:translateY(-2px)}
+.hero-secondary{border:1px solid rgba(255,255,255,.65);color:#fff}
+.hero-secondary:hover{background:#fff;color:#263a32}
+.search-panel{max-width:1120px}
+.search-title strong{font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;font-weight:600}
+.trust-strip{max-width:1440px;margin:0 auto}
+.section-head{gap:24px}
+.section-head>div{max-width:790px}
+.section-head p{max-width:650px;line-height:1.8}
+.divisions-section,.deals-section,.destinations,.tours-section,.wellness,.why,.planning-steps,.travel-guides,.journal-section,.travel-faq{scroll-margin-top:100px}
+[aria-labelledby="travel-style-heading"] a,[aria-labelledby="experiences-home-heading"] a,[aria-labelledby="transport-home-heading"] a{border:1px solid #e6dfd3!important;border-radius:2px!important;box-shadow:0 5px 20px rgba(38,42,34,.035);transition:transform .25s ease,box-shadow .25s ease}
+[aria-labelledby="travel-style-heading"] a:hover,[aria-labelledby="experiences-home-heading"] a:hover,[aria-labelledby="transport-home-heading"] a:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(38,42,34,.11)}
+[aria-labelledby="travel-style-heading"] a img,[aria-labelledby="experiences-home-heading"] a img,[aria-labelledby="transport-home-heading"] a img{display:block;transition:transform .6s ease}
+[aria-labelledby="travel-style-heading"] a:hover img,[aria-labelledby="experiences-home-heading"] a:hover img,[aria-labelledby="transport-home-heading"] a:hover img{transform:scale(1.035)}
+[aria-labelledby="travel-style-heading"] h3,[aria-labelledby="experiences-home-heading"] h3,[aria-labelledby="transport-home-heading"] h3{font-size:25px;line-height:1.05;color:#263a32}
+[aria-labelledby="travel-style-heading"] p,[aria-labelledby="experiences-home-heading"] p,[aria-labelledby="transport-home-heading"] p{font-size:12px;color:#74766e}
+[aria-labelledby="travel-style-heading"] b{font-size:11px;color:#9c5a43}
+[aria-labelledby="experiences-home-heading"] a{background:#fbf9f4}
+[aria-labelledby="transport-home-heading"] a{background:#fff}
+.enquiry-band{max-width:1440px;margin:0 auto;gap:clamp(24px,5vw,70px);padding-top:85px;padding-bottom:85px}
+.enquiry-band h2{font-size:clamp(38px,4.5vw,58px);line-height:1.02}
+.travel-enquiry-form{background:#fff;padding:26px;border:1px solid #e5dfd4;box-shadow:0 12px 35px rgba(38,42,34,.06)}
+.travel-enquiry-form label{display:grid;gap:7px;font-size:10px;font-weight:700;color:#4f554e}
+.travel-enquiry-form input,.travel-enquiry-form select,.travel-enquiry-form textarea{min-height:44px;border:1px solid #e2ddd3;border-radius:2px;padding:10px 12px;background:#fff;color:#252923;font-size:12px}
+.travel-enquiry-form input:focus,.travel-enquiry-form select:focus,.travel-enquiry-form textarea:focus{outline:2px solid #b69a70;outline-offset:1px}
+.enquiry-form-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:15px;border-bottom:1px solid #eee8dd}
+.enquiry-form-heading b{font-family:'Cormorant Garamond',Georgia,serif;font-size:25px;color:#263a32}
+.enquiry-form-heading small{font-size:10px;color:#74766e}
+.footer{padding-top:70px}
+.footer-top{max-width:1280px;margin:0 auto}
+@media(max-width:980px){.nav{gap:12px}.nav a{font-size:10px}.header{padding-left:3%;padding-right:3%}.hero-content{margin-left:7%}}
+@media(max-width:760px){
+ .hero{min-height:650px;height:auto;padding:70px 0 215px;align-items:flex-start}
+ .hero-content{margin:15px 7% 0}
+ .hero h1{font-size:clamp(52px,12vw,70px)}
+ .hero-points{gap:12px 18px}
+ .search-panel{bottom:-135px;width:90%;padding:18px}
+ .trust-strip{padding-top:170px}
+ .enquiry-band{padding:58px 6%}
+ .travel-enquiry-form{padding:19px}
+}
+@media(max-width:600px){
+ .hero{padding-bottom:245px}
+ .hero-actions{align-items:stretch}
+ .hero-primary,.hero-secondary{flex:1}
+ .search-panel{bottom:-165px}
+ .trust-strip{padding-top:200px}
+ [aria-labelledby="travel-style-heading"] a img{height:170px!important}
+ [aria-labelledby="experiences-home-heading"] a img{height:160px!important}
+ [aria-labelledby="transport-home-heading"] a img{height:135px!important}
+ .enquiry-form-heading{align-items:flex-start;flex-direction:column}
+}
