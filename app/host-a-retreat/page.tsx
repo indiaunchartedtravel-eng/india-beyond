@@ -37,9 +37,9 @@ export default function HostARetreatPage() {
   }
 
   const cards = [
-    { title: "Yoga retreats", body: "Bring your students or community together for a dedicated yoga holiday. Tell us your preferred style, daily schedule and practice-space needs.", image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=85" },
-    { title: "Meditation & mindfulness", body: "Plan a quieter group gathering with time for meditation, reflection and a programme led by your own facilitator.", image: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85" },
-    { title: "Movement & wellbeing", body: "Discuss retreats centred on movement, breathwork, fitness, holistic wellbeing or a combination of practices.", image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=85" }
+    { title: "Yoga retreats", body: "Bring your students or community together for a dedicated yoga holiday. Tell us your preferred style, daily schedule and practice-space needs.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Yoga%20Teacher%20Training%20in%20India.jpg?width=900" },
+    { title: "Meditation & mindfulness", body: "Plan a quieter group gathering with time for meditation, reflection and a programme led by your own facilitator.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Ganga%20at%20Rishikesh.jpg?width=900" },
+    { title: "Movement & wellbeing", body: "Discuss retreats centred on movement, breathwork, fitness, holistic wellbeing or a combination of practices.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Yoga%20Teacher%20Training%20in%20India.jpg?width=900" }
   ];
 
   return <SiteChrome><main style={{ background: "#fbfaf7", color: "#203a32" }}>
@@ -54,7 +54,7 @@ export default function HostARetreatPage() {
       ]
     }) }} />
 
-    <section style={{ minHeight: 550, display: "flex", alignItems: "center", padding: "76px 7%", color: "#fff", background: "linear-gradient(90deg,rgba(13,35,29,.9),rgba(13,35,29,.5) 65%,rgba(13,35,29,.15)),url('https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=2000&q=88') center/cover" }}>
+    <section style={{ minHeight: 550, display: "flex", alignItems: "center", padding: "76px 7%", color: "#fff", background: "linear-gradient(90deg,rgba(13,35,29,.9),rgba(13,35,29,.5) 65%,rgba(13,35,29,.15)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Goa%20beaches.jpg?width=2000') center/cover" }}>
       <div style={{ maxWidth: 790, margin: "0 auto", width: "100%" }}>
         <div style={{ color: "#e8cda2", letterSpacing: 2.3, fontSize: 11, fontWeight: 700 }}>HOST YOUR RETREAT · DESTINATIONS ACROSS INDIA</div>
         <h1 style={{ fontFamily: "Georgia,serif", fontWeight: 500, fontSize: "clamp(44px,6vw,72px)", lineHeight: 1.06, margin: "22px 0 18px", maxWidth: 740 }}>Host your retreat in India.</h1>
@@ -98,7 +98,7 @@ export default function HostARetreatPage() {
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: 24 }}>
         <article style={{ background: "#fff", border: "1px solid #e9e6df", borderRadius: 9, overflow: "hidden" }}>
-          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=85" alt="Wellness retreat setting at Alpa Viram Retreat in Goa" loading="lazy" style={{ width: "100%", height: 245, objectFit: "cover", display: "block" }}/>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ayurveda%20kerala%20healthcare.jpg?width=1200" alt="Wellness retreat setting at Alpa Viram Retreat in Goa" loading="lazy" style={{ width: "100%", height: 245, objectFit: "cover", display: "block" }}/>
           <div style={{ padding: 25 }}>
             <div style={{ color: "#b18b58", letterSpacing: 1.6, fontSize: 10, fontWeight: 700 }}>MANDREM · NORTH GOA</div>
             <h3 style={{ fontFamily: "Georgia,serif", fontSize: 28, fontWeight: 500, margin: "12px 0" }}>Alpa Viram Retreat</h3>
@@ -108,7 +108,7 @@ export default function HostARetreatPage() {
           </div>
         </article>
         <article style={{ background: "#fff", border: "1px solid #e9e6df", borderRadius: 9, overflow: "hidden" }}>
-          <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85" alt="Coastal retreat atmosphere at Nalanda Retreat in Goa" loading="lazy" style={{ width: "100%", height: 245, objectFit: "cover", display: "block" }}/>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Goa%20beaches.jpg?width=1200" alt="Coastal retreat atmosphere at Nalanda Retreat in Goa" loading="lazy" style={{ width: "100%", height: 245, objectFit: "cover", display: "block" }}/>
           <div style={{ padding: 25 }}>
             <div style={{ color: "#b18b58", letterSpacing: 1.6, fontSize: 10, fontWeight: 700 }}>MANDREM · NORTH GOA</div>
             <h3 style={{ fontFamily: "Georgia,serif", fontSize: 28, fontWeight: 500, margin: "12px 0" }}>Nalanda Retreat</h3>
@@ -181,11 +181,11 @@ export default function HostARetreatPage() {
       <div style={{ maxWidth: 760, marginBottom: 30 }}><div style={{ color: "#b18b58", letterSpacing: 2, fontSize: 11, fontWeight: 700 }}>EXPLORE INDIA</div><h2 style={{ fontFamily: "Georgia,serif", fontSize: "clamp(32px,4vw,44px)", fontWeight: 500, margin: "13px 0" }}>Choose a destination for your retreat</h2><p style={{ color: "#66766e", lineHeight: 1.8 }}>Explore the character of each region and tell us where you would like to host your group. Venue options are researched and confirmed based on your requirements.</p></div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(210px,1fr))", gap: 16 }}>
         {[
-          ["Goa","Coastal yoga and wellness retreats","/host-a-retreat/goa","https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=85"],
-          ["Rishikesh","Yoga, meditation and spiritual journeys","/host-a-retreat/rishikesh","https://images.unsplash.com/photo-1609948543911-6f4f2f7f6c3d?auto=format&fit=crop&w=800&q=85"],
-          ["Kerala","Ayurveda and nature-based wellbeing","/host-a-retreat/kerala","https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=85"],
-          ["Rajasthan","Heritage and cultural retreats","/host-a-retreat/rajasthan","https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=800&q=85"],
-          ["Himachal Pradesh","Mountain and nature retreats","/host-a-retreat/himachal-pradesh","https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=85"]
+          ["Goa","Coastal yoga and wellness retreats","/host-a-retreat/goa","https://commons.wikimedia.org/wiki/Special:FilePath/Goa%20beaches.jpg?width=800"],
+          ["Rishikesh","Yoga, meditation and spiritual journeys","/host-a-retreat/rishikesh","https://commons.wikimedia.org/wiki/Special:FilePath/Ganga%20at%20Rishikesh.jpg?width=800"],
+          ["Kerala","Ayurveda and nature-based wellbeing","/host-a-retreat/kerala","https://commons.wikimedia.org/wiki/Special:FilePath/Kerala%20backwaters%20houseboat.jpg?width=800"],
+          ["Rajasthan","Heritage and cultural retreats","/host-a-retreat/rajasthan","https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal.%20Jaipur.jpg?width=800"],
+          ["Himachal Pradesh","Mountain and nature retreats","/host-a-retreat/himachal-pradesh","https://commons.wikimedia.org/wiki/Special:FilePath/Himachal%20Pradesh%20mountains.jpg?width=800"]
         ].map(([name,description,href,image])=><Link key={name} href={href} style={{background:"#fff",border:"1px solid #e9e6df",borderRadius:8,overflow:"hidden",textDecoration:"none",color:"#203a32"}}><img src={image} alt={name+" retreat destination in India"} loading="lazy" style={{width:"100%",height:160,objectFit:"cover",display:"block"}}/><div style={{padding:18}}><h3 style={{fontFamily:"Georgia,serif",fontSize:23,fontWeight:500,margin:"0 0 7px"}}>{name}</h3><p style={{fontSize:13,color:"#66766e",lineHeight:1.6,margin:0}}>{description}</p><b style={{display:"block",fontSize:12,marginTop:13}}>Explore destination →</b></div></Link>)}
       </div>
     </section>
