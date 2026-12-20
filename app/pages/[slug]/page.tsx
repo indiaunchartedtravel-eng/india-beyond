@@ -91,7 +91,7 @@ export default async function CmsPublicPage({ params }: { params: Promise<{ slug
     <SiteChrome>
       <main style={{ maxWidth: 1040, margin: "0 auto", padding: "clamp(32px, 7vw, 76px) 22px 90px", color: "#20352d" }}>
         <article>
-          <div className="editorial-photo-band editorial-photo-band-short" role="img" aria-label="India Uncharted travel photography" style={{ backgroundImage: "linear-gradient(90deg,rgba(18,35,29,.12),rgba(18,35,29,.02)),url('https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1800&q=85')" }} />
+          <div className="editorial-photo-band editorial-photo-band-short" role="img" aria-label="India Uncharted travel photography" style={{ backgroundImage: "linear-gradient(90deg,rgba(18,35,29,.12),rgba(18,35,29,.02)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal.%20Jaipur.jpg?width=1800')" }} />
           <span style={{ color: "#8a6a3e", fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase" }}>INDIA UNCHARTED</span>
           <h1 style={{ fontFamily: "Playfair Display, Georgia, serif", fontWeight: 500, fontSize: "clamp(34px, 6vw, 58px)", lineHeight: 1.08, margin: "18px 0" }}>{page.title}</h1>
           {page.excerpt ? <p style={{ fontSize: 19, lineHeight: 1.7, color: "#617168", marginBottom: 34 }}>{page.excerpt}</p> : null}
