@@ -35,6 +35,17 @@ const credits = [
   ["Darjeeling Tea Gardens", "Royroydeb", "https://commons.wikimedia.org/wiki/File:DarjeelingTeaGardens.jpg"],
   ["Khajuraho temples", "See original file page for author", "https://commons.wikimedia.org/wiki/File:Khajuraho_temples.jpg"],
   ["Konark Sun Temple, Odisha", "C Ajay Karthikeyan", "https://commons.wikimedia.org/wiki/File:Konark_Sun_Temple_in_Odisha.jpg"],
+  ["Blue City panorama, Jodhpur", "Ishadave2204", "https://commons.wikimedia.org/wiki/File:The_city_of_blue_-_Jodhpur.jpg"],
+  ["Jaisalmer Fort", "Ritwik Mohapatra", "https://commons.wikimedia.org/wiki/File:Jaisalmer_Fort_-_Rajasthan.jpg"],
+  ["Hawa Mahal, Jaipur", "See original file page for author", "https://commons.wikimedia.org/wiki/File:Hawa_Mahal,_Jaipur,_Rajasthan.JPG"],
+  ["City Palace over Lake Pichola, Udaipur", "See original file page for author", "https://commons.wikimedia.org/wiki/File:Lake_view_of_City_Palace_(Udaipur),_Rajasthan,_India_ni20-25.jpg"],
+  ["Taj Mahal, Agra", "Rohit Sharma", "https://commons.wikimedia.org/wiki/File:View_of_Taj_Mahal,_Agra.jpg"],
+  ["Humayun's Tomb, Delhi", "Kavaljeet Singh", "https://commons.wikimedia.org/wiki/File:Humayun's_Tomb_in_Delhi,_India.jpg"],
+  ["Pushkar Lake Ghats", "Vyacheslav Argenberg", "https://commons.wikimedia.org/wiki/File:Pushkar,_India,_Pushkar_Lake_Ghats.jpg"],
+  ["Indian food thali", "Nishant113", "https://commons.wikimedia.org/wiki/File:Indian_food_thali.jpg"],
+  ["Bagru hand-block printing tool", "See original file page for author", "https://commons.wikimedia.org/wiki/File:Hand-carved_teak_wood_printing_block_used_in_Bagru_Rajasthan.jpg"],
+  ["Yoga teacher training in Goa", "Pinkpanther0", "https://commons.wikimedia.org/wiki/File:Yoga_Teacher_Training_in_India.jpg"],
+  ["Ayurveda healthcare in Kerala", "Anandaveda", "https://commons.wikimedia.org/wiki/File:Ayurveda_kerala_healthcare.jpg"],
 ];
 
 export default function PhotoCreditsPage() {
