@@ -73,6 +73,56 @@ const seeds: Seed[] = [
   {city:"Pushkar",slug:"pushkar-rajasthani-craft-workshop",title:"Rajasthani Craft & Textile Workshop",category:"Art, Craft & Workshops",duration:"Approx. 1.5–2 hours",summary:"Spend time with a local craft practitioner to learn about selected Rajasthani textile, jewellery or decorative traditions through a demonstration or hands-on session.",highlights:["Meet a local artisan or craft host","See materials, tools and techniques up close","Request a short hands-on activity where offered"],note:"Craft, artisan, materials, language, workshop format and price are confirmed before booking. Any purchase is optional."},
 ];
 
+const experienceImages: Record<string,string> = {
+  "mehrangarh-fort-guided-visit": "Inside Mehrangarh Fort.jpg",
+  "blue-city-heritage-walk": "The city of blue - Jodhpur.jpg",
+  "jodhpur-stepwell-clock-tower-walk": "Toorji Ka Jhalra.jpg",
+  "bishnoi-village-jeep-safari": "TharDesert.jpg",
+  "mandore-gardens-heritage-visit": "Jodhpur Mandore Gardens.jpg",
+  "jodhpur-marwari-food-trail": "Indian food thali.jpg",
+  "jaisalmer-fort-living-heritage-walk": "Jaisalmer Fort - Rajasthan.jpg",
+  "jaisalmer-havelis-architecture-tour": "Patwon ki Haveli Jaisalmer.jpg",
+  "thar-desert-sunset-experience": "Sam Sand dunes.jpg",
+  "jaisalmer-camel-desert-ride": "Sam Sand dunes.jpg",
+  "kuldhara-desert-heritage-excursion": "TharDesert.jpg",
+  "gadisar-lake-heritage-boat-visit": "Gadisar Lake Jaisalmer.jpg",
+  "amber-fort-guided-exploration": "Amber fort ,Jaipur.jpg",
+  "jaipur-pink-city-walking-tour": "Hawa Mahal. Jaipur.jpg",
+  "jaipur-block-printing-workshop": "Hand-carved teak wood printing block used in Bagru Rajasthan.jpg",
+  "jaipur-street-food-tasting-walk": "Indian food thali.jpg",
+  "jaipur-nahargarh-viewpoints": "Nahargarh Fort.jpg",
+  "udaipur-city-palace-heritage-tour": "City palace (Udaipur).jpg",
+  "udaipur-lake-pichola-boat-ride": "Lake view of City Palace (Udaipur), Rajasthan, India -2.jpg",
+  "udaipur-old-city-lanes-walk": "Jagdish Temple -Udaipur -Rajasthan -DSC 0001.jpg",
+  "udaipur-rajasthani-cooking-class": "Indian food thali.jpg",
+  "sajjangarh-monsoon-palace-view": "Monsoon Palace, Udaipur.jpg",
+  "taj-mahal-guided-visit": "View of Taj Mahal, Agra.jpg",
+  "agra-fort-heritage-tour": "Agra Fort India 08.jpg",
+  "mehtab-bagh-taj-view": "Taj Mahal in Agra,India.jpg",
+  "agra-marble-inlay-craft-workshop": "Agra Fort (6).jpg",
+  "agra-mughlai-food-walk": "Indian food thali.jpg",
+  "fatehpur-sikri-day-excursion": "Fatehpur Sikri Agra India.jpg",
+  "old-delhi-heritage-walk": "Chandni Chowk, Old Delhi.JPG",
+  "delhi-street-food-walk": "Indian food thali.jpg",
+  "humayuns-tomb-heritage-visit": "Humayun's Tomb in Delhi, India.jpg",
+  "qutub-minar-heritage-experience": "Qutub Minar.jpg",
+  "lodhi-garden-morning-walk": "LODHI GARDENS.jpg",
+  "delhi-craft-and-design-trail": "Hand-carved teak wood printing block used in Bagru Rajasthan.jpg",
+  "pushkar-lake-ghat-walk": "Pushkar Lake in Rajasthan.jpg",
+  "brahma-temple-pushkar-visit": "Pushkar Brahma Temple, at Pushkar in Rajasthan 01.jpg",
+  "savitri-temple-ropeway-view": "Savitri mata mandir pushkar rajasthan.jpg",
+  "pushkar-camel-farm-rural-experience": "Sam Sand dunes.jpg",
+  "pushkar-rose-farm-and-fields": "TharDesert.jpg",
+  "pushkar-rajasthani-craft-workshop": "Hand-carved teak wood printing block used in Bagru Rajasthan.jpg",
+};
+
+function experienceImage(slug: string): string {
+  const file = experienceImages[slug];
+  return file
+    ? "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=1400"
+    : cityImages[slug] || cityImages.Jodhpur;
+}
+
 function makeExperience(seed: Seed): Experience {
   const city = seed.city;
   const slug = seed.slug;
@@ -82,7 +132,7 @@ function makeExperience(seed: Seed): Experience {
     keywords: [seed.title.toLowerCase(), seed.city.toLowerCase() + " experiences", "things to do in " + seed.city.toLowerCase(), seed.city.toLowerCase() + " local tour"],
     seoTitle: seed.title + " in " + city + " | India Uncharted",
     seoDescription: seed.summary + " Enquire with India Uncharted for dates, local arrangements and a confirmed quote.",
-    image: cityImages[city],
+    image: experienceImage(slug),
     highlights: seed.highlights,
     includes: ["The final quote will list the confirmed host or guide, activity, transport, entry tickets, refreshments and any other inclusions. Items are not assumed unless written in the quote."],
     notes: [seed.note, "This is an enquiry-led experience. Provider, operating conditions, availability and final price are confirmed for your date before any booking is accepted."]
