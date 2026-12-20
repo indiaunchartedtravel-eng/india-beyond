@@ -34,8 +34,8 @@ const jodhpurPlaceImages: Record<string, { image: string; alt: string }> = {
 const destinationImageFor = (slug: string) => travelPhotoForRegion(slug);
 const serviceImageFor = (title: string, slug: string) => {
   const value = title.toLowerCase();
-  if (value.includes("wellness") || value.includes("yoga") || value.includes("ayurveda") || value.includes("retreat")) return "https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=1000&q=85";
-  if (value.includes("transport") || value.includes("transfer") || value.includes("taxi")) return "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85";
+  if (value.includes("wellness") || value.includes("yoga") || value.includes("ayurveda") || value.includes("retreat")) return travelPhotoSources.yogaGoa.url;
+  if (value.includes("transport") || value.includes("transfer") || value.includes("taxi")) return travelPhotoSources.indiaTaxi.url;
   return destinationImageFor(slug);
 };
 
