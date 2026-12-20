@@ -17,18 +17,18 @@ export const metadata: Metadata = {
     siteName: 'India Uncharted',
     type: 'website',
     locale: 'en_IN',
-    images: [{ url: 'https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=85', width: 1200, height: 630, alt: 'Rajasthan heritage landscape in India' }]
+    images: [{ url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal%2C%20Jaipur%2C%20Rajasthan.JPG?width=1400?auto=format&fit=crop&w=1200&q=85', width: 1200, height: 630, alt: 'Rajasthan heritage landscape in India' }]
   },
   twitter: {
     card: 'summary_large_image',
     title: pageTitle,
     description: pageDescription,
-    images: ['https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=85']
+    images: ['https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal%2C%20Jaipur%2C%20Rajasthan.JPG?width=1400?auto=format&fit=crop&w=1200&q=85']
   },
   robots: { index: true, follow: true }
 };
 
 export default function Home() {
-  preload('https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1600&q=78', { as: 'image', fetchPriority: 'high' });
+  preload('https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal%2C%20Jaipur%2C%20Rajasthan.JPG?width=1400?auto=format&fit=crop&w=1600&q=78', { as: 'image', fetchPriority: 'high' });
   return <HomePageClient />;
 }
