@@ -8,19 +8,19 @@ import { travelPhotoSources, travelPhotoForRegion } from "../../../lib/visual-as
 const site = "https://indiauncharted.com";
 
 const rajasthanPhotoStory = [
-  { name: "Jaipur", caption: "Palaces, forts & the Pink City", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal.%20Jaipur.jpg?width=1400", href: "/destinations/jaipur" },
-  { name: "Jodhpur", caption: "The Blue City beneath Mehrangarh", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Mehrangarh%20Fort%20-%20Jodhpur.jpg?width=1400", href: "/destinations/jodhpur" },
-  { name: "Jaisalmer", caption: "Golden sandstone & the Thar", image: "https://commons.wikimedia.org/wiki/Special:FilePath/TharDesert.jpg?width=1400", href: "/destinations/jaisalmer" },
-  { name: "Udaipur", caption: "Lakeside palaces & old lanes", image: "https://commons.wikimedia.org/wiki/Special:FilePath/City%20palace%20(Udaipur).jpg?width=1400", href: "/destinations/udaipur" },
+  { name: "Jaipur", caption: "Palaces, forts & the Pink City", image: travelPhotoSources.jaipur.url, href: "/destinations/jaipur" },
+  { name: "Jodhpur", caption: "The Blue City beneath Mehrangarh", image: travelPhotoSources.jodhpur.url, href: "/destinations/jodhpur" },
+  { name: "Jaisalmer", caption: "Golden sandstone & the Thar", image: travelPhotoSources.jaisalmer.url, href: "/destinations/jaisalmer" },
+  { name: "Udaipur", caption: "Lakeside palaces & old lanes", image: travelPhotoSources.udaipur.url, href: "/destinations/udaipur" },
   { name: "Ranthambore", caption: "A wild Rajasthan extension", image: "https://commons.wikimedia.org/wiki/Special:FilePath/A%20tiger%20at%20Ranthambore%20National%20Park.jpg?width=1400", href: "/tours/ranthambore-wildlife-escape" },
 ];
 const tourImages: Record<string, string> = {
-  "royal-rajasthan-discovery": "https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal.%20Jaipur.jpg?width=1400",
-  "jaisalmer-desert-discovery-3-days": "https://commons.wikimedia.org/wiki/Special:FilePath/TharDesert.jpg?width=1400",
-  "rajasthan-wildlife-trail-6-days": "https://commons.wikimedia.org/wiki/Special:FilePath/A%20tiger%20at%20Ranthambore%20National%20Park.jpg?width=1400",
-  "ranthambore-wildlife-escape": "https://commons.wikimedia.org/wiki/Special:FilePath/A%20tiger%20at%20Ranthambore%20National%20Park.jpg?width=1400",
-  "golden-triangle-wildlife-tour-8-days": "https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal.%20Jaipur.jpg?width=1400",
-  "golden-triangle-tour": "https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal.%20Jaipur.jpg?width=1400",
+  "royal-rajasthan-discovery": travelPhotoSources.jaipur.url,
+  "jaisalmer-desert-discovery-3-days": travelPhotoSources.thar.url,
+  "rajasthan-wildlife-trail-6-days": travelPhotoSources.ranthambore.url,
+  "ranthambore-wildlife-escape": travelPhotoSources.ranthambore.url,
+  "golden-triangle-wildlife-tour-8-days": travelPhotoSources.agra.url,
+  "golden-triangle-tour": travelPhotoSources.agra.url,
 };
 
 const jodhpurPlaceImages: Record<string, { image: string; alt: string }> = {
