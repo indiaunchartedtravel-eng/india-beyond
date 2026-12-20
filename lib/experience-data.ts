@@ -105,7 +105,7 @@ const experienceImages: Record<string,string> = {
   "old-delhi-heritage-walk": "Chandni Chowk, Old Delhi.JPG",
   "delhi-street-food-walk": "Indian food thali.jpg",
   "humayuns-tomb-heritage-visit": "Humayun's Tomb in Delhi, India.jpg",
-  "qutub-minar-heritage-experience": "Qutub Minar.jpg",
+  "qutub-minar-heritage-experience": "QUTUB MINAR DELHI INDIA.jpg",
   "lodhi-garden-morning-walk": "LODHI GARDENS.jpg",
   "delhi-craft-and-design-trail": "Hand-carved teak wood printing block used in Bagru Rajasthan.jpg",
   "pushkar-lake-ghat-walk": "Pushkar Lake in Rajasthan.jpg",
@@ -116,11 +116,11 @@ const experienceImages: Record<string,string> = {
   "pushkar-rajasthani-craft-workshop": "Hand-carved teak wood printing block used in Bagru Rajasthan.jpg",
 };
 
-function experienceImage(slug: string): string {
+function experienceImage(slug: string, city: string): string {
   const file = experienceImages[slug];
   return file
     ? "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=1400"
-    : cityImages[slug] || cityImages.Jodhpur;
+    : cityImages[city];
 }
 
 function makeExperience(seed: Seed): Experience {
@@ -132,7 +132,7 @@ function makeExperience(seed: Seed): Experience {
     keywords: [seed.title.toLowerCase(), seed.city.toLowerCase() + " experiences", "things to do in " + seed.city.toLowerCase(), seed.city.toLowerCase() + " local tour"],
     seoTitle: seed.title + " in " + city + " | India Uncharted",
     seoDescription: seed.summary + " Enquire with India Uncharted for dates, local arrangements and a confirmed quote.",
-    image: experienceImage(slug),
+    image: experienceImage(slug, city),
     highlights: seed.highlights,
     includes: ["The final quote will list the confirmed host or guide, activity, transport, entry tickets, refreshments and any other inclusions. Items are not assumed unless written in the quote."],
     notes: [seed.note, "This is an enquiry-led experience. Provider, operating conditions, availability and final price are confirmed for your date before any booking is accepted."]
