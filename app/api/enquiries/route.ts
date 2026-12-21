@@ -229,7 +229,7 @@ export async function POST(request: Request) {
       ...Object.entries(enquiry)
         .filter(([, value]) => value)
         .map(([key, value]) => "<b>" + escapeHtml(key.replaceAll("_", " ")) + ":</b> " + escapeHtml(value)),
-    ].join("\\n");
+    ].join("\n");
     try {
       const telegramResponse = await fetch("https://api.telegram.org/bot" + telegramToken + "/sendMessage", {
         method: "POST",
