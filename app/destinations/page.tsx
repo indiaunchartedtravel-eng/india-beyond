@@ -21,7 +21,7 @@ export default function DestinationsDirectoryPage() {
       <h1>Every region of India has a story. Find yours.</h1>
       <p>Discover India from the desert cities of Rajasthan to Kerala’s backwaters, Goa’s coast, Himalayan valleys, North-East landscapes, historic cities and island escapes. Build a journey around the places and experiences that matter to you.</p>
       <div className="editorial-hero-meta"><span><MapPin size={14}/> {destinations.length} destination guides</span><span><Compass size={14}/> Destinations across India</span><span>Private trip enquiries</span></div>
-      <Link className="search-btn editorial-cta" href="/#enquiry">Plan a trip around my interests <ArrowRight size={16}/></Link>
+      <Link className="search-btn editorial-cta" href="/plan-your-trip">Plan a trip around my interests <ArrowRight size={16}/></Link>
     </header>
     <section className="destination-directory-intro">
       <div><span className="eyebrow dark">EXPLORE THE COUNTRY</span><h2>Where would you like to go?</h2></div>
@@ -43,7 +43,7 @@ export default function DestinationsDirectoryPage() {
     </section>
     <section className="destination-directory-cta">
       <div><span className="eyebrow">NOT SURE WHERE TO START?</span><h2>Tell us what you want from your India trip.</h2><p>Share your dates, interests, group size and preferred pace. We can suggest a practical route that may combine several regions.</p></div>
-      <Link className="search-btn" href="/#enquiry">Plan a tailor-made India journey <ArrowRight size={16}/></Link>
+      <Link className="search-btn" href="/plan-your-trip">Plan a tailor-made India journey <ArrowRight size={16}/></Link>
     </section>
   </main></SiteChrome>;
 }
