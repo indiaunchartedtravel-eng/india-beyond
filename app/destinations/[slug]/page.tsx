@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: { absolute: d.slug === "jodhpur" ? "Jodhpur Travel Guide: Forts, Blue City & Local Experiences | India Uncharted" : `${d.name} Tours & Travel Guide | India Uncharted` },
     description: d.slug === "jodhpur" ? "Explore Jodhpur with Mehrangarh Fort, Jaswant Thada, blue city lanes and Sardar Market. Plan a private Jodhpur and Rajasthan journey with India Uncharted." : `${d.name} travel guide: ${d.intro} Explore ${d.highlights.slice(0, 2).join(" and ")} with India Uncharted.`.slice(0, 160),
-    alternates: { canonical: `${site}/destinations/${d.slug}` },
+    alternates: { canonical: `${site}/destinations/${d.slug}`, ...(["jaipur", "jodhpur", "jaisalmer", "udaipur"].includes(d.slug) ? { languages: { en: `${site}/destinations/${d.slug}`, fr: `${site}/fr/${d.slug}` } } : {}) },
     openGraph: {
       title: d.slug === "jodhpur" ? "Jodhpur Travel Guide: Mehrangarh Fort, Blue City & More" : `${d.name} Travel Guide | India Uncharted`,
       description: d.slug === "jodhpur" ? "Explore Mehrangarh Fort, Jaswant Thada, Jodhpur’s blue lanes, Sardar Market and Mandore Gardens. Discover local experiences and plan a private Rajasthan journey." : d.intro,
