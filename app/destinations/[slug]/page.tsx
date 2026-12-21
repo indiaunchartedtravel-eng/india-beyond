@@ -5,6 +5,7 @@ import { destinations, destinationBusinessInsights, tours } from "../../../lib/t
 
 import SiteChrome from "../../components/SiteChrome";
 import { travelPhotoSources, travelPhotoForRegion } from "../../../lib/visual-assets";
+import { cmsPlainText, getPublishedCmsPage, getPublishedCmsPages } from "../../../lib/public-cms";
 const site = "https://indiauncharted.com";
 
 const rajasthanPhotoStory = [
@@ -40,10 +41,12 @@ const serviceImageFor = (title: string, slug: string) => {
 };
 
 
-export function generateStaticParams() { return destinations.map((d) => ({ slug: d.slug })); }
+export async function generateStaticParams() { const cms = await getPublishedCmsPages("destination"); return [...destinations.map((d) => ({ slug: d.slug })), ...cms.filter((page) => !destinations.some((d) => d.slug === page.slug)).map((page) => ({ slug: page.slug }))]; }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const d = destinations.find((item) => item.slug === slug);
+  const cmsPage = d ? null : await getPublishedCmsPage("destination", slug);
+  if (!d && cmsPage) return { title: cmsPage.seo_title || cmsPage.title, description: cmsPage.seo_description || cmsPage.excerpt || undefined, alternates: { canonical: site + "/destinations/" + slug }, openGraph: { title: cmsPage.seo_title || cmsPage.title, description: cmsPage.seo_description || cmsPage.excerpt || "", url: site + "/destinations/" + slug, type: "article" } };
   if (!d) return {};
   return {
     title: { absolute: d.slug === "jodhpur" ? "Jodhpur Travel Guide: Forts, Blue City & Local Experiences | India Uncharted" : `${d.name} Tours & Travel Guide | India Uncharted` },
@@ -62,6 +65,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function DestinationPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const d = destinations.find((item) => item.slug === slug);
+  const cmsPage = d ? null : await getPublishedCmsPage("destination", slug);
+  if (!d && cmsPage) {
+    const paragraphs = cmsPlainText(cmsPage.content).split(/\\n\\s*\\n/).filter(Boolean);
+    return <SiteChrome><main className="editorial-page"><nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/destinations">Destinations</Link><span>/</span><span>{cmsPage.title}</span></nav><header className="editorial-hero"><div className="eyebrow">INDIA UNCHARTED · DESTINATION GUIDE</div><h1>{cmsPage.title}</h1><p>{cmsPage.excerpt}</p></header><section className="destination-directory-intro"><div><span className="eyebrow dark">EXPLORE THE DESTINATION</span><h2>Plan your visit</h2></div><div>{paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div></section><section className="destination-directory-cta"><div><h2>Plan a journey with India Uncharted</h2><p>Tell us your dates, interests and preferred pace.</p></div><Link className="search-btn" href="/plan-your-trip">Plan your trip</Link></section></main></SiteChrome>;
+  }
   if (!d) notFound();
   const relatedTourSlugs: Record<string, string[]> = {
     rajasthan: ["royal-rajasthan-discovery","jaisalmer-desert-discovery-3-days","rajasthan-wildlife-trail-6-days","ranthambore-wildlife-escape","golden-triangle-wildlife-tour-8-days","golden-triangle-tour"],
