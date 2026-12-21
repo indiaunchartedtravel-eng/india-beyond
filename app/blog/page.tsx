@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Clock3 } from 'lucide-react';
 import { blogPosts } from './blog-data';
+import { getPublishedCmsPages } from '../../lib/public-cms';
 
 export const metadata: Metadata = {
   title: 'India Travel Blog & Holiday Guides',
@@ -15,8 +16,10 @@ export const metadata: Metadata = {
   }
 };
 
-export default function BlogIndex() {
-  const featured = blogPosts.slice(0, 3);
+export default async function BlogIndex() {
+  const cmsArticles = await getPublishedCmsPages('blog_article');
+  const cmsPosts = cmsArticles.map((page) => ({ slug: page.slug, title: page.title, excerpt: page.excerpt || '', category: 'India Uncharted', image: blogPosts[0]?.image || '', readTime: 'Read article', published: page.updated_at || '' }));
+  const posts = [...cmsPosts, ...blogPosts.filter((post) => !cmsArticles.some((page) => page.slug === post.slug))];
   return (
     <main className="blog-page">
       <div className="blog-topbar"><Link href="/">← India Uncharted</Link><span>TRAVEL DIFFERENTLY</span></div>
@@ -26,9 +29,9 @@ export default function BlogIndex() {
         <p>Thoughtful destination guides, practical planning advice and inspiration for discovering India at your own pace.</p>
       </header>
       <section className="blog-listing">
-        <div className="blog-listing-heading"><div><span className="eyebrow dark">TRAVEL STORIES & PRACTICAL GUIDES</span><h2>Explore the journal</h2></div><span>{blogPosts.length} guides</span></div>
+        <div className="blog-listing-heading"><div><span className="eyebrow dark">TRAVEL STORIES & PRACTICAL GUIDES</span><h2>Explore the journal</h2></div><span>{posts.length} guides</span></div>
         <div className="blog-grid">
-          {blogPosts.map((post, index) => (
+          {posts.map((post, index) => (
             <article className={index === 0 ? 'blog-card blog-card-featured' : 'blog-card'} key={post.slug}>
               <Link className="blog-card-image" href={`/blog/${post.slug}`} style={{ backgroundImage: `url('${post.image}')` }} aria-label={`Read ${post.title}`} />
               <div className="blog-card-copy">
