@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Clock3 } from 'lucide-react';
 import { blogPosts, getBlogPost } from '../blog-data';
+import { cmsPlainText, getPublishedCmsPage } from '../../../lib/public-cms';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -13,7 +14,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getBlogPost(slug);
-  if (!post) return { title: 'Article not found' };
+  const cmsPage = await getPublishedCmsPage('blog_article', slug);
+  if (!post && !cmsPage) return { title: 'Article not found' };
+  if (!post && cmsPage) return { title: cmsPage.seo_title || cmsPage.title, description: cmsPage.seo_description || cmsPage.excerpt || undefined, alternates: { canonical: '/blog/' + cmsPage.slug }, openGraph: { title: cmsPage.seo_title || cmsPage.title, description: cmsPage.seo_description || cmsPage.excerpt || '', type: 'article', url: 'https://indiauncharted.com/blog/' + cmsPage.slug } };
   return {
     title: post.title,
     description: post.excerpt,
@@ -32,7 +35,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogArticle({ params }: Props) {
   const { slug } = await params;
   const post = getBlogPost(slug);
-  if (!post) notFound();
+  const cmsPage = await getPublishedCmsPage('blog_article', slug);
+  if (!post && !cmsPage) notFound();
+  if (!post && cmsPage) {
+    const articleText = cmsPlainText(cmsPage.content);
+    const paragraphs = articleText.split(/\n\s*\n/).filter(Boolean);
+    return <main className="blog-article-page"><div className="blog-topbar"><Link href="/">← India Uncharted</Link><Link href="/blog">THE JOURNAL</Link></div><header className="article-hero"><div className="article-hero-inner"><span className="blog-category">India Uncharted</span><h1>{cmsPage.title}</h1><p>{cmsPage.excerpt}</p><div className="article-meta"><span>India Uncharted Editorial</span></div></div></header><div className="article-layout"><article className="article-content">{paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}<Link className="article-back" href="/blog">← Back to all travel guides</Link></article></div><footer className="blog-footer"><Link href="/">India Uncharted</Link><Link href="/blog">More travel guides</Link></footer></main>;
+  }
   const related = [...blogPosts.filter((item) => item.slug !== post.slug && item.category === post.category), ...blogPosts.filter((item) => item.slug !== post.slug && item.category !== post.category)].slice(0, 4);
   const articleUrl = `https://indiauncharted.com/blog/${post.slug}`;
   const breadcrumbSchema = {
