@@ -26,8 +26,8 @@ async function getPublishedCmsPages(): Promise<CmsPage[]> {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const cmsPages = await getPublishedCmsPages();
   return [
-    { url: site, changeFrequency: 'weekly', priority: 1 },
-    { url: site + '/tours', changeFrequency: 'weekly', priority: 0.95 },
+    { url: site, changeFrequency: 'weekly', priority: 1, alternates: { languages: { en: site + '/', fr: site + '/fr/' } } },
+    { url: site + '/tours', changeFrequency: 'weekly', priority: 0.95, alternates: { languages: { en: site + '/tours', fr: site + '/fr/circuits' } } },
     { url: site + '/destinations', changeFrequency: 'weekly', priority: 0.95 },
     { url: site + '/about', changeFrequency: 'monthly', priority: 0.6 },
     { url: site + '/why-india-uncharted', changeFrequency: 'monthly', priority: 0.6 },
@@ -69,7 +69,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...destinations.map((destination) => ({ url: site + '/destinations/' + destination.slug, changeFrequency: 'monthly' as const, priority: 0.8 })),
     ...tours.map((tour) => ({ url: site + '/tours/' + tour.slug, changeFrequency: 'monthly' as const, priority: 0.9 })),
     ...experiences.map((experience) => ({ url: site + '/experiences/' + experience.slug, changeFrequency: 'monthly' as const, priority: 0.8 })),
-    { url: site + '/group-departures', changeFrequency: 'monthly', priority: 0.9 },
+    { url: site + '/group-departures', changeFrequency: 'monthly', priority: 0.9, alternates: { languages: { en: site + '/group-departures', fr: site + '/fr/circuits-en-groupe' } } },
     { url: site + '/experiences', changeFrequency: 'monthly', priority: 0.9 },
     { url: site + '/sightseeing', changeFrequency: 'monthly', priority: 0.9 },
     { url: site + '/transfers', changeFrequency: 'monthly', priority: 0.85 },
@@ -94,5 +94,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
+    { url: site + '/fr/', changeFrequency: 'weekly', priority: 0.95 },
+    { url: site + '/fr/circuits', changeFrequency: 'weekly', priority: 0.9 },
+    { url: site + '/fr/circuits-en-groupe', changeFrequency: 'monthly', priority: 0.95 },
+    { url: site + '/fr/circuit-rajasthan', changeFrequency: 'monthly', priority: 0.95 },
+    { url: site + '/fr/circuit-rajasthan-10-jours', changeFrequency: 'monthly', priority: 0.85 },
+    { url: site + '/fr/destinations', changeFrequency: 'monthly', priority: 0.85 },
+    { url: site + '/fr/jaipur', changeFrequency: 'monthly', priority: 0.8 },
+    { url: site + '/fr/jodhpur', changeFrequency: 'monthly', priority: 0.8 },
+    { url: site + '/fr/jaisalmer', changeFrequency: 'monthly', priority: 0.85 },
+    { url: site + '/fr/udaipur', changeFrequency: 'monthly', priority: 0.8 },
+    { url: site + '/fr/a-propos', changeFrequency: 'monthly', priority: 0.5 },
+    { url: site + '/fr/contact', changeFrequency: 'monthly', priority: 0.5 },
   ];
 }
