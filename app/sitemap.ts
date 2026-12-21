@@ -94,7 +94,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
-    { url: site + '/fr/', changeFrequency: 'weekly', priority: 0.95 },
+    { url: site + '/fr', changeFrequency: 'weekly', priority: 0.95, alternates: { languages: { en: site, fr: site + '/fr' } } },
     { url: site + '/fr/circuits', changeFrequency: 'weekly', priority: 0.9, alternates: { languages: { en: site + '/tours', fr: site + '/fr/circuits' } } },
     { url: site + '/fr/circuits-en-groupe', changeFrequency: 'monthly', priority: 0.95, alternates: { languages: { en: site + '/group-departures', fr: site + '/fr/circuits-en-groupe' } } },
     { url: site + '/fr/circuit-rajasthan', changeFrequency: 'monthly', priority: 0.95, alternates: { languages: { en: site + '/tours/royal-rajasthan-discovery', fr: site + '/fr/circuit-rajasthan' } } },
