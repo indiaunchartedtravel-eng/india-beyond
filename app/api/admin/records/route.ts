@@ -66,6 +66,28 @@ function cleanPayload(table: string, value: unknown, partial = false) {
     if (result.page_type !== undefined && !/^[a-z][a-z0-9_-]{1,39}$/.test(String(result.page_type))) {
       throw new Error("Page type must be a short lowercase identifier.");
     }
+    if (result.content !== undefined && typeof result.content === "string" && result.content.trim().startsWith("[")) {
+      let blocks: unknown;
+      try { blocks = JSON.parse(result.content); } catch { throw new Error("Page content must be valid JSON when using structured blocks."); }
+      if (!Array.isArray(blocks)) throw new Error("Structured page content must be a JSON array.");
+      if (blocks.length > 100) throw new Error("A page can contain up to 100 content blocks.");
+      const allowed = new Set(["heading", "paragraph", "image", "button", "list"]);
+      for (const block of blocks) {
+        if (!block || typeof block !== "object" || !allowed.has(String((block as {type?:unknown}).type))) throw new Error("Each content block must be a heading, paragraph, image, button or list.");
+        const item = block as {type:string;text?:unknown;url?:unknown;items?:unknown;alt?:unknown};
+        if (["heading","paragraph","button"].includes(item.type) && (typeof item.text !== "string" || !item.text.trim())) throw new Error("Text is required for heading, paragraph and button blocks.");
+        if (["image","button"].includes(item.type)) {
+          if (typeof item.url !== "string") throw new Error("Image and button blocks need a URL.");
+          const url = item.url;
+          if (!(url.startsWith("/") && !url.startsWith("//"))) {
+            let parsed: URL;
+            try { parsed = new URL(url); } catch { throw new Error("Use a valid relative path or http/https URL in content blocks."); }
+            if (!["http:","https:"].includes(parsed.protocol)) throw new Error("Content block URLs must use http or https.");
+          }
+        }
+        if (item.type === "list" && (!Array.isArray(item.items) || item.items.length > 50 || item.items.some(x => typeof x !== "string"))) throw new Error("List blocks need an array of up to 50 text items.");
+      }
+    }
   }
   if (!Object.keys(result).length) throw new Error("No recognised fields were supplied.");
   return result;
