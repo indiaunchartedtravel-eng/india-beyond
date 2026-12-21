@@ -867,3 +867,52 @@ img{max-width:100%}
  [aria-labelledby="transport-home-heading"] a img{height:135px!important}
  .enquiry-form-heading{align-items:flex-start;flex-direction:column}
 }
+
+
+
+/* India Uncharted — premium editorial homepage direction */
+:root{--ink:#1e2b27;--muted:#68736d;--green:#203f35;--green2:#315b4d;--sand:#d9c29d;--cream:#f7f4ed;--line:#e8e2d7}
+body{background:#fbfaf7;color:var(--ink)}
+.header{height:78px;padding:0 clamp(20px,6vw,92px);background:rgba(251,250,247,.97);border-bottom:1px solid #e8e3d9;backdrop-filter:blur(14px)}
+.brand{letter-spacing:1.7px;color:#203f35}.brand-icon{background:#e9e4d8;color:#203f35}
+.nav{gap:clamp(13px,2vw,28px)}.nav a{font-size:12px;color:#3f5149;letter-spacing:.01em}.nav a:hover{color:#9a7448}
+.outline-btn{border-color:#b9ad98;border-radius:2px;padding:12px 19px;font-size:11px;letter-spacing:.04em}
+.hero{min-height:690px;height:min(780px,calc(100svh - 78px));background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Jaisalmerfort.jpg?width=2200');background-position:center 48%;align-items:center}
+.hero-shade{background:linear-gradient(90deg,rgba(13,28,24,.78) 0%,rgba(13,28,24,.48) 48%,rgba(13,28,24,.12) 100%),linear-gradient(0deg,rgba(13,28,24,.25),transparent 55%)}
+.hero-content{margin:0 0 35px clamp(24px,10vw,150px);max-width:690px}
+.hero-content .eyebrow{font-size:10px;letter-spacing:2.8px;color:#e7d1ac}
+.hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(48px,7vw,88px);font-weight:400;line-height:1.02;letter-spacing:-.035em;max-width:720px;margin:25px 0}
+.hero h1 em{font-weight:400;color:#e3c99e}
+.hero-content>p{font-size:15px;line-height:1.9;color:#f0eee8;max-width:560px}
+.hero-points{gap:18px 24px;margin:26px 0}.hero-points span{font-size:11px;color:#f4f0e7}
+.hero-primary,.hero-secondary{border-radius:2px;padding:16px 22px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.hero-primary{background:#e3d0ad;color:#213c32}.hero-primary:hover{background:#f1e4cc}.hero-secondary{border:1px solid rgba(255,255,255,.7);color:#fff}
+.search-panel{position:absolute;left:50%;bottom:-56px;transform:translateX(-50%);width:min(1080px,calc(100% - 48px));background:#fbfaf7;border:1px solid #e6dfd2;border-radius:3px;box-shadow:0 18px 55px rgba(18,35,28,.14);padding:22px 26px;z-index:3}
+.search-title strong{font:500 21px 'Playfair Display',Georgia,serif;color:#203f35}.search-title small{font-size:11px;color:#758078}.search-label{color:#98794f;font-size:9px;letter-spacing:1.8px}
+.search-fields{gap:16px}.search-fields label>span{font-size:9px;letter-spacing:1.1px;color:#7d8279}.field{border:1px solid #e2ddd3;border-radius:2px;background:#fff}.field input,.field select{font-size:12px}
+.search-btn{border-radius:2px;background:#24483b;color:#fff;padding:14px 19px;font-size:11px;letter-spacing:.04em}.search-btn:hover{background:#315b4d}
+.hero+section{padding-top:125px!important}
+.section{padding:76px clamp(20px,6vw,92px)}
+.section-head{margin-bottom:32px}.eyebrow.dark{color:#98764e;font-size:9px;letter-spacing:2.2px}
+.section-head h2,.private-copy h2,.group-home-strip h2,.enquiry-band h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(31px,4vw,48px);font-weight:400;letter-spacing:-.025em;line-height:1.13;color:#203a31;margin:12px 0}
+.section-head p{font-size:13px;line-height:1.85;color:#68756d;max-width:660px}
+.destination-grid{gap:14px}.destination-card{border-radius:2px;min-height:240px;box-shadow:none}.destination-card:after{background:linear-gradient(0deg,rgba(12,26,22,.72),rgba(12,26,22,.04) 72%)}
+.destination-card b{font:500 28px 'Playfair Display',Georgia,serif}.destination-card span{font-size:9px;letter-spacing:1.8px}
+.deals-section,.journal-section{background:#f2efe7}.deals-grid{gap:16px}.deal-card{border:0;border-radius:2px;box-shadow:0 6px 24px rgba(25,39,31,.05)}.deal-card-image{height:220px}.deal-card-copy{padding:20px}.deal-card h3{font-size:23px}.deal-card p{font-size:12px;line-height:1.8}
+.group-home-strip{border-radius:2px;background:#eae5d9;padding:44px clamp(24px,5vw,70px);margin:40px auto;max-width:1240px}
+.trust-strip{background:#203f35;color:#f6f2e9;padding:28px clamp(20px,6vw,92px)}.trust-strip b,.trust-strip small{color:inherit}
+.why-grid>div,.division-card,.guide-card,.wellness-grid>div{border-radius:2px}
+.division-grid{gap:12px}.division-card{padding:25px;background:#f3f0e8;border:1px solid #e7e0d3}.division-card h3{font:500 23px 'Playfair Display',Georgia,serif}
+.private-section{background:#203f35;border-radius:2px}.private-copy h2{color:#fff}.private-copy p,.private-copy li{color:#e1e6df}
+.private-photo{background-position:center;background-size:cover}
+.tour-card{border-radius:2px;border:1px solid #e9e4da}.tour-image{height:205px}.tour-info{padding:20px}.tour-info h3{font:500 22px 'Playfair Display',Georgia,serif}
+.category-pills button,.filter-chip{border-radius:2px}
+.package-seo-copy{border-radius:2px;background:#f0ede5;border:0}
+.wellness-grid>div{background:#f1eee6;border:1px solid #e6dfd2;padding:26px}
+.travel-enquiry-form{border-radius:2px;box-shadow:0 10px 34px rgba(30,48,39,.05)}
+.travel-enquiry-form input,.travel-enquiry-form select,.travel-enquiry-form textarea{border-radius:2px}
+.footer{background:#172f28;color:#e9e8df}.footer a,.footer p,.footer-bottom{color:#c8d0c9}
+.footer .brand{color:#fff}.footer .brand small{color:#bdc8bf}
+.journal-card{border-radius:2px}.journal-card h3{font-size:23px}
+@media(max-width:900px){.hero{height:auto;min-height:700px;padding-bottom:175px}.hero-content{margin:0 24px 25px}.search-panel{bottom:-85px;padding:18px}.hero+section{padding-top:145px!important}.header{height:70px}.nav{background:#fbfaf7}.section{padding:56px 20px}.deal-card-image{height:185px}}
+@media(max-width:600px){.hero{min-height:760px;padding-bottom:220px;background-position:58% center}.hero-content{margin:10px 22px 0}.hero h1{font-size:clamp(44px,13vw,62px)}.hero-content>p{font-size:13px}.hero-points{display:grid;gap:10px}.search-panel{width:calc(100% - 28px);bottom:-150px;padding:17px}.search-title{gap:10px}.search-title strong{font-size:18px}.search-fields{grid-template-columns:1fr;gap:10px}.hero+section{padding-top:205px!important}.section-head{align-items:flex-start}.destination-card{min-height:210px}.group-home-strip{margin:24px 14px;padding:28px 22px}}
