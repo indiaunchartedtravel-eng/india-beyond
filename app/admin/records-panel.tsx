@@ -131,6 +131,7 @@ export default function RecordsPanel({ module }: { module: string }) {
     <p>Create and manage internal records. Only the signed-in owner workspace can call this API.</p>
     {error && <div className="ib-alert error" role="alert">{error}</div>}
     {notice && <div className="ib-alert" role="status">{notice}</div>}
+    {module === "pages" && <div style={{display:"flex",gap:8,flexWrap:"wrap",alignItems:"center",margin:"14px 0"}}><span style={{fontSize:13,color:"#64736b"}}>Content starter blocks:</span><button type="button" onClick={()=>setValues(v=>({...v,content:JSON.stringify([{type:"heading",text:"Your section heading"},{type:"paragraph",text:"Write your page content here."},{type:"image",url:"https://example.com/image.jpg",alt:"Describe the image"},{type:"list",items:["First point","Second point"]},{type:"button",text:"Enquire now",url:"/contact"}],null,2)}))} style={{padding:"8px 11px",border:"1px solid #d9dedb",borderRadius:8,background:"#fff",cursor:"pointer"}}>Insert page layout</button><button type="button" onClick={()=>setValues(v=>({...v,content:""}))} style={{padding:"8px 11px",border:"1px solid #d9dedb",borderRadius:8,background:"#fff",cursor:"pointer"}}>Clear content</button></div>}
     <form onSubmit={create} style={{background:"#fff",border:"1px solid #e2e8e4",borderRadius:14,padding:20,margin:"22px 0"}}>
       <h3 style={{marginTop:0}}>{editingId ? "Edit record" : "Add a record"}</h3>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:14}}>
