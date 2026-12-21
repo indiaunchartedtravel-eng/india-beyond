@@ -8,13 +8,16 @@ import { experiences } from "../../../lib/experience-data";
 import TourRouteMap from "../../components/tour-route-map";
 
 import SiteChrome from "../../components/SiteChrome";
+import { cmsPlainText, getPublishedCmsPage, getPublishedCmsPages } from "../../../lib/public-cms";
 const site = "https://indiauncharted.com";
 const money = (n:number) => n > 0 ? "₹" + n.toLocaleString("en-IN") : "Price on request";
 const tourImageFor = (region: string) => travelPhotoForRegion(region);
-export function generateStaticParams() { return tours.map((t) => ({ slug: t.slug })); }
+export async function generateStaticParams() { const cms = await getPublishedCmsPages("tour_package"); return [...tours.map((t) => ({ slug: t.slug })), ...cms.filter(page => !tours.some(t => t.slug === page.slug)).map(page => ({slug:page.slug}))]; }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const t = tours.find((item) => item.slug === slug);
+  const cmsPage = t ? null : await getPublishedCmsPage("tour_package", slug);
+  if (!t && cmsPage) return { title: cmsPage.seo_title || cmsPage.title, description: cmsPage.seo_description || cmsPage.excerpt || undefined, alternates: { canonical: site + "/tours/" + slug } };
   if (!t) return {};
   return {
     title: `${t.name} – ${t.days}-Day Tour`,
@@ -32,6 +35,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function TourPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const t = tours.find((item) => item.slug === slug);
+  const cmsPage = t ? null : await getPublishedCmsPage("tour_package", slug);
+  if (!t && cmsPage) { const paragraphs = cmsPlainText(cmsPage.content).split(/\\n\\s*\\n/).filter(Boolean); return <SiteChrome><main className="editorial-page"><nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/tours">Tours</Link><span>/</span><span>{cmsPage.title}</span></nav><header className="editorial-hero"><div className="eyebrow">INDIA UNCHARTED · TOUR</div><h1>{cmsPage.title}</h1><p>{cmsPage.excerpt}</p><Link className="search-btn editorial-cta" href={"/?package="+encodeURIComponent(cmsPage.title)+"#enquiry"}>Request this tour <ArrowRight size={16}/></Link></header><article className="editorial-content">{paragraphs.map((paragraph,index)=><p key={index}>{paragraph}</p>)}</article></main></SiteChrome>; }
   if (!t) notFound();
   const relatedExperiences = experiences.filter((item) =>
     t.region.toLowerCase().includes(item.region.toLowerCase()) ||
