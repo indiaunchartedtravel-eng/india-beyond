@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Voyages en Inde et circuits au Rajasthan | India Uncharted",
   description: "Découvrez l'Inde avec India Uncharted : circuits au Rajasthan, voyages privés, petits groupes, guides francophones et expériences locales.",
-  alternates: { canonical: "https://indiauncharted.com/fr/", languages: { en: "https://indiauncharted.com/", fr: "https://indiauncharted.com/fr/" } },
+  alternates: { canonical: "https://indiauncharted.com/fr", languages: { en: "https://indiauncharted.com/", fr: "https://indiauncharted.com/fr/" } },
   openGraph: { title: "Voyages en Inde et circuits au Rajasthan | India Uncharted", description: "Des voyages en Inde conçus avec une équipe locale. Rajasthan, circuits privés et voyages en petit groupe.", url: "https://indiauncharted.com/fr/", locale: "fr_FR", type: "website" }
 };
 
