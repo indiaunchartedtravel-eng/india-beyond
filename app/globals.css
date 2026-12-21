@@ -916,3 +916,13 @@ body{background:#fbfaf7;color:var(--ink)}
 .journal-card{border-radius:2px}.journal-card h3{font-size:23px}
 @media(max-width:900px){.hero{height:auto;min-height:700px;padding-bottom:175px}.hero-content{margin:0 24px 25px}.search-panel{bottom:-85px;padding:18px}.hero+section{padding-top:145px!important}.header{height:70px}.nav{background:#fbfaf7}.section{padding:56px 20px}.deal-card-image{height:185px}}
 @media(max-width:600px){.hero{min-height:760px;padding-bottom:220px;background-position:58% center}.hero-content{margin:10px 22px 0}.hero h1{font-size:clamp(44px,13vw,62px)}.hero-content>p{font-size:13px}.hero-points{display:grid;gap:10px}.search-panel{width:calc(100% - 28px);bottom:-150px;padding:17px}.search-title{gap:10px}.search-title strong{font-size:18px}.search-fields{grid-template-columns:1fr;gap:10px}.hero+section{padding-top:205px!important}.section-head{align-items:flex-start}.destination-card{min-height:210px}.group-home-strip{margin:24px 14px;padding:28px 22px}}
+
+
+/* Enquiry form layout: keep the heading, field grid and submit feedback in the correct flow. */
+.travel-enquiry-form{display:block}
+.enquiry-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.travel-enquiry-form .enquiry-wide-label{display:grid;gap:7px;margin:13px 0;font-size:10px;font-weight:700;color:#4f554e}
+.travel-enquiry-form .enquiry-wide-label input,.travel-enquiry-form .enquiry-wide-label textarea{width:100%}
+.travel-enquiry-form .enquiry-submit{width:100%;margin-top:8px}
+.travel-enquiry-form .enquiry-privacy{display:block;margin-top:12px;line-height:1.6}
+@media(max-width:650px){.enquiry-form-grid{grid-template-columns:1fr;gap:10px}.travel-enquiry-form .enquiry-submit{width:100%}}
