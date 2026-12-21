@@ -70,8 +70,8 @@ export default function PlanYourTripWizard() {
     try {
       const response=await fetch("/api/enquiries",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
         name:data.name,email:data.email,phone:data.phone,country:data.country,
-        destination:data.destinations.join(", "),date:data.flexible==="Flexible dates"?"":data.arrival,
-        departure:data.flexible==="Flexible dates"?"":data.departure,travellers:data.adults,
+        destination:data.destinations.join(", "),date:data.flexible==="Exact dates"?data.arrival:"",
+        departure:data.flexible==="Exact dates"?data.departure:"",travellers:data.adults,
         children:data.children,budget:data.budget,hotel:data.style,
         interests:summary,package:"Custom India trip planner",message:data.notes,website:data.website
       })});
