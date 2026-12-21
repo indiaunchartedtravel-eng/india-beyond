@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent, type CSSProperties } from "react";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, Compass, MapPin, CalendarDays, Users, Sparkles } from "lucide-react";
 
 const destinations = ["Rajasthan", "Delhi", "Agra", "Goa", "Kerala", "Kashmir", "Ladakh", "Himachal Pradesh", "Uttarakhand", "Gujarat", "Madhya Pradesh", "Maharashtra", "Tamil Nadu", "Karnataka", "North-East India", "Andaman Islands", "Varanasi", "Other / not sure yet"];
@@ -22,10 +22,10 @@ const initial: Planner = {
   name: "", email: "", phone: "", country: "", website: ""
 };
 
-const field: React.CSSProperties = { width:"100%", padding:"13px 14px", border:"1px solid #dce3dd", borderRadius:7, background:"#fff", color:"#19332d", font:"inherit", minHeight:48 };
-const label: React.CSSProperties = { display:"grid", gap:7, color:"#29443b", fontSize:14, fontWeight:600 };
-const panel: React.CSSProperties = { background:"#fff", border:"1px solid #e2e8e2", borderRadius:12, padding:"clamp(20px,4vw,34px)", boxShadow:"0 12px 36px rgba(25,51,45,.05)" };
-const choice: React.CSSProperties = { border:"1px solid #dfe6df", borderRadius:8, padding:"13px 14px", background:"#fff", color:"#254238", cursor:"pointer", textAlign:"left", minHeight:48, display:"flex", alignItems:"center", justifyContent:"space-between", gap:10 };
+const field: CSSProperties = { width:"100%", padding:"13px 14px", border:"1px solid #dce3dd", borderRadius:7, background:"#fff", color:"#19332d", font:"inherit", minHeight:48 };
+const label: CSSProperties = { display:"grid", gap:7, color:"#29443b", fontSize:14, fontWeight:600 };
+const panel: CSSProperties = { background:"#fff", border:"1px solid #e2e8e2", borderRadius:12, padding:"clamp(20px,4vw,34px)", boxShadow:"0 12px 36px rgba(25,51,45,.05)" };
+const choice: CSSProperties = { border:"1px solid #dfe6df", borderRadius:8, padding:"13px 14px", background:"#fff", color:"#254238", cursor:"pointer", textAlign:"left", minHeight:48, display:"flex", alignItems:"center", justifyContent:"space-between", gap:10 };
 
 export default function PlanYourTripWizard() {
   const [data,setData] = useState<Planner>(initial);
