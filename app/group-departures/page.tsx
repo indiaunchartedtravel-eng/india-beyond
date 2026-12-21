@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, CheckCircle2, Clock3, MapPin, Users } from "lucide-react";
 
 import SiteChrome from "../components/SiteChrome";
+import { travelPhotoForRegion } from "../../lib/visual-assets";
 export const metadata: Metadata = {
   title: "India Group Tours & Fixed Departures 2027 | India Uncharted",
   description: "Explore planned small-group India tours for 2027, including Rajasthan, the Golden Triangle, Kerala, Kashmir and wildlife journeys. Register your interest for dates and prices.",
@@ -25,12 +26,12 @@ const journeys = [
 ];
 
 const journeyPhotos = [
-  "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1000&q=85",
-  "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1000&q=85",
-  "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=85",
-  "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1000&q=85",
-  "https://images.unsplash.com/photo-1566837497312-7be7830ae9b1?auto=format&fit=crop&w=1000&q=85",
-  "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1000&q=85",
+  travelPhotoForRegion("jaipur", 12),
+  travelPhotoForRegion("agra", 13),
+  travelPhotoForRegion("kerala", 14),
+  travelPhotoForRegion("kashmir", 15),
+  travelPhotoForRegion("ranthambore", 16),
+  travelPhotoForRegion("varanasi", 17),
 ];
 
 export default function GroupDeparturesPage() {
@@ -40,7 +41,7 @@ export default function GroupDeparturesPage() {
         <div className="eyebrow">TRAVEL TOGETHER · INDIA 2027</div>
         <h1>Group journeys through India, made meaningful.</h1>
         <p>Discover India with a small group, a thoughtfully planned route and local experiences along the way. Tell us which journey interests you and we will share confirmed dates, inclusions and pricing as each departure is released.</p>
-        <div className="group-hero-actions"><Link href="/#enquiry" className="search-btn">Register your interest <ArrowRight size={16}/></Link><span><Users size={16}/> Small-group format planned</span></div>
+        <div className="group-hero-actions"><Link href="/contact?service=Group%20%2F%20Corporate%20Travel&destination=India%20group%20tours" className="search-btn">Register your interest <ArrowRight size={16}/></Link><span><Users size={16}/> Small-group format planned</span></div>
       </div>
     </section>
     <section className="group-intro">
@@ -52,7 +53,7 @@ export default function GroupDeparturesPage() {
         <div className="group-card-top"><span>2027 · {j.fit}</span><span className="group-status">Register interest</span></div>
         <div className="group-card-image" role="img" aria-label={j.name} style={{ backgroundImage: `url(${journeyPhotos[i]})` }} /><div className="group-card-body"><div className="group-card-number">0{i+1}</div><h2>{j.name}</h2><p className="group-route"><MapPin size={15}/>{j.route}</p><p>{j.note}</p>
           <div className="group-facts"><span><Clock3 size={15}/>{j.days}</span><span><CalendarDays size={15}/>{j.season}</span></div>
-          <div className="group-card-foot"><small>Per-person price and seats confirmed before booking</small><Link href="/#enquiry">Ask about this tour <ArrowRight size={15}/></Link></div>
+          <div className="group-card-foot"><small>Per-person price and seats confirmed before booking</small><Link href={`/contact?service=${encodeURIComponent("Group / Corporate Travel")}&package=${encodeURIComponent(j.name)}&destination=${encodeURIComponent(j.route)}`}>Ask about this tour <ArrowRight size={15}/></Link></div>
         </div>
       </article>)}
     </section>
@@ -62,7 +63,7 @@ export default function GroupDeparturesPage() {
         {["Choose a journey and register your interest","Receive the confirmed date, itinerary and price","Review inclusions, exclusions and booking conditions","Confirm your place after written confirmation and payment terms"].map((x,i)=><div key={x}><span>{i+1}</span><p>{x}</p></div>)}
       </div>
     </section>
-    <section className="group-cta"><div><div className="eyebrow">YOUR INDIA, SHARED</div><h2>Prefer to travel on your own dates?</h2><p>We also arrange private journeys for couples, families, friends and special-interest groups.</p></div><Link href="/#enquiry" className="light-btn">Plan a private India trip <ArrowRight size={16}/></Link></section>
+    <section className="group-cta"><div><div className="eyebrow">YOUR INDIA, SHARED</div><h2>Prefer to travel on your own dates?</h2><p>We also arrange private journeys for couples, families, friends and special-interest groups.</p></div><Link href="/plan-your-trip" className="light-btn">Plan a private India trip <ArrowRight size={16}/></Link></section>
     <p className="group-disclaimer">Important: The journeys on this page are planned 2027 group-tour concepts, not confirmed departures. No seats are currently being sold through this page. Private tours are quoted separately around your dates and preferences. Final dates, minimum group size, price, hotels, transport, guides, permits and inclusions will be shared in a written quotation before any booking is accepted.</p>
   </main></SiteChrome>;
 }
