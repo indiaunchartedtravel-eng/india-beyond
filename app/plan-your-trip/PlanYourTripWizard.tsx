@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState, type FormEvent, type CSSProperties } from "react";
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, Compass, MapPin, CalendarDays, Users, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, CheckCircle2 } from "lucide-react";
 
 const destinations = ["Rajasthan", "Delhi", "Agra", "Goa", "Kerala", "Kashmir", "Ladakh", "Himachal Pradesh", "Uttarakhand", "Gujarat", "Madhya Pradesh", "Maharashtra", "Tamil Nadu", "Karnataka", "North-East India", "Andaman Islands", "Varanasi", "Other / not sure yet"];
 const interests = ["Culture & heritage", "Food & local life", "Nature & wildlife", "Adventure & trekking", "Beaches & islands", "Yoga & meditation", "Ayurveda & wellness", "Photography", "Spiritual journeys", "Luxury stays"];
@@ -81,7 +81,7 @@ export default function PlanYourTripWizard() {
       <span style={{fontSize:13,color:"#66766e"}}>Step {step+1} of {steps.length}</span>
     </div>
     <div style={{height:5,background:"#edf1ed",borderRadius:8,overflow:"hidden",marginBottom:28}}><div style={{height:"100%",width:progress+"%",background:"#244f40",transition:"width .2s"}}/></div>
-    {step===0&&<div><p style={{color:"#5b6c63",lineHeight:1.6,marginTop:0}}>Choose all the regions you would love to explore. You can combine destinations across India.</p><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(175px,1fr))",gap:10}}>{destinations.map(item=><button type="button" key={item} onClick={()=>toggle("destinations",item)} style={{...choice,borderColor:data.destinations.includes(item)?"#244f40":"#dfe6df",background:data.destinations.includes(item)?"#f0f5f0":"#fff",fontWeight:data.destinations.includes(item)?700:500}}>{item}{data.destinations.includes(item)&&<Check size={17}/>}</button>)}</div></div>}
+    {step===0&&<div><p style={{color:"#5b6c63",lineHeight:1.6,marginTop:0}}>Choose all the regions you would love to explore. You can combine destinations across India.</p><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(175px,1fr))",gap:10}}>{destinations.map(item=><button type="button" key={item} onClick={()=>toggle("destinations",item)} aria-pressed={data.destinations.includes(item)} style={{...choice,borderColor:data.destinations.includes(item)?"#244f40":"#dfe6df",background:data.destinations.includes(item)?"#f0f5f0":"#fff",fontWeight:data.destinations.includes(item)?700:500}}>{item}{data.destinations.includes(item)&&<Check size={17}/>}</button>)}</div></div>}
     {step===1&&<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:18}}>
       <label style={label}>Arrival date<input style={field} type="date" min={new Date().toISOString().slice(0,10)} value={data.arrival} onChange={e=>update("arrival",e.target.value)}/></label>
       <label style={label}>Departure date<input style={field} type="date" min={data.arrival||new Date().toISOString().slice(0,10)} value={data.departure} onChange={e=>update("departure",e.target.value)}/></label>
@@ -90,7 +90,7 @@ export default function PlanYourTripWizard() {
       <label style={label}>Children<select style={field} value={data.children} onChange={e=>update("children",e.target.value)}>{["0","1","2","3","4","5+"].map(x=><option key={x}>{x}</option>)}</select></label>
       <label style={label}>Rooms required<select style={field} value={data.rooms} onChange={e=>update("rooms",e.target.value)}>{["1","2","3","4","5+"].map(x=><option key={x}>{x}</option>)}</select></label>
     </div>}
-    {step===2&&<div><p style={{color:"#5b6c63",lineHeight:1.6,marginTop:0}}>Select the experiences that would make this journey memorable.</p><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:10}}>{interests.map(item=><button type="button" key={item} onClick={()=>toggle("interests",item)} style={{...choice,borderColor:data.interests.includes(item)?"#244f40":"#dfe6df",background:data.interests.includes(item)?"#f0f5f0":"#fff",fontWeight:data.interests.includes(item)?700:500}}>{item}{data.interests.includes(item)&&<Check size={17}/>}</button>)}</div></div>}
+    {step===2&&<div><p style={{color:"#5b6c63",lineHeight:1.6,marginTop:0}}>Select the experiences that would make this journey memorable.</p><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:10}}>{interests.map(item=><button type="button" key={item} onClick={()=>toggle("interests",item)} aria-pressed={data.interests.includes(item)} style={{...choice,borderColor:data.interests.includes(item)?"#244f40":"#dfe6df",background:data.interests.includes(item)?"#f0f5f0":"#fff",fontWeight:data.interests.includes(item)?700:500}}>{item}{data.interests.includes(item)&&<Check size={17}/>}</button>)}</div></div>}
     {step===3&&<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:18}}>
       <label style={label}>Preferred travel style<select style={field} value={data.style} onChange={e=>update("style",e.target.value)}>{styles.map(x=><option key={x}>{x}</option>)}</select></label>
       <label style={label}>Approximate budget per person<select style={field} value={data.budget} onChange={e=>update("budget",e.target.value)}><option value="">Please select</option>{budgets.map(x=><option key={x}>{x}</option>)}</select></label>
