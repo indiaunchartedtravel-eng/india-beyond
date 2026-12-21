@@ -4,17 +4,18 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock3, MapPin, CheckCircle2, Info } from "lucide-react";
 import SiteChrome from "../../components/SiteChrome";
 import { experiences } from "../../../lib/experience-data";
+import { cmsPlainText, getPublishedCmsPage, getPublishedCmsPages } from "../../../lib/public-cms";
 
 const site = "https://indiauncharted.com";
-export function generateStaticParams(){ return experiences.map(item=>({slug:item.slug})); }
+export async function generateStaticParams(){ const cms = await getPublishedCmsPages("experience"); return [...experiences.map(item=>({slug:item.slug})), ...cms.filter(page=>!experiences.some(item=>item.slug===page.slug)).map(page=>({slug:page.slug}))]; }
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{
-  const {slug}=await params; const item=experiences.find(x=>x.slug===slug); if(!item)return {};
+  const {slug}=await params; const item=experiences.find(x=>x.slug===slug); const cmsPage=item?null:await getPublishedCmsPage("experience",slug); if(!item&&cmsPage)return {title:cmsPage.seo_title||cmsPage.title,description:cmsPage.seo_description||cmsPage.excerpt||undefined,alternates:{canonical:site+"/experiences/"+slug}}; if(!item)return {};
   const title=item.seoTitle ?? `${item.title} in ${item.destination} | India Uncharted`;
   const description=item.seoDescription ?? item.summary;
   return {title,description,keywords:item.keywords,alternates:{canonical:`${site}/experiences/${item.slug}`},openGraph:{title,description,url:`${site}/experiences/${item.slug}`,type:"article",images:[{url:item.image,alt:`${item.title} in ${item.destination}, Rajasthan`}]},twitter:{card:"summary_large_image",title,description,images:[item.image]}};
 }
 export default async function ExperienceDetailPage({params}:{params:Promise<{slug:string}>}){
-  const {slug}=await params; const item=experiences.find(x=>x.slug===slug); if(!item)notFound();
+  const {slug}=await params; const item=experiences.find(x=>x.slug===slug); const cmsPage=item?null:await getPublishedCmsPage("experience",slug); if(!item&&cmsPage){const paragraphs=cmsPlainText(cmsPage.content).split(/\\n\\s*\\n/).filter(Boolean);return <SiteChrome><main className="experience-detail"><nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/experiences">Experiences</Link><span>/</span><span>{cmsPage.title}</span></nav><header className="experience-detail-hero"><div><span className="eyebrow">INDIA UNCHARTED · LOCAL EXPERIENCE</span><h1>{cmsPage.title}</h1><p>{cmsPage.excerpt}</p><Link className="search-btn" href={"/?interest="+encodeURIComponent(cmsPage.title)+"#enquiry"}>Enquire about this experience <ArrowRight size={16}/></Link></div></header><article className="experience-detail-main">{paragraphs.map((paragraph,index)=><p key={index}>{paragraph}</p>)}</article></main></SiteChrome>;} if(!item)notFound();
   const enquiryHref=`/?destination=${encodeURIComponent(item.destination)}&package=${encodeURIComponent(item.title)}&interest=${encodeURIComponent("Individual experience enquiry: "+item.title)}#enquiry`;
   return <SiteChrome><main className="experience-detail">
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/experiences">Experiences</Link><span>/</span><span>{item.title}</span></nav>
