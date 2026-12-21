@@ -15,7 +15,11 @@ const departments = [
 ];
 const departmentModule: Record<string,string> = { "Sales & CRM":"enquiries", "Travel Planning":"tours", "Bookings":"bookings", "Accounts":"finance", "Marketing":"pages", "Customer Support":"tasks", "Operations":"tasks" };
 const modules = [
-  {key:"pages",label:"Website CMS",icon:FileText,desc:"Edit page copy, introductions and SEO fields"},
+  {key:"pages",label:"Website CMS",icon:FileText,desc:"Manage general website pages and SEO"},
+  {key:"destinations",label:"Destinations",icon:Compass,desc:"Manage destination landing content"},
+  {key:"experiences",label:"Experiences",icon:Sparkles,desc:"Manage experience and activity pages"},
+  {key:"tour_pages",label:"Tour landing pages",icon:Package,desc:"Manage public tour package landing content"},
+  {key:"blog",label:"Blog articles",icon:FileText,desc:"Manage editorial articles and SEO"},
   {key:"enquiries",label:"Website enquiries",icon:Mail,desc:"Retreat and travel enquiries awaiting follow-up"},
   {key:"customers",label:"Customers",icon:Users,desc:"Customer profiles and lead history"},
   {key:"tours",label:"Tour products",icon:Package,desc:"Your own products, costs and selling prices"},
