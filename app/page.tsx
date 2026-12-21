@@ -9,7 +9,7 @@ const pageDescription = 'Plan private India tours and tailor-made holidays with 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
   description: pageDescription,
-  alternates: { canonical: site },
+  alternates: { canonical: site, languages: { en: site + '/', fr: site + '/fr', 'x-default': site + '/' } },
   openGraph: {
     title: pageTitle,
     description: pageDescription,
