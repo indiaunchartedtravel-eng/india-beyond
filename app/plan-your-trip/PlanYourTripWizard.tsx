@@ -37,15 +37,24 @@ export default function PlanYourTripWizard() {
   const progress = useMemo(()=>((step+1)/steps.length)*100,[step]);
   const update = <K extends keyof Planner>(key:K,value:Planner[K]) => setData(current=>({...current,[key]:value}));
   const toggle = (key:"destinations"|"interests",value:string) => setData(current=>({...current,[key]:current[key].includes(value)?current[key].filter(item=>item!==value):[...current[key],value]}));
-  const canContinue = step===0 ? data.destinations.length>0 : step===1 ? Number(data.adults)>0 : step===2 ? data.interests.length>0 : step===3 ? Boolean(data.style&&data.budget) : Boolean(data.name.trim()&&(data.email.trim()||data.phone.trim()));
-  const next = () => { if(!canContinue){setError(step===0?"Choose at least one destination, or select “Other / not sure yet”.":step===2?"Choose at least one interest.":step===4?"Please enter your name and either an email address or WhatsApp number.":"Please complete the required details.");return;} setError("");setStep(s=>Math.min(s+1,steps.length-1)); };
+  const datesAreComplete = data.flexible !== "Exact dates" || (!data.arrival && !data.departure) || Boolean(data.arrival && data.departure && data.departure >= data.arrival);
+  const canContinue = step===0 ? data.destinations.length>0 : step===1 ? Boolean(data.adults) && data.adults !== "0" && datesAreComplete : step===2 ? data.interests.length>0 : step===3 ? Boolean(data.style&&data.budget) : Boolean(data.name.trim()&&(data.email.trim()||data.phone.trim()));
+  const next = () => {
+    if(!canContinue){
+      setError(step===0?"Choose at least one destination, or select “Other / not sure yet”.":step===1?"Choose a valid number of adults. For exact dates, enter both arrival and departure dates, with departure on or after arrival.":step===2?"Choose at least one interest.":step===4?"Please enter your name and either an email address or WhatsApp number.":"Please complete the required details.");
+      return;
+    }
+    setError("");
+    setStep(s=>Math.min(s+1,steps.length-1));
+  };
   const back = () => {setError("");setStep(s=>Math.max(s-1,0));};
 
   async function submit(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if(!data.name.trim()||(!data.email.trim()&&!data.phone.trim())){setError("Please provide your name and either an email address or WhatsApp number.");return;}
     if(data.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){setError("Please enter a valid email address.");return;}
-    if(data.arrival&&data.departure&&data.departure<data.arrival){setError("Departure date must be on or after arrival.");return;}
+    if(data.flexible==="Exact dates" && Boolean(data.arrival)!==Boolean(data.departure)){setError("For exact dates, please enter both arrival and departure dates.");return;}
+    if(data.flexible==="Exact dates" && data.arrival && data.departure && data.departure<data.arrival){setError("Departure date must be on or after arrival.");return;}
     setBusy(true);setError("");
     const summary = [
       "Custom trip planner enquiry",
