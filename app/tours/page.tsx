@@ -9,7 +9,7 @@ import { getPublishedCmsPages } from "../../lib/public-cms";
 export const metadata: Metadata = {
   title: "India Tour Packages | Private & Tailor-Made Journeys",
   description: "Explore private India tour packages across Rajasthan, North and South India, the Himalayas, the North-East, wildlife regions and the coast. Request a tailor-made itinerary.",
-  alternates: { canonical: "https://indiauncharted.com/tours" },
+  alternates: { canonical: "https://indiauncharted.com/tours", languages: { en: "https://indiauncharted.com/tours", fr: "https://indiauncharted.com/fr/circuits" } },
   openGraph: { title: "India Tours & Private Journeys | India Uncharted", description: "Discover journeys across India and combine regions in one tailor-made private holiday.", url: "https://indiauncharted.com/tours", type: "website" }
 };
 
