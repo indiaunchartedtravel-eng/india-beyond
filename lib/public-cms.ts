@@ -15,7 +15,7 @@ export type PublicCmsPage = {
 const allowedTypes = new Set(["destination", "experience", "blog_article", "tour_package"]);
 
 function config() {
-  const url = process.env.SUPABASE_URL?.replace(/\\/$/, "");
+  const url = process.env.SUPABASE_URL?.replace(/\/+$/, "");
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return null;
   return { url, key };
@@ -61,9 +61,9 @@ export function cmsPlainText(content: string | null | undefined): string {
       return parsed.map((block) => {
         if (!block || typeof block !== "object") return "";
         const item = block as { type?: string; text?: string; items?: string[] };
-        if (item.type === "list" && Array.isArray(item.items)) return item.items.join("\\n");
+        if (item.type === "list" && Array.isArray(item.items)) return item.items.join("\n");
         return typeof item.text === "string" ? item.text : "";
-      }).filter(Boolean).join("\\n\\n");
+      }).filter(Boolean).join("\n\n");
     }
   } catch { /* Plain-text CMS content is supported. */ }
   return content;
