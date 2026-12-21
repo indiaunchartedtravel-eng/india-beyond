@@ -114,7 +114,11 @@ export async function GET(request: Request) {
   try {
     const table = new URL(request.url).searchParams.get("table") || "";
     if (!fields[table]) return responseError("Unknown CRM module.");
-    const rows = await supabase(table + "?select=*&order=created_at.desc&limit=100");
+    const pageType = new URL(request.url).searchParams.get("page_type");
+    const cmsTypes = ["destination", "experience", "blog_article", "tour_package"];
+    if (pageType && (table !== "ib_cms_pages" || !cmsTypes.includes(pageType))) return responseError("Invalid CMS content type.");
+    const filter = pageType ? "&page_type=eq." + encodeURIComponent(pageType) : "";
+    const rows = await supabase(table + "?select=*&order=created_at.desc&limit=100" + filter);
     return NextResponse.json({ rows });
   } catch (error) {
     return responseError(error instanceof Error ? error.message : "Unable to load records.", 503);
