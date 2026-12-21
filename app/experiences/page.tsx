@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, MapPin, Clock3 } from "lucide-react";
 import SiteChrome from "../components/SiteChrome";
 import { experiences, featuredExperienceDestinations } from "../../lib/experience-data";
+import { getPublishedCmsPages } from "../../lib/public-cms";
 
 export const metadata: Metadata = {
   title: "Things to Do in Jodhpur, Jaisalmer, Jaipur & More | India Uncharted",
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
   openGraph: { title: "Local Experiences in Seven Indian Cities | India Uncharted", description: "Choose from heritage, food, desert, craft and nature experiences across Rajasthan, Agra and Delhi. Enquire individually or add them to a private tour.", url: "https://indiauncharted.com/experiences", type: "website" },
 };
 
-export default function ExperiencesPage() {
+export default async function ExperiencesPage() {
+  const cmsExperiences = await getPublishedCmsPages("experience");
   return <SiteChrome><main className="experience-hub">
     <header className="experience-hub-hero">
       <div className="experience-hub-hero-copy">
@@ -34,6 +36,7 @@ export default function ExperiencesPage() {
       <div className="experience-section-heading"><span className="eyebrow dark">THE COLLECTION</span><h2>Local experiences, city by city.</h2><p>These are enquiry-led experiences. We confirm the provider, date, inclusions, price and availability with you before accepting a booking.</p></div>
       {featuredExperienceDestinations.map(city=>{const items=experiences.filter(item=>item.destination===city);return <section className="experience-category-block" id={`city-${city.toLowerCase()}`} key={city}><div className="experience-category-title"><div><h3>{city}</h3><p>Discover {city} through local stories, places and experiences.</p></div><span>{items.length} experiences</span></div><div className="experience-product-grid">{items.map(item=><article className="experience-product-card" key={item.slug}><Link href={`/experiences/${item.slug}`} className="experience-product-image" style={{backgroundImage:`url('${item.image}')`}} aria-label={`View ${item.title}`}/><div className="experience-product-content"><span className="experience-product-category">{item.category}</span><h3><Link href={`/experiences/${item.slug}`}>{item.title}</Link></h3><div className="experience-product-meta"><span><MapPin size={14}/>{item.destination}</span><span><Clock3 size={14}/>{item.duration}</span></div><p>{item.summary}</p><Link className="experience-product-link" href={`/experiences/${item.slug}`}>View experience <ArrowRight size={15}/></Link></div></article>)}</div></section>})}
     </section>
+    {cmsExperiences.length > 0 && <section className="experience-list-section"><div className="experience-section-heading"><span className="eyebrow dark">MORE LOCAL EXPERIENCES</span><h2>New experiences from our team</h2></div><div className="experience-product-grid">{cmsExperiences.map(item=><article className="experience-product-card" key={item.slug}><div className="experience-product-content"><span className="experience-product-category">INDIA UNCHARTED</span><h3><Link href={"/experiences/"+item.slug}>{item.title}</Link></h3><p>{item.excerpt}</p><Link className="experience-product-link" href={"/experiences/"+item.slug}>View experience <ArrowRight size={15}/></Link></div></article>)}</div></section>}
     <section className="experience-hub-cta"><div><span className="eyebrow">PLAN IT YOUR WAY</span><h2>Want to combine a few experiences?</h2><p>Tell us where you are travelling, what interests you and how much time you have. We can discuss suitable activities for your private tour.</p></div><Link className="search-btn" href="/?interest=Experiences#enquiry">Plan my experience-led trip <ArrowRight size={16}/></Link></section>
     <p className="experience-hub-note">Availability and pricing are not live on this website. Every experience is subject to supplier confirmation, operating conditions, permits where applicable, and written agreement before booking. An enquiry does not confirm a reservation.</p>
   </main></SiteChrome>;
