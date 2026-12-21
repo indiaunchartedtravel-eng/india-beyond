@@ -44,7 +44,7 @@ export default function PlanYourTripWizard() {
   async function submit(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if(!data.name.trim()||(!data.email.trim()&&!data.phone.trim())){setError("Please provide your name and either an email address or WhatsApp number.");return;}
-    if(data.email&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(data.email)){setError("Please enter a valid email address.");return;}
+    if(data.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){setError("Please enter a valid email address.");return;}
     if(data.arrival&&data.departure&&data.departure<data.arrival){setError("Departure date must be on or after arrival.");return;}
     setBusy(true);setError("");
     const summary = [
@@ -57,7 +57,7 @@ export default function PlanYourTripWizard() {
       "Travel style: "+data.style,
       "Budget per person: "+(data.budget||"To discuss"),
       "Transport: "+data.transport
-    ].join("\\n");
+    ].join("\n");
     try {
       const response=await fetch("/api/enquiries",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
         name:data.name,email:data.email,phone:data.phone,country:data.country,
