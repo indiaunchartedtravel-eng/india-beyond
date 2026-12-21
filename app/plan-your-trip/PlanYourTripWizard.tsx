@@ -35,9 +35,10 @@ export default function PlanYourTripWizard() {
   const [error,setError] = useState("");
   const steps = ["Destinations","Dates & travellers","Your interests","Travel style","Your details"];
   const progress = useMemo(()=>((step+1)/steps.length)*100,[step]);
+  const todayInIndia = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
   const update = <K extends keyof Planner>(key:K,value:Planner[K]) => setData(current=>({...current,[key]:value}));
   const toggle = (key:"destinations"|"interests",value:string) => setData(current=>({...current,[key]:current[key].includes(value)?current[key].filter(item=>item!==value):[...current[key],value]}));
-  const datesAreComplete = data.flexible !== "Exact dates" || (!data.arrival && !data.departure) || Boolean(data.arrival && data.departure && data.departure >= data.arrival);
+  const datesAreComplete = data.flexible !== "Exact dates" || Boolean(data.arrival && data.departure && data.departure >= data.arrival);
   const canContinue = step===0 ? data.destinations.length>0 : step===1 ? Boolean(data.adults) && data.adults !== "0" && datesAreComplete : step===2 ? data.interests.length>0 : step===3 ? Boolean(data.style&&data.budget) : Boolean(data.name.trim()&&(data.email.trim()||data.phone.trim()));
   const next = () => {
     if(!canContinue){
@@ -92,8 +93,8 @@ export default function PlanYourTripWizard() {
     <div style={{height:5,background:"#edf1ed",borderRadius:8,overflow:"hidden",marginBottom:28}}><div style={{height:"100%",width:progress+"%",background:"#244f40",transition:"width .2s"}}/></div>
     {step===0&&<div><p style={{color:"#5b6c63",lineHeight:1.6,marginTop:0}}>Choose all the regions you would love to explore. You can combine destinations across India.</p><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(175px,1fr))",gap:10}}>{destinations.map(item=><button type="button" key={item} onClick={()=>toggle("destinations",item)} aria-pressed={data.destinations.includes(item)} style={{...choice,borderColor:data.destinations.includes(item)?"#244f40":"#dfe6df",background:data.destinations.includes(item)?"#f0f5f0":"#fff",fontWeight:data.destinations.includes(item)?700:500}}>{item}{data.destinations.includes(item)&&<Check size={17}/>}</button>)}</div></div>}
     {step===1&&<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:18}}>
-      <label style={label}>Arrival date<input style={field} type="date" min={new Date().toISOString().slice(0,10)} value={data.arrival} onChange={e=>update("arrival",e.target.value)}/></label>
-      <label style={label}>Departure date<input style={field} type="date" min={data.arrival||new Date().toISOString().slice(0,10)} value={data.departure} onChange={e=>update("departure",e.target.value)}/></label>
+      <label style={label}>Arrival date<input style={field} type="date" min={todayInIndia} value={data.arrival} onChange={e=>update("arrival",e.target.value)}/></label>
+      <label style={label}>Departure date<input style={field} type="date" min={data.arrival||todayInIndia} value={data.departure} onChange={e=>update("departure",e.target.value)}/></label>
       <label style={label}>Date preference<select style={field} value={data.flexible} onChange={e=>update("flexible",e.target.value)}><option>Exact dates</option><option>Flexible dates</option><option>Not decided yet</option></select></label>
       <label style={label}>Adults<select style={field} value={data.adults} onChange={e=>update("adults",e.target.value)}>{["1","2","3","4","5","6","7","8","9","10+"].map(x=><option key={x}>{x}</option>)}</select></label>
       <label style={label}>Children<select style={field} value={data.children} onChange={e=>update("children",e.target.value)}>{["0","1","2","3","4","5+"].map(x=><option key={x}>{x}</option>)}</select></label>
