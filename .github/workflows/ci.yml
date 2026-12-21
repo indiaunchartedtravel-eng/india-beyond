@@ -6,10 +6,12 @@ on:
       - india-beyond-core-work-20261201
       - india-uncharted-brand-cleanup
       - rajasthan-premium-visual-redesign-20261219
+      - india-uncharted-french-market-2027
   pull_request:
     branches:
       - india-beyond-core-work-20261201
       - india-uncharted-brand-cleanup
+      - india-uncharted-french-market-2027
 
 jobs:
   build:
