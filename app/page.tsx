@@ -17,18 +17,18 @@ export const metadata: Metadata = {
     siteName: 'India Uncharted',
     type: 'website',
     locale: 'en_IN',
-    images: [{ url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal%2C%20Jaipur%2C%20Rajasthan.JPG?width=1400', width: 1200, height: 630, alt: 'Rajasthan heritage landscape in India' }]
+    images: [{ url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Jaisalmerfort.jpg?width=2200', width: 1200, height: 630, alt: 'Rajasthan heritage landscape in India' }]
   },
   twitter: {
     card: 'summary_large_image',
     title: pageTitle,
     description: pageDescription,
-    images: ['https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal%2C%20Jaipur%2C%20Rajasthan.JPG?width=1400']
+    images: ['https://commons.wikimedia.org/wiki/Special:FilePath/Jaisalmerfort.jpg?width=2200']
   },
   robots: { index: true, follow: true }
 };
 
 export default function Home() {
-  preload('https://commons.wikimedia.org/wiki/Special:FilePath/Hawa%20Mahal%2C%20Jaipur%2C%20Rajasthan.JPG?width=1400', { as: 'image', fetchPriority: 'high' });
+  preload('https://commons.wikimedia.org/wiki/Special:FilePath/Jaisalmerfort.jpg?width=2200', { as: 'image', fetchPriority: 'high' });
   return <HomePageClient />;
 }
