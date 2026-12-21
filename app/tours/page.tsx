@@ -4,6 +4,7 @@ import { ArrowRight, CalendarDays, MapPin, Compass } from "lucide-react";
 import { tours } from "../../lib/travel-data";
 import SiteChrome from "../components/SiteChrome";
 import { travelPhotoForRegion } from "../../lib/visual-assets";
+import { getPublishedCmsPages } from "../../lib/public-cms";
 
 export const metadata: Metadata = {
   title: "India Tour Packages | Private & Tailor-Made Journeys",
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
   openGraph: { title: "India Tours & Private Journeys | India Uncharted", description: "Discover journeys across India and combine regions in one tailor-made private holiday.", url: "https://indiauncharted.com/tours", type: "website" }
 };
 
-export default function ToursDirectoryPage() {
+export default async function ToursDirectoryPage() {
+  const cmsTourPages = await getPublishedCmsPages("tour_package");
   const featured = tours.find((tour) => tour.slug === "golden-triangle-tour");
   return <SiteChrome><main className="editorial-page tours-directory">
     <nav className="editorial-breadcrumb"><Link href="/">Home</Link><span>/</span><span>India tours</span></nav>
@@ -38,6 +40,7 @@ export default function ToursDirectoryPage() {
         </div>
       </article>)}
     </section>
+    {cmsTourPages.length > 0 && <section className="tours-directory-grid"><div className="tours-directory-heading"><div className="eyebrow dark">MORE JOURNEYS</div><h2>Additional tour ideas</h2></div>{cmsTourPages.map(page=><article key={page.slug} className="tour-directory-card"><div className="tour-directory-card-body"><div className="tour-directory-meta"><span>INDIA UNCHARTED</span></div><h2>{page.title}</h2><p>{page.excerpt}</p><Link href={"/tours/"+page.slug} className="tour-directory-link">Explore this tour <ArrowRight size={15}/></Link></div></article>)}</section>}
     <section className="tours-directory-cta"><div><span className="eyebrow">YOUR INDIA, YOUR ROUTE</span><h2>Want to visit more than one region?</h2><p>Tell us the states or experiences you have in mind, your dates, group size and preferred pace. We can review the route and prepare one joined-up proposal when the arrangements can be confirmed.</p></div><Link className="search-btn" href="/plan-your-trip">Create a custom India itinerary <ArrowRight size={16}/></Link></section>
     <p className="tours-directory-note">These are suggested itineraries, not live departures or instant-booking offers. Availability, operating providers, final services, prices, permits and cancellation terms are confirmed in writing before payment.</p>
     <p className="tours-directory-note"><Link href="/destinations">Explore all India destination guides <ArrowRight size={14}/></Link></p>
