@@ -44,7 +44,7 @@ export default function FrenchEnquiryForm() {
         <label>Téléphone / WhatsApp<input name="phone" type="tel" maxLength={40} autoComplete="tel" /></label>
         <label>Pays de résidence<input name="country" maxLength={100} autoComplete="country-name" /></label>
         <label>Destination souhaitée<input name="destination" defaultValue="Rajasthan" maxLength={180} /></label>
-        <label>Nombre de voyageurs<input name="travellers" inputMode="numeric" maxLength={20} placeholder="Ex. 18 adultes" /></label>
+        <label>Nombre de voyageurs<input name="travellers_label" maxLength={40} placeholder="Ex. 18 voyageurs" /></label>
         <label>Date d'arrivée<input name="date" type="date" /></label>
         <label>Date de départ<input name="departure" type="date" /></label>
         <label>Budget indicatif par personne<input name="budget" maxLength={80} placeholder="Facultatif" /></label>
