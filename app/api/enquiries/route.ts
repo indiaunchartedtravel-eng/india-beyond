@@ -5,7 +5,7 @@ export const runtime = "nodejs";
 type Enquiry = {
   name?: string; email?: string; phone?: string; country?: string;
   destination?: string; date?: string; departure?: string; travellers?: string;
-  children?: string; budget?: string; hotel?: string; interests?: string;
+  children?: string; budget?: string; hotel?: string; interests?: string; travellers_label?: string;
   message?: string; package?: string; centre?: string; website?: string;
 };
 
@@ -114,9 +114,9 @@ export async function POST(request: Request) {
     programme: clean(body.package, 180) || null,
     arrival_date: clean(body.date, 30) || null,
     departure_date: clean(body.departure, 30) || null,
-    travellers: body.travellers
+    travellers: clean(body.travellers_label, 40) || (body.travellers
       ? clean(body.travellers, 20) + " adults" + (clean(body.children, 20) && clean(body.children, 20) !== "0" ? ", " + clean(body.children, 20) + " children" : "")
-      : (clean(body.children, 20) && clean(body.children, 20) !== "0" ? clean(body.children, 20) + " children" : null),
+      : (clean(body.children, 20) && clean(body.children, 20) !== "0" ? clean(body.children, 20) + " children" : null)),
     budget: clean(body.budget, 80) || null,
     interest: clean([body.interests, body.hotel ? "Travel style: " + body.hotel : ""].filter(Boolean).join(" | "), 500) || null,
     message: clean(body.message, 3000) || null,
