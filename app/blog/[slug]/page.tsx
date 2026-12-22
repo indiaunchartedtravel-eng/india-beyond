@@ -17,6 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cmsPage = await getPublishedCmsPage('blog_article', slug);
   if (!post && !cmsPage) return { title: 'Article not found' };
   if (!post && cmsPage) return { title: cmsPage.seo_title || cmsPage.title, description: cmsPage.seo_description || cmsPage.excerpt || undefined, alternates: { canonical: '/blog/' + cmsPage.slug }, openGraph: { title: cmsPage.seo_title || cmsPage.title, description: cmsPage.seo_description || cmsPage.excerpt || '', type: 'article', url: 'https://indiauncharted.com/blog/' + cmsPage.slug } };
+  if (!post) return { title: 'Article not found' };
   return {
     title: post.title,
     description: post.excerpt,
