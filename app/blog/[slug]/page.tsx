@@ -43,6 +43,7 @@ export default async function BlogArticle({ params }: Props) {
     const paragraphs = articleText.split(/\n\s*\n/).filter(Boolean);
     return <main className="blog-article-page"><div className="blog-topbar"><Link href="/">← India Uncharted</Link><Link href="/blog">THE JOURNAL</Link></div><header className="article-hero"><div className="article-hero-inner"><span className="blog-category">India Uncharted</span><h1>{cmsPage.title}</h1><p>{cmsPage.excerpt}</p><div className="article-meta"><span>India Uncharted Editorial</span></div></div></header><div className="article-layout"><article className="article-content">{paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}<Link className="article-back" href="/blog">← Back to all travel guides</Link></article></div><footer className="blog-footer"><Link href="/">India Uncharted</Link><Link href="/blog">More travel guides</Link></footer></main>;
   }
+  if (!post) notFound();
   const related = [...blogPosts.filter((item) => item.slug !== post.slug && item.category === post.category), ...blogPosts.filter((item) => item.slug !== post.slug && item.category !== post.category)].slice(0, 4);
   const articleUrl = `https://indiauncharted.com/blog/${post.slug}`;
   const breadcrumbSchema = {
